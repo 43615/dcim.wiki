@@ -10,7 +10,7 @@ This page details the behavior of all available language features. For a list of
 
 ## Notation conventions
 - Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
-- `?r` means that command `?` takes a register name (next character) or uses the direct register selector.
+- `?R` means that command `?` takes a register name (next character) or uses the direct register selector.
 - The part after `->` is the output which is pushed to the stack.
 
 ## Number input
@@ -31,8 +31,8 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
 - `f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
-- `[A] P` or `#A. P` pops one object. If it's a string, it gets printed without a newline. If it's a number, it's split into a sequence of bytes (most significant first) and printed as a UTF-8 string. Invalid UTF-8 sequences are checked for.
-- `Fr` prints an entire register like `f`, including arrays.
+- `[A] P` or `#A. P` pops one object. If it's a string, it's printed without a newline. If it's a number, it's split into a sequence of bytes (most significant first) and printed as a UTF-8 string. Invalid UTF-8 sequences are checked for.
+- `FR` prints the entire register R, including arrays.
 
 ## Arithmetic and string manipulation commands
 - `#A #B + -> #Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
@@ -53,9 +53,9 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 
 ## Stack manipulation
 - `c` clears the entire stack.
-- `#A. C` removes the top A objects from the stack.
+- `#A.0.. C` removes the top A objects from the stack.
 - `d` duplicates the top-of-stack.
-- `#A. D` duplicates the top A objects of the stack.
+- `#A.0.. D` duplicates the top A objects of the stack.
 - `r` swaps the top 2 objects of the stack.
 - `#A. R` rotates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
 - `z -> #Z.` pushes the depth of the stack (amount of objects).
@@ -70,3 +70,73 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `{` creates a new parameter context with defaults `_1k 10i 10o`.
 - `}` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
+
+## Registers
+- 65536 registers are available for usage.
+- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. Refer to the memory model diagram below.
+- Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
+- The DRS becomes disabled after one use by any register manipulation command.
+- `#A.0..65535 ,` writes to the DRS and enables it.
+- `A sR` saves an object to register R, overwriting the top object if one already exists.
+- `A SR` pushes an object to register R.
+- `lR -> Z` loads the top object of register R without altering it.
+- `LR -> Z` pops an object from register R.
+- `A #B.0.. :R` saves an object to the top-of-register's array at index B.
+- `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
+- When loading from a register, the contents of arrays are not transferred. To enable moving and copying of arrays, a buffer for one register object is available.
+- `j` and `J` are like `l` and `L`, but load to the buffer instead of the main stack.
+- `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
+- `ZR -> #Z.` pushes the depth of register R.
+
+## Macros and string conversion
+- `#A. a -> [Z]` or `[A] a -> [Z]` converts the least significant 32 bits of number A to a one-character string or truncates string A to one character.
+- `#A. A -> [Z]` splits A into a sequence of bytes (most significant first) and converts it to a UTF-8 string. Invalid UTF-8 sequences are checked for.
+- `[A] x` executes string A as a series of dcim commands.
+- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped considering the traditional direction of the operators (`1 2>R` would execute R).
+- `q` exits dcim.
+- `#A.0.. Q` exits A levels of nested macro execution ("breaks" A levels).
+- `?` prompts for one line of input and executes it. Enables scripts to request user input.
+
+## Memory model diagram
+```
+Basic object "Obj":
++--------+
+| String |
++--------+
+| Number |
++--------+
+|  Type  |
++--------+
+Boolean "Type" (true iff string) solely determines how an object is treated. The thereby "activated" field must not be empty, the other one is never used.
+
+Main stack:
++-----+-----+-----+----
+| Obj | Obj | Obj | ... theoretically unlimited
++-----+-----+-----+----
+
+Register object "RegObj":
++-----+
+| Obj | principal object (s/l)
++-----+-----+-----+----
+| Obj | Obj | Obj | ... array of objects (:/;), theoretically unlimited
++-----+-----+-----+----
+Each RegObj has its own array.
+Note that arrays are continuous (all lower indices are always valid to read from).
+Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0.
+
+Register:
++--------+--------+--------+----
+| RegObj | RegObj | RegObj | ... theoretically unlimited
++--------+--------+--------+----
+RegObj buffer:
++--------+
+| RegObj | initialized with number 0 and empty array
++--------+
+s and l overwrite and copy the top RegObj's principal Obj, S and L push and pop the whole RegObj (which wastes the array).
+There is also a buffer for one RegObj, which is written to by `j`/`J` and read from by `h`/`H` (preserving the array).
+
+Array of all registers:
++----------+----------+----------+-----+----------+
+| Register | Register | Register | ... | Register | size fixed to 65536
++----------+----------+----------+-----+----------+
+```
