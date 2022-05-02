@@ -9,7 +9,7 @@ This page details the behavior of all available language features. For a list of
 - Objects may also be stored in **registers** in some different ways.
 
 ## Notation conventions
-- Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1-10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
+- Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
 - `?r` means that command `?` takes a register name (next character) or uses the direct register selector.
 - The part after `->` is the output which is pushed to the stack.
 
@@ -46,3 +46,27 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `#A v -> #Z` computes the positive square root of A.
 - `#A #B V -> #Z` computes the principal Bth root of A.
 - `#A g -> #Z` computes the natural logarithm of A.
+- `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
+- `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
+- `#A. N -> #Z.` generates a random integer greater than or equal to 0 and less than A.
+- `[A] " -> #Z` gets the constant or conversion factor with name A if it exists.
+
+## Stack manipulation
+- `c` clears the entire stack.
+- `#A. C` removes the top A objects from the stack.
+- `d` duplicates the top-of-stack.
+- `#A. D` duplicates the top A objects of the stack.
+- `r` swaps the top 2 objects of the stack.
+- `#A. R` rotates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
+- `z -> #Z.` pushes the depth of the stack (amount of objects).
+
+## Environment parameters
+These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
+- `#A.-2147483648..2147483647 k`: Output precision, amount of digits after the period. If negative, sufficiently many digits are printed. Default = -1.
+- `#A.2..36 i`: Input base. Default = 10.
+- `#A.2..36 o`: Output base. Default = 10.
+- `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
+- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. Operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
+- `{` creates a new parameter context with defaults `_1k 10i 10o`.
+- `}` returns to the previous context or resets the parameters if no previous context exists.
+- Thus, numbers in curly brackets are always interpreted as base-10.
