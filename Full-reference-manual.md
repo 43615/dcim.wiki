@@ -58,7 +58,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `#A.0.. D` duplicates the top A objects of the stack.
 - `r` swaps the top 2 objects of the stack.
 - `#A. R` rotates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
-- `z -> #Z.` pushes the depth of the stack (amount of objects).
+- `z -> #Z.` pushes the depth of the main stack (amount of objects).
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
@@ -91,7 +91,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> [Z]` converts the least significant 32 bits of number A to a one-character string or truncates string A to one character.
 - `#A. A -> [Z]` splits A into a sequence of bytes (most significant first) and converts it to a UTF-8 string. Invalid UTF-8 sequences are checked for.
-- `[A] x` executes string A as a series of dcim commands.
+- `[A] x` executes A as a series of dcim commands.
+- `[A] #B.0.. X` executes A repeatedly until the main stack depth is equal to B (while depth != B). Unlike `x`, it will crash on excessive recursive calls.
 - `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped considering the traditional direction of the operators (`1 2>R` would execute R).
 - `q` exits dcim.
 - `#A.0.. Q` exits A levels of nested macro execution ("breaks" A levels).
