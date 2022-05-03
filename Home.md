@@ -99,6 +99,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dcim prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode). Warning: This recurses and may thus crash by overflowing the call stack if used recursively. Splitting your scripts into multiple files should be done with caution.
+- `[A] $` pushes the environment variable with name A if it exists.
+- `[A] \` executes A as one or more OS commands (separated by `;`). Features of your shell like aliases are not available.
 
 ## Memory model diagram
 ```
