@@ -5,10 +5,37 @@
 - `e`: Euler's number, 2.7182818284...
 - `pi`: π, 3.1415926535...
 - `gamma`: Euler-Mascheroni constant, 0.5772156649...
-- `phi`: Golden ratio, 1.6180339887...
-- `deg` or `°`: 1 degree in radians, π/180.
-- `gon` or `grad`: 1 gon/gradian in radians, π/200.
+- `phi`: golden ratio, 1.6180339887...
+- `deg` or `°`: 1 degree in radians, π/180
+- `gon` or `grad`: 1 gon/gradian in radians, π/200
 ## Physical constants
+- `c`: speed of light
+- `hbar`: reduced Planck constant
+- `G`: Newtonian gravitational constant
+- `qe`: elementary charge
+- `NA`: Avogadro's number
+- `kB`: Boltzmann constant
+- `u`: Dalton/atomic mass unit
+- `lp`, `tp`, `mp`, `Tp`: Planck length, time, mass, temperature
 ## Length units
+- **`m`: meter**
+- `in`: inch
+- `ft`: foot
+- `yd`: yard
+- `mi`: mile
+- `nmi`: nautical mile
+- `AU`: astronomical unit
+- `ly`: light year
+- `pc`: parsec
 ## Mass units
+- **`kg`: kilogram**
+- `ct`: carat
+- `oz`: ounce
+- `lb`: pound
+- `st`: stone
 ## Time units
+- **`s`: second**
+- `min`: minute
+- `h`: hour
+- `d`: day
+- `w`: week
