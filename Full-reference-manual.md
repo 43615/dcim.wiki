@@ -91,11 +91,11 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> #Z.` converts the least significant 32 bits of number A to a one-character string or converts the first character of string A to its numerical value.
 - `#A. A -> [Z]` splits A into a sequence of bytes (most significant first) and converts it to a UTF-8 string. Invalid UTF-8 sequences are checked for.
-- `[A] x` executes A as a series of dcim commands.
-- `[A] #B.0.. X` executes A repeatedly until the main stack depth is equal to B (while depth != B). Unlike `x`, it will crash on excessive recursive calls.
-- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped considering the traditional direction of the operators (top-of-stack is on the "left side", `1 2>R` would execute R).
-- `q` exits dcim.
-- `#A.0.. Q` exits A levels of nested macro execution ("breaks" A levels).
+- `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
+- `[A] #B.0.. X` executes A repeatedly until the main stack depth is equal to B (while depth != B). Unlike `x`, it adds one level of recursion and may thus crash dcim.
+- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (top-of-stack ends up on the "left side", `1 2>R` would execute R).
+- `q` exits dcim immediately.
+- `#A.0.. Q` exits A levels of nested macro execution ("breaks" A levels). It will never exit dcim prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 
 ## Memory model diagram
