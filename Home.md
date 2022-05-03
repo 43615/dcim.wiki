@@ -46,7 +46,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `#A. #B. #C. | -> #Z.` computes A^B mod C efficiently and with higher limits.
 - `#A v -> #Z` computes the positive square root of A.
 - `#A #B V -> #Z` computes the principal Bth root of A.
-- `#A g -> #Z` computes the natural logarithm of A.
+- `#A g -> #Z` or `[A] g -> #Z` computes the natural logarithm of A or the length of string A.
 - `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
 - `#A.1.. N -> #Z.` generates a random integer greater than or equal to 0 and less than A.
