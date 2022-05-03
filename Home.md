@@ -40,7 +40,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `#A #B - -> #Z` or `[A] #B - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
 - `#A #B * -> #Z` or `[A] #B * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
 - `#A #B / -> #Z` or `[A] #B / -> [Z]` divides A by B or truncates string A to length |B|, removing from the back if B>0 or from the front if B<0.
-- `#A. #B. % -> #Z.` computes the remainder of A/B, or A modulo B.
+- `#A. #B. % -> #Z.` computes A modulo B.
 - `#A. #B. ~ -> #Y. #Z.` performs Euclidean division of A by B, returning the quotient Y and the remainder Z (always positive).
 - `#A #B ^ -> #Z` raises A to the Bth power.
 - `#A. #B. #C. | -> #Z.` computes A^B mod C efficiently and with higher limits.
