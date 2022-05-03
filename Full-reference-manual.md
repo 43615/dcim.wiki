@@ -73,7 +73,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 
 ## Registers
 - 65536 registers are available for usage.
-- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. Refer to the memory model diagram below.
+- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
 - The DRS becomes disabled after one use by any register manipulation command.
 - `#A.0..65535 ,` writes to the DRS and enables it.
