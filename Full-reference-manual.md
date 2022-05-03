@@ -25,7 +25,7 @@ All-features example: `'_123.abcZYX@_987`
 - Digits that are too high for the current input base, such as `'a` when input base is 10, are not allowed.
 
 ## String input
-Strings are simply any characters surrounded by `[` and `]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see below).
+Strings are simply any characters surrounded by `[` and `]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Printing commands
 - `p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
