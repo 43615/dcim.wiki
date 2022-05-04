@@ -9,7 +9,7 @@ This page details the behavior of all available language features. For a list of
 - Objects may also be stored in **registers** in some different ways.
 
 ## Notation conventions
-- Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
+- Argument type abbreviations: `0`: no arguments (nullary), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
 - `?R` means that command `?` takes a register name (next character) or uses the direct register selector.
 - The part after `->` is the output which is pushed to the stack.
 
@@ -29,11 +29,11 @@ All-features example: `'_123.abcZYX@_987`
 Strings are simply any characters surrounded by `[` and `]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Printing commands
-- `p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
-- `f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
+- `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
+- `0 f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
 - `[A] P` or `#A. P` pops one object. If it's a string, it's printed without a newline. If it's a number, it's split into a sequence of bytes (most significant first) and printed as a UTF-8 string. Invalid UTF-8 sequences are checked for.
-- `FR` prints the entire register R, including arrays.
+- `0 FR` prints the entire register R, including arrays.
 
 ## Arithmetic and string manipulation commands
 - `#A #B + -> #Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
@@ -53,13 +53,13 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `[A] " -> #Z` gets the constant or conversion factor with name A if it exists. [List here.](./List-of-constants-and-unit-conversion-factors)
 
 ## Stack manipulation
-- `c` clears the entire stack.
+- `0 c` clears the entire stack.
 - `#A.0.. C` removes the top A objects from the stack.
-- `d` duplicates the top-of-stack.
+- `0 d` duplicates the top-of-stack.
 - `#A.0.. D` duplicates the top A objects of the stack.
-- `r` swaps the top 2 objects of the stack.
+- `0 r` swaps the top 2 objects of the stack.
 - `#A. R` rotates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
-- `z -> #Z.` pushes the depth of the main stack (amount of objects).
+- `0 z -> #Z.` pushes the depth of the main stack (amount of objects).
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
@@ -68,8 +68,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.2..36 o`: Output base. Default = 10.
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. Operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
-- `{` creates a new parameter context with defaults `_1k 10i 10o`.
-- `}` returns to the previous context or resets the parameters if no previous context exists.
+- `0 {` creates a new parameter context with defaults `_1k 10i 10o`.
+- `0 }` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
@@ -80,14 +80,14 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
-- `lR -> Z` loads the top object of register R without altering it.
-- `LR -> Z` pops an object from register R.
+- `0 lR -> Z` loads the top object of register R without altering it.
+- `0 LR -> Z` pops an object from register R.
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - When loading from a register, the contents of arrays are not transferred. To enable moving and copying of arrays, a buffer for one register object is available.
 - `j` and `J` are like `l` and `L`, but load to the buffer instead of the main stack.
 - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
-- `ZR -> #Z.` pushes the depth of register R.
+- `0 ZR -> #Z.` pushes the depth of register R.
 
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> #Z.` converts the least significant 32 bits of number A to a one-character string or converts the first character of string A to its numerical value.
@@ -95,9 +95,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
 - `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `q` exits dcim immediately.
+- `0 q` exits dcim immediately.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dcim prematurely.
-- `?` prompts for one line of input and executes it. Enables scripts to request user input.
+- `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode). Warning: This recurses and may thus crash by overflowing the call stack if used recursively. Splitting your scripts into multiple files should be done with caution.
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as one or more OS commands (separated by `;`). Features of your shell like aliases are not available.
