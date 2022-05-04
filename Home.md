@@ -9,7 +9,7 @@ This page details the behavior of all available language features. For a list of
 - Objects may also be stored in **registers** in some different ways.
 
 ## Notation conventions
-- Argument type abbreviations: `0`: no arguments (nullary), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
+- Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). All rounding to integers is "towards zero" (discarding the fractional part).
 - `?R` means that command `?` takes a register name (next character) or uses the direct register selector.
 - The part after `->` is the output which is pushed to the stack.
 
