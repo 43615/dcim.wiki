@@ -94,7 +94,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A. A -> [Z]` splits A into a sequence of bytes (most significant first) and converts it to a UTF-8 string. Invalid UTF-8 sequences are checked for.
 - `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
-- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (top-of-stack ends up on the "left side", `1 2>R` would execute R).
+- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
 - `q` exits dcim immediately.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dcim prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
