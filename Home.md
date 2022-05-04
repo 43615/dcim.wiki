@@ -10,7 +10,8 @@ This page details the behavior of all available language features. For a list of
 
 ## Notation conventions
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). Commands always try to pop exactly as many objects of correct types as specified. If the types don't match or a semantic error occurs, the popped objects are wasted.
-- All rounding to integers is "towards zero" (discarding the fractional part).
+- Similar commands with identical signatures are documented together for brevity.
+- Commands that need integers always implicitly round numbers "towards zero" (discarding the fractional part).
 - `?R` means that command `?` takes a register name (next character) or uses the direct register selector.
 - The part after `->` is the output which is pushed to the stack.
 
@@ -64,10 +65,10 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
-- `#A.-2147483648..2147483647 k`: Output precision, amount of digits after the period. If negative, sufficiently many digits are printed. Default = -1.
-- `#A.2..36 i`: Input base. Default = 10.
-- `#A.2..36 o`: Output base. Default = 10.
+- `#A.-2147483648..2147483647 k`: Output precision, amount of digits after the period. If negative, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
+- `#A.2..36 io`: Input and output bases. Default = 10.
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
+- `0 KIOW -> #Z.` pushes a parameter to the stack.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. Operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
 - `0 {` creates a new parameter context with defaults `_1k 10i 10o`.
 - `0 }` returns to the previous context or resets the parameters if no previous context exists.
@@ -95,7 +96,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to such a number. Invalid UTF-8 sequences are checked for.
 - `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
-- `#A #B [!]<=>R` compares two numbers and executes the top-of-register (like `lRx`) if the comparison is true. The valid comparison operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
+- `#A #B [!]<=>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. The valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
 - `0 q` exits dcim immediately.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dcim prematurely.
 - `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
