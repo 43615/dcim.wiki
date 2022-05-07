@@ -7,6 +7,7 @@ This page details the behavior of all available language features. For a list of
 - The main working area is a (theoretically unlimited) **one-dimensional stack** of "objects". New objects are **pushed** to the top/end of the stack, commands **pop** as many as they need and push their results.
 - All objects are either **numbers** or **strings**.
 - Objects may also be stored in **registers** in some different ways.
+- All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 
 ## Notation conventions
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). Commands always try to pop exactly as many objects of correct types as specified. If the types don't match or a semantic error occurs, the popped objects are wasted.
