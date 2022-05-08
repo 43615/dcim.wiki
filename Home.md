@@ -8,6 +8,7 @@ This page details the behavior of all available language features. For a list of
 - All objects are either **numbers** or **strings**.
 - Objects may also be stored in **registers** in some different ways.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
+- Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to a range of ≈10^±323'228'496.
 
 ## Notation conventions
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive). Commands always try to pop exactly as many objects of correct types as specified. If the types don't match or a semantic error occurs, the popped objects are wasted.
