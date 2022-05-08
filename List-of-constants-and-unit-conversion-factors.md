@@ -1,6 +1,7 @@
 - All constants are calculated on-demand according to the current working precision.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
+- Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see readme for examples).
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
 - `pi`: π, 3.1415926535...
