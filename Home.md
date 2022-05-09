@@ -39,6 +39,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - Example: `(-123 456 789)`
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs.
 - Digits too high for the input base are not allowed and break the entire number.
+- "Empty" digits (like two spaces in a row) are implicitly converted to 0.
 
 ## Printing commands
 - `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
