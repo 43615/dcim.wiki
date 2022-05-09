@@ -33,6 +33,13 @@ All-features example: `'_123.abcZYX@_987`
 ## String input
 Strings are simply any characters surrounded by `[` and `]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
+## Any-base input and output
+- Numbers can be input and output in [bases over 36](#environment-parameters) using a special format. Only integers are allowed (printing in any-base removes the fractional part).
+- Any-base numbers consist of brackets containing individual digits (base 10) separated by spaces, as well as one optional negative sign.
+- Example: `(-123 456 789)`
+- As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs.
+- Digits too high for the input base are not allowed and break the entire number.
+
 ## Printing commands
 - `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
 - `0 f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
