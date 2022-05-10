@@ -63,7 +63,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
 - `#A.1.. N -> #Z.` generates a random integer greater than or equal to 0 and less than A.
-- `[A] " -> #Z` or `#A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
+- `[A] " -> #Z` or `#A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
 - `0 c` clears the entire stack.
