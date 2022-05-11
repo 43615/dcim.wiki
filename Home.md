@@ -76,7 +76,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
-- `#A.-2147483648..2147483647 k`: Output precision, amount of digits after the period. If negative, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
+- `#A.-1.. k`: Output precision, amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
 - `#A.2.. io`: Input and output bases. Default = 10.
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
 - `0 KIOW -> #Z.` pushes a parameter to the stack.
