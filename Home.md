@@ -45,7 +45,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
 - `0 f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
-- `[A] P` or `#A. P` pops one object. If it's a string, it's printed without a newline. If it's a number, it's split into a sequence of bytes (most significant first) and printed as a UTF-8 string. Invalid UTF-8 sequences are checked for.
+- `A P` pops one object and prints it with a newline.
 - `0 FR` prints the entire register R, including arrays.
 
 ## Arithmetic and string manipulation commands
@@ -104,7 +104,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> #Z.` converts the least significant 32 bits of number A to a one-character string or converts the first character of string A to its numerical value.
-- `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to such a number. Invalid UTF-8 sequences are checked for.
+- `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 - `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
 - `#A #B [!]=<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. The valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
