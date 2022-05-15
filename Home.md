@@ -29,7 +29,7 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
   - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`@2` in base 1000 = `@6` in base 10).
   - If no mantissa is given before `@`, 1 is implied.
 - To input digits above 9 (a-z or A-Z), the number needs to be prefixed with `'`. All subsequent letters will then also be processed as part of the number until the number is finished (such as on whitespace).
-- "Empty" numbers like `.`, `_`, `_.` and `'` default to 0.
+- "Empty" numbers like `.`, `_` and `'` default to 0.
 - Digits that are too high for the current input base, such as `'a` when input base is 10, are not allowed.
 
 ## String input
