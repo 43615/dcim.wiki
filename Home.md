@@ -1,6 +1,6 @@
 This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
 
-## Core ideas and working principles
+## Introduction, core ideas and working principles
 - dcim is an improved rewrite/successor of GNU dc, itself based on a "**d**esk **c**alculator" program from around 1971.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to a math-focused scripting language.
 - Most commands are only one character long, which results in compact but probably hard-to-understand scripts.
@@ -9,14 +9,14 @@ This page details the behavior of all available language features. For a list of
 - Objects may also be stored in **registers** in some different ways.
 - Strings consisting of dcim commands may be executed as **macros**. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
-- Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
+- Strings are theoretically unlimited in size; numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Commands get removed from macro strings as they're executed and empty macro strings are discarded, which means that looping macros don't increase memory usage with every iteration.
 
-## Notation conventions
+## Notation conventions for commands
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are wasted.
 - Similar commands with identical signatures are documented together for brevity.
-- Commands that need integers always implicitly round numbers "towards zero" (discarding the fractional part).
+- Commands that expect integers always implicitly round numbers "towards zero" (discarding the fractional part).
 - `?R` means that command `?` takes a register name (next character) or uses the [direct register selector](#registers).
 - The part after `->` is the output which is pushed to the stack.
 
@@ -58,7 +58,7 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 - `#A #B * -> #Z` or `[A] #B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
 - `#A #B / -> #Z` or `[A] #B. / -> [Z]` divides A by B or truncates string A to length |B|, removing from the back if B>0 or from the front if B<0.
 - `#A. #B. % -> #Z.` computes A modulo B.
-- `#A. #B. ~ -> #Y. #Z.` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at character B, pushing the left side Y (B characters long) and the right side Z.
+- `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at character B, pushing the left side Y (B characters long) and the right side Z.
 - `#A #B ^ -> #Z` raises A to the Bth power.
 - `#A. #B. #C. | -> #Z.` computes A^B mod C efficiently and with higher limits.
 - `#A v -> #Z` computes the positive square root of A.
