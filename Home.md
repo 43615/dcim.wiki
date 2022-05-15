@@ -1,13 +1,13 @@
 This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
 
 ## Introduction, core ideas and working principles
-- dcim is an improved rewrite/successor of GNU dc, itself based on a "**d**esk **c**alculator" program from around 1971.
+- dcim is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to a math-focused scripting language.
 - Most commands are only one character long, which results in compact but probably hard-to-understand scripts.
-- The main working area is a (theoretically unlimited) **one-dimensional stack** of "objects". New objects are **pushed** to the top/end of the stack, commands **pop** as many as they need and push their results.
-- All objects are either **numbers** or **strings**.
-- Objects may also be stored in **registers** in some different ways.
-- Strings consisting of dcim commands may be executed as **macros**. Together with the conditional execution commands, this makes dcim a Turing-complete language.
+- The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
+- All objects are either ***numbers*** or ***strings***.
+- Objects may also be stored in ***registers*** in several different ways.
+- Strings consisting of dcim commands may be executed as ***macros***. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 - Strings are theoretically unlimited in size; numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Commands get removed from macro strings as they're executed and empty macro strings are discarded, which means that looping macros don't increase memory usage with every iteration.
