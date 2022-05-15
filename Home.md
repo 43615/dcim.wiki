@@ -2,7 +2,7 @@ This page details the behavior of all available language features. For a list of
 
 ## Introduction, core ideas and working principles
 - dcim is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
-- It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to a math-focused scripting language.
+- It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to an esoteric math-focused programming language.
 - Most commands are only one character long, which results in compact but probably hard-to-understand scripts.
 - The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
