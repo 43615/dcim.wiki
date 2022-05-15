@@ -7,6 +7,7 @@ This page details the behavior of all available language features. For a list of
 - The main working area is a (theoretically unlimited) **one-dimensional stack** of "objects". New objects are **pushed** to the top/end of the stack, commands **pop** as many as they need and push their results.
 - All objects are either **numbers** or **strings**.
 - Objects may also be stored in **registers** in some different ways.
+- Strings consisting of dcim commands may be executed as **macros**. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 - Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 
@@ -22,10 +23,10 @@ This page details the behavior of all available language features. For a list of
 All-features example: `'_123.abcZYX@_987`
 - Because `-` is the subtraction operator, `_` is used as the negative sign.
 - Encountering a second `_` or fractional separator `.` starts a new number. Separating different numbers with spaces is still recommended for clarity.
-- Exponential notation uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
-  - The exponent must be a decimal integer regardless of input base.
-  - If no mantissa is given before `@`, 1 is implied.
 - The input base can be changed with `i`, see [below](#environment-parameters).
+- Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
+  - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`@2` in base 1000 = `@6` in base 10).
+  - If no mantissa is given before `@`, 1 is implied.
 - To input digits above 9 (a-z or A-Z), the number needs to be prefixed with `'`. All subsequent letters will then also be processed as part of the number until the number is finished (such as on whitespace).
 - "Empty" numbers like `.`, `_`, `_.` and `'` default to 0.
 - Digits that are too high for the current input base, such as `'a` when input base is 10, are not allowed.
@@ -35,9 +36,10 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 
 ## Any-base input and output
 - Numbers can be input and output in [bases over 36](#environment-parameters) using a special format.
-- Any-base numbers consist of brackets containing individual digits (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part (decimal integer).
-- Example: `(-123 456.789@-321)`
+- Any-base numbers consist of brackets containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
+- Example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs.
+- Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
 
