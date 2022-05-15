@@ -1,6 +1,6 @@
 This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
 
-## Core ideas
+## Core ideas and working principles
 - dcim is an improved rewrite/successor of GNU dc, itself based on a "**d**esk **c**alculator" program from around 1971.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to a math-focused scripting language.
 - Most commands are only one character long, which results in compact but probably hard-to-understand scripts.
@@ -10,13 +10,14 @@ This page details the behavior of all available language features. For a list of
 - Strings consisting of dcim commands may be executed as **macros**. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 - Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
+- Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Commands get removed from macro strings as they're executed and empty macro strings are discarded, which means that looping macros don't increase memory usage with every iteration.
 
 ## Notation conventions
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
-- Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped, if the types don't match or a semantic error occurs, the popped objects are wasted.
+- Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are wasted.
 - Similar commands with identical signatures are documented together for brevity.
 - Commands that need integers always implicitly round numbers "towards zero" (discarding the fractional part).
-- `?R` means that command `?` takes a register name (next character) or uses the direct register selector.
+- `?R` means that command `?` takes a register name (next character) or uses the [direct register selector](#registers).
 - The part after `->` is the output which is pushed to the stack.
 
 ## Number input
@@ -108,7 +109,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> #Z.` converts the least significant 32 bits of number A to a one-character string or converts the first character of string A to its numerical value.
 - `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
-- `[A] x` executes macro string A as a series of dcim commands. The recursion level is limited only by how many command strings can be stored in memory.
+- `[A] x` executes macro string A as a series of dcim commands.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
 - `#A #B [!]=<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. The valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
 - `0 q` exits dcim immediately.
