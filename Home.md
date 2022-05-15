@@ -43,6 +43,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
+- Due to a limitation of the base conversion algorithm, any-base output has limited fractional precision (still millions of digits).
 
 ## Printing commands
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
