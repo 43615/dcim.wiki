@@ -8,7 +8,7 @@ This page details the behavior of all available language features. For a list of
 - All objects are either **numbers** or **strings**.
 - Objects may also be stored in **registers** in some different ways.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
-- Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to a range of ≈10^±323'228'496.
+- Strings are theoretically unlimited in size, numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 
 ## Notation conventions
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
@@ -42,6 +42,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
 
 ## Printing commands
+For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
 - `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
 - `0 f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
