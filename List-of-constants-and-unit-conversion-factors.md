@@ -29,6 +29,13 @@
 - `AU`: astronomical unit
 - `ly`: light year
 - `pc`: parsec
+## Area and volume units with no length equivalent
+- `ac` or `acre`: acre
+- `l`: liter
+- `floz`: fluid ounce
+- `pt`: pint
+- `qt`: quart
+- `gal`: gallon
 ## Mass units
 - **`kg`: kilogram**
 - `ct`: carat
