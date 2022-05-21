@@ -1,0 +1,2 @@
+- Leave only the top element on the stack: `zRz1-C` or `SacLa`
+- Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C`
