@@ -1,2 +1,3 @@
-- Leave only the top element on the stack: `zRz1-C` or `SacLa`
-- Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C`
+The complexity is to ensure that no garbage is left in registers. Curly brackets are optional if you are already in base 10.
+- Leave only the top element on the stack: `{zRz1-C}` or `SacLa`
+- Reverse the entire stack: `{zSa[laRla1-dsa1!=b]SblbxLaLb2C}`
