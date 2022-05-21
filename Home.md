@@ -1,4 +1,5 @@
 This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
+
 Examples are not listed here, see [this page](wiki/Useful-example-macros).
 
 ## Introduction, core ideas and working principles
