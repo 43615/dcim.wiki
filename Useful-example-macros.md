@@ -2,3 +2,4 @@ The complexity is to ensure that no garbage is left in registers. Curly brackets
 - Clear screen: `[clear]\` on most *nixes, `[cls]\` on Windows
 - Leave only the top element on the stack: `{zRz1-C}` or `SacLa`
 - Reverse the entire stack: `{zSa[laRla1-dsa1!=b]SblbxLaLb2C}`
+- Isolate 5th character of string: `{5/_1/}`
