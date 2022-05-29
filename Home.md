@@ -39,7 +39,7 @@ Strings are simply any characters surrounded by `[` and `]`. Nesting is possible
 
 ## Any-base input and output
 - Numbers can be input and output in [bases over 36](#environment-parameters) using a special format.
-- Any-base numbers consist of brackets containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
+- Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
 - Example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
