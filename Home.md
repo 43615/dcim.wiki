@@ -14,7 +14,7 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - Strings are theoretically unlimited in size; numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Commands get removed from macro strings as they're executed and empty macro strings are discarded, which means that looping macros don't increase memory usage with every iteration.
 
-## Notation conventions for commands
+## Notation conventions for command signatures
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are wasted.
 - Similar commands with identical signatures are documented together for brevity.
