@@ -88,13 +88,13 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.2.. io`: Input and output bases. Default = 10.
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
 - `0 KIOW -> #Z.` pushes a parameter to the stack.
-- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. Operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
+- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
 - `0 {` creates a new parameter context with defaults `_1k 10i 10o`.
 - `0 }` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- 65536 registers are available for usage.
+- 65536 registers are available for usage. This is the only arbitrary limit of the language.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
 - The DRS becomes disabled after one use by any register manipulation command.
