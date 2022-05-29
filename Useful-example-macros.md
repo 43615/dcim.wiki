@@ -6,3 +6,4 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Isolate 5th character of string: `5/_1/`
 - Infinite loop with constant memory usage (CPU stress test): `[lax]salax`
 - Sum the entire stack: `[+]z2-X`
+- Clear all registers: `0[d,Z[d,L1C]rX1+]65536X`
