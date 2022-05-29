@@ -28,7 +28,7 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
 - Encountering a second `_` or fractional separator `.` starts a new number. Separating different numbers with spaces is still recommended for clarity.
 - The input base can be changed with `i`, see [below](#environment-parameters).
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
-  - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`@2` in base 1000 = `@6` in base 10).
+  - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`1@20` in base 2 = `1048576` in base 10).
   - If no mantissa is given before `@`, 1 is implied.
 - To input digits above 9 (a-z or A-Z), the number needs to be prefixed with `'`. All subsequent letters will then also be processed as part of the number until the number is finished (such as on whitespace).
 - "Empty" numbers like `.`, `_` and `'` default to 0.
