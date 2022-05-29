@@ -12,7 +12,7 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - Strings consisting of dcim commands may be executed as ***macros***. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 - Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
-- Strings are stored in the UTF-8 format. String manipulation commands index the string by bytes, meaning that they will fail if the index is not on a character boundary (like [ä]1-).
+- Strings are stored in the UTF-8 format. String manipulation commands index the string by bytes, meaning that they will fail if the index is not on a character boundary (like `[ä]1-`).
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Commands get removed from macro strings as they're executed and empty macro strings are discarded, which means that looping macros don't increase memory usage with every iteration.
 
 ## Notation conventions for command signatures
