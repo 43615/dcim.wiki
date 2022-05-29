@@ -69,7 +69,7 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 - `#A g -> #Z` or `[A] g -> #Z.` computes the natural logarithm of A or the length of string A.
 - `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
-- `#A.1.. N -> #Z.` generates a random integer greater than or equal to 0 and less than A.
+- `#A.1.. N -> #Z.` generates a random integer 0<=Z<A.
 - `[A] " -> #Z` or `#A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
