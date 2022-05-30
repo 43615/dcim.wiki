@@ -105,7 +105,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `0 LR -> Z` pops an object from register R.
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
-- When loading from a register, the contents of arrays are not transferred. To enable moving and copying of arrays, a buffer for one register object is available.
+- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
 - `j` and `J` are like `l` and `L`, but load to the buffer instead of the main stack.
 - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
 - `0 ZR -> #Z.` pushes the depth of register R.
