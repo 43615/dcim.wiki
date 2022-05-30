@@ -88,7 +88,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.2.. io`: Input and output bases. Default = 10.
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
 - `0 KIOW -> #Z.` pushes a parameter to the stack.
-- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last entry of the stack. Working precision is unaffected and can only be altered with `w`.
+- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
 - `0 {` creates a new parameter context with defaults `_1k 10i 10o`.
 - `0 }` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
