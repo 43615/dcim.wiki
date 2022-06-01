@@ -3,14 +3,14 @@ This page details the behavior of all available language features. For a list of
 Examples are not listed here, see [this page](wiki/Useful-example-macros).
 
 ## Introduction, core ideas and working principles
-- dcim is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
+- dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to an esoteric math-focused programming language.
 - Most commands are only one character long, which results in compact but probably hard-to-understand scripts.
 - The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
-- Strings consisting of dcim commands may be executed as ***macros***. Together with the conditional execution commands, this makes dcim a Turing-complete language.
-- All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
+- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language.
+- All "program state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
 - Strings are stored in the UTF-8 format internally, but manipulation commands are indexed by characters.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Tail recursion is optimized, looping macros have constant memory usage.
@@ -113,12 +113,12 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `#A. a -> [Z]` or `[A] a -> #Z.` converts the least significant 32 bits of number A to a one-character string or converts the first character of string A to its numerical value.
 - `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
-- `[A] x` executes macro string A as a series of dcim commands.
+- `[A] x` executes macro string A as a series of dc:im commands.
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
 - `0 !` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `0 q` exits dcim immediately.
-- `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dcim prematurely.
+- `0 q` exits dc:im immediately.
+- `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
