@@ -12,7 +12,7 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - Strings consisting of dcim commands may be executed as ***macros***. Together with the conditional execution commands, this makes dcim a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dcim.
 - Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
-- Strings are stored in the UTF-8 format. Because the concept of a "character" is ambiguous (ligatures, combining diacritics etc.), string manipulation commands index strings by bytes. They will fail if the index is not on a character boundary (like `[ä]1-`).
+- Strings are stored in the UTF-8 format internally, but manipulation commands are indexed by characters.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Tail recursion is optimized, looping macros have constant memory usage.
 
 ## Notation conventions for command signatures
@@ -58,9 +58,9 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 
 ## Arithmetic and string manipulation commands
 - `#A #B + -> #Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
-- `#A #B - -> #Z` or `[A] #B. - -> [Z]` subtracts B from A or removes |B| bytes from string A: from the back if B>0 or from the front if B<0.
+- `#A #B - -> #Z` or `[A] #B. - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
 - `#A #B * -> #Z` or `[A] #B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
-- `#A #B / -> #Z` or `[A] #B. / -> [Z]` divides A by B or truncates string A to length |B|, removing bytes from the back if B>0 or from the front if B<0.
+- `#A #B / -> #Z` or `[A] #B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
 - `#A. #B. % -> #Z.` computes A modulo B.
 - `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at character B, pushing the left side Y (B characters long) and the right side Z.
 - `#A #B ^ -> #Z` raises A to the Bth power.
