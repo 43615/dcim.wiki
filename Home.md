@@ -64,10 +64,10 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 - `#A. #B. % -> #Z.` computes A modulo B.
 - `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at character B, pushing the left side Y (B characters long) and the right side Z.
 - `#A #B ^ -> #Z` raises A to the Bth power.
-- `#A. #B. #C. | -> #Z.` computes A^B mod C efficiently and with higher limits.
+- `#A. #B. #C. | -> #Z.0..` computes A^B mod C efficiently and with higher limits.
 - `#A v -> #Z` computes the positive square root of A.
 - `#A #B V -> #Z` computes the principal Bth root of A.
-- `#A g -> #Z` or `[A] g -> #Z.` computes the natural logarithm of A or the length of string A.
+- `#A g -> #Z` or `[A] g -> #Z.0..` computes the natural logarithm of A or the length of string A.
 - `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
 - `#A.1.. N -> #Z.` generates a random integer 0≤Z<A.
