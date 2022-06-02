@@ -66,7 +66,7 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 - `#A #B ^ -> #Z` raises A to the Bth power.
 - `#A. #B. #C. | -> #Z.0..` computes A^B mod C efficiently and with higher limits.
 - `#A v -> #Z` computes the positive square root of A.
-- `#A #B V -> #Z` computes the principal Bth root of A.
+- `#A #B V -> #Z` computes the principal Bth root of A. Equivalent to A^(1/B).
 - `#A g -> #Z` or `[A] g -> #Z.0..` computes the natural logarithm of A or the length of string A.
 - `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
