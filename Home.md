@@ -117,7 +117,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] #B.0.. X` executes A B times. Affected by `Q`.
 - `0 !` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `0 q` exits dc:im immediately.
+- `0 q` exits dc:im immediately. If the [DRS](#Registers) is set, its value is used as the exit code.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
