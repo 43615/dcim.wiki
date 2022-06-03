@@ -48,3 +48,11 @@
 - `h`: hour
 - `d`: day
 - `w`: week
+## Special values and functions
+- `time`: current system time in seconds since the Unix epoch
+- `timens`: current system time in nanoseconds since the Unix epoch
+- `pid`: OS-assigned process ID of this dc:im instance
+- *`abort` terminates this dc:im instance in an "abnormal" way.*
+- *`crash` crashes this dc:im instance by overflowing the call stack.*
+- *`panic` panics this dc:im instance. If the top-of stack is a string, prints it as the panic message.*
+- `author`: 43615
