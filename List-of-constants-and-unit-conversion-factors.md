@@ -1,4 +1,4 @@
-- All constants are calculated on-demand according to the current working precision.
+- All constants are calculated on-demand according to the current working precision. The hard-coded "raw" values are exact.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 - Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see readme for examples).
@@ -32,10 +32,28 @@
 ## Area and volume units with no length equivalent
 - `ac` or `acre`: acre
 - `l`: liter
-- `floz`: fluid ounce
-- `pt`: pint
-- `qt`: quart
-- `gal`: gallon
+### Imperial and US units are distinguished with the prefixes `i` and `u`.
+#### Imperial system:
+- `ifloz`: fluid ounce
+- `ipt`: pint
+- `iqt`: quart
+- `igal`: gallon
+- `ibu` or `ibsh`: bushel
+#### US liquid system:
+- `ufldr`: fluid dram
+- `tsp`: teaspoon
+- `tbsp`: tablespoon
+- `ufloz`: fluid ounce
+- `upt`: pint
+- `uqt`: quart
+- `ugal`: gallon
+- `bbl`: oil barrel
+#### US dry system:
+- `udpt`: dry pint
+- `udqt`: dry quart
+- `udgal`: dry gallon
+- `ubu` or `ubsh`: bushel
+- `dbbl`: dry barrel
 ## Mass units
 - **`kg`: kilogram**
 - `ct`: carat
@@ -48,6 +66,12 @@
 - `h`: hour
 - `d`: day
 - `w`: week
+## Other units
+- **`J`: joule**
+- `cal`: calorie (thermochemical)
+- **`Pa`: pascal**
+- `atm`: atmosphere
+- `psi`: pound per square inch
 ## Special values and functions
 - `time`: current system time in seconds since the Unix epoch
 - `timens`: current system time in nanoseconds since the Unix epoch
