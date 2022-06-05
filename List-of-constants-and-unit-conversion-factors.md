@@ -2,7 +2,9 @@
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 - Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see readme for examples).
-- Shorthand for unit conversion: `[oneunit otherunit]"*`. Numbers at the end of unit names are removed and applied as powers (useful for area and volume conversions).
+- Simplified notation for unit conversion: `[oneunit otherunit]"*` (exactly one space).
+- Signed integers at the beginning of unit names are removed and applied as scale prefixes (10^n).
+- Positive integers at the end of unit names are removed and applied as powers (useful for area and volume conversions).
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
 - `pi`: π, 3.1415926535...
