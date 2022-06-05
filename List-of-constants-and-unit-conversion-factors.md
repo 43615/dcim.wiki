@@ -1,7 +1,7 @@
 - All constants are calculated on-demand according to the current working precision. All hard-coded "raw" values are exact.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
-- Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see readme for examples).
+- Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see [readme](../../#library-of-constants-and-conversion-factors) for examples).
 - Simplified notation for unit conversion: `[oneunit otherunit]"*` (exactly one space).
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10^n).
 - Positive integers at the end of unit names are removed and applied as powers (useful for area and volume conversions).
