@@ -122,7 +122,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
-- `[A] \` executes A as one or more OS commands (separated by `;`). Features of your shell like aliases are not available.
+- `[A] \` executes A as one or more OS commands (separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable.
 - `0 #` marks the beginning of a comment. The rest of the currently executing macro string is discarded.
 
 ## Memory model diagram
