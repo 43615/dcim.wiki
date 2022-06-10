@@ -8,4 +8,4 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Sum the entire stack: `[+]z2-X`
 - Average the entire stack: `zSa[+]la1-XLa/`
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
-- Crude "benchmark" of CPU speed: `[[timens]"]2Xr-P`
+- Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
