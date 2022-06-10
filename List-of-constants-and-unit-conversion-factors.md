@@ -13,14 +13,17 @@
 - `deg` or `°`: 1 degree in radians, π/180
 - `gon` or `grad`: 1 gon/gradian in radians, π/200
 ## Physical constants
-- `c`: speed of light
-- `hbar`: reduced Planck constant
-- `G`: Newtonian gravitational constant
-- `qe`: elementary charge
-- `NA`: Avogadro's number
-- `kB`: Boltzmann constant
-- `u`: Dalton/atomic mass unit
-- `lp`, `tp`, `mp`, `Tp`: Planck length, time, mass, temperature
+- `c`: speed of light, 299792458 m/s
+- `hbar`: reduced Planck constant, 6.62607015e-34/2π Js
+- `G`: Newtonian gravitational constant, 6.674e-11 Nm²/kg²
+- `qe`: elementary charge, 1.602176634e-19 C
+- `NA`: Avogadro's number, 6.02214076e23 mol⁻¹
+- `kB`: Boltzmann constant, 1.380649e-23 J/K
+- `u`: Dalton/atomic mass unit, 1.660539066e-27 kg
+- `lp`: Planck length, 1.6162e-35 m
+- `tp`: Planck time, 5.391e-44 s
+- `mp`: Planck mass, 2.1764e-8 kg
+- `Tp`: Planck temperature, 1.4167e32 K
 ## Length units
 - **`m`: meter**
 - `in`: inch
