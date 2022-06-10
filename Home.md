@@ -11,7 +11,7 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - Objects may also be stored in ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dc:im.
-- Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496.
+- Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496. Numbers that fall outside this range are converted to 0 and ±infinity.
 - Strings are stored in the UTF-8 format internally, but manipulation commands are indexed by characters.
 - Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Tail recursion is optimized, looping macros have constant memory usage.
 
