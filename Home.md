@@ -9,11 +9,11 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
-- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language.
+- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which data *is* code.
 - All "program state" (stack/register contents and parameters) is permanent across one instance of dc:im.
-- Numbers are stored in the form (mantissa 0.5≤m<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496. Numbers that fall outside this range are converted to 0 and ±infinity.
-- Strings are stored in the UTF-8 format internally, but manipulation commands are indexed by characters.
-- Nested macro execution is accomplished without "real" recursion and is thus only limited by how many macro strings can be stored in memory. Tail recursion is optimized, looping macros have constant memory usage.
+- Numbers are stored in the form (signed mantissa 0.5≤|m|<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496. Numbers that fall outside this range are converted to 0 and ±infinity.
+- Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
+- Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
