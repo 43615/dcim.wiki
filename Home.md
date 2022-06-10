@@ -36,7 +36,7 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
 - Digits that are too high for the current input base, such as `'a` when input base is 10, are not allowed.
 
 ## String input
-Strings are simply any characters surrounded by `[` and `]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
+Strings are sequences of characters input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
 - Numbers can be input and output in [bases over 36](#environment-parameters) using a special format.
