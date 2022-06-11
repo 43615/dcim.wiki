@@ -85,4 +85,4 @@
 ### Instead of returning a number, the following unit names cause dc:im to exit abnormally.
 - ⚠ *`abort` terminates this dc:im instance, indicating "abnormal" behaviour to the OS.*
 - ⚠ *`crash` crashes this dc:im instance by intentionally overflowing the call stack.*
-- ⚠ *`panic` panics this dc:im instance. If the top-of stack is a string, it is returned as the panic message.*
+- ⚠ *`panic` panics this dc:im instance. If the top-of-stack is a string, it is returned as the panic message.*
