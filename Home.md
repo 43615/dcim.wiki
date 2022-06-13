@@ -94,7 +94,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- 65536 registers are available for usage. This is the only arbitrary limit of the language.
+- 65536 registers are available for usage. This is a somewhat arbitrary limit, but it ensures efficient access.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
 - The DRS becomes disabled after one use by any register manipulation command.
