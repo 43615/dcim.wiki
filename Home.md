@@ -23,9 +23,9 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - `?R` means that command `?` takes a register name (next character) or uses the [direct register selector](#registers).
 - The part after `->` is the output which is pushed to the stack.
 
-## Number input
+## Number input (standard)
 All-features example: `'_123.abcZYX@_987` (valid in base 36)
-- Because `-` is the subtraction operator, `_` is used as the negative sign.
+- Because `-` is the subtraction command, `_` is used as the negative sign (only in standard number i/o).
 - Encountering a second `_` or fractional separator `.` starts a new number. Separating different numbers with spaces is still recommended for clarity.
 - The input base can be changed with `i`, see [below](#environment-parameters).
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
