@@ -105,7 +105,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
-- `lR -> Z` loads the top object of register R without altering it.
+- `lR -> Z` loads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
