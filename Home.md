@@ -117,7 +117,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
 - `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
-- `[A] x` executes macro string A as a series of dc:im commands.
+- `A x` assumes A is a string and executes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
 - `[A] #B.0.. X` executes A B times. Unlike simply repeating the string (`*x`), this is affected by `Q`.
 - `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
