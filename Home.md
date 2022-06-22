@@ -1,3 +1,5 @@
+# Full reference manual
+
 This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
 
 Examples are not listed here, see [this page](wiki/Useful-example-macros).
@@ -10,17 +12,17 @@ Examples are not listed here, see [this page](wiki/Useful-example-macros).
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which data *is* code.
-- All "program state" (stack/register contents and parameters) is permanent across one instance of dc:im.
+- All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in the form (signed mantissa 0.5≤|m|<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496. Numbers that fall outside this range are converted to 0 and ±infinity.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
 
 ## Notation conventions for command signatures
-- Argument type abbreviations: `0`: no arguments (niladic), `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
+- Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are wasted.
 - Similar commands with identical signatures are documented together for brevity.
 - Commands that expect integers always implicitly round numbers "towards zero" (discarding the fractional part).
-- `?R` means that command `?` takes a register name (next character) or uses the [direct register selector](#registers).
+- `█R` means that command `█` takes a register name (next character) or uses the [direct register selector](#registers).
 - The part after `->` is the output which is pushed to the stack.
 
 ## Number input (standard)
@@ -42,7 +44,7 @@ Strings are sequences of characters input `[within square brackets]`. Nesting is
 - Numbers can be input and output in [bases over 36](#environment-parameters) using a special format.
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
 - Example: `(-123 456.789@-4321)` (valid in base 790 and higher)
-- As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs.
+- As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
@@ -50,11 +52,13 @@ Strings are sequences of characters input `[within square brackets]`. Nesting is
 
 ## Printing commands
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
-- `0 p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
-- `0 f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
+
+Printing of numbers is always controlled by the [parameters K and O](#environment-parameters).
+- `p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
+- `f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
 - `A P` pops one object and prints it with a newline.
-- `0 FR` prints the entire register R, including arrays.
+- `FR` prints the entire register R, including arrays.
 
 ## Arithmetic and string manipulation commands
 - `#A #B + -> #Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
@@ -62,70 +66,71 @@ For disambiguation, all niladic printing commands (intended for interactive/diag
 - `#A #B * -> #Z` or `[A] #B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
 - `#A #B / -> #Z` or `[A] #B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
 - `#A. #B. % -> #Z.` computes A modulo B.
-- `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at character B, pushing the left side Y (B characters long) and the right side Z.
+- `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
 - `#A #B ^ -> #Z` raises A to the Bth power.
 - `#A. #B. #C. | -> #Z.0..` computes A^B mod C efficiently and with higher limits.
 - `#A v -> #Z` computes the positive square root of A.
 - `#A #B V -> #Z` computes the principal Bth root of A. Equivalent to A^(1/B).
 - `#A g -> #Z` or `[A] g -> #Z.0..` computes the natural logarithm of A or the length of string A.
-- `#A #B G -> #Z` computes the Bth logarithm of A. Equivalent to ln(A)/ln(B).
+- `#A #B G -> #Z` computes the Bth logarithm of A. Exactly equivalent to ln(A)/ln(B).
 - `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
 - `#A.1.. N -> #Z.` generates a random integer 0≤Z<A.
 - `[A] " -> #Z` or `#A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
-- `0 c` clears the entire stack.
+- `c` clears the entire stack.
 - `#A.0.. C` removes the top A objects from the stack.
-- `0 d` duplicates the top-of-stack.
+- `d` duplicates the top-of-stack.
 - `#A.0.. D` duplicates the top A objects of the stack.
-- `0 r` swaps the top 2 objects of the stack.
+- `r` swaps the top 2 objects of the stack.
 - `#A. R` rotates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
-- `0 z -> #Z.` pushes the depth of the main stack (amount of objects).
+- `z -> #Z.0..` pushes the depth of the main stack (amount of objects).
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
 - `#A.-1.. k`: Output precision, amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
-- `#A.2.. io`: Input and output bases. Default = 10.
+- `#A.2.. io`: Input and output bases. Default = 10. Values over 36 invoke a custom ["any-base" format](#any-base-input-and-output).
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
-- `0 KIOW -> #Z.` pushes a parameter to the stack.
-- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
-- `0 {` creates a new parameter context with defaults `_1k 10i 10o`.
-- `0 }` returns to the previous context or resets the parameters if no previous context exists.
+- `KIOW -> #Z.` pushes a parameter to the stack.
+- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
+- `{` creates a new parameter context with defaults `_1k 10i 10o`.
+- `}` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
 - 65536 registers are available for usage. This is a somewhat arbitrary limit, but it ensures efficient access.
-- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" contains one principal normal object as well as an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
+- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
 - The DRS becomes disabled after one use by any register manipulation command.
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
-- `0 lR -> Z` loads the top object of register R without altering it.
-- `0 LR -> Z` pops an object from register R.
+- `lR -> Z` loads the top object of register R without altering it.
+- `LR -> Z` pops an object from register R.
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
 - `j` and `J` are like `l` and `L`, but load to the buffer instead of the main stack.
 - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
-- `0 ZR -> #Z.` pushes the depth of register R.
+- `ZR -> #Z.0..` pushes the depth of register R.
 
 ## Macros and string conversion
-- `#A. a -> [Z]` or `[A] a -> #Z.` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
-- `#A. A -> [Z]` or `[A] A -> #Z.` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
+- `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
+- `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 - `[A] x` executes macro string A as a series of dc:im commands.
 - `[A] #B.0.. X` executes A B times. Unlike simply repeating the string (`*x`), this is affected by `Q`.
-- `0 !` inverts the next comparison operator. Double negation is allowed.
+- `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `0 q` exits dc:im immediately. If the [DRS](#Registers) is set, its value is used as the exit code.
+- `q` exits dc:im immediately. If the [DRS](#Registers) is set, its value is used as the exit code.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
-- `0 ?` prompts for one line of input and executes it. Enables scripts to request user input.
+- `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
-- `0 #` marks the beginning of a comment. The rest of the currently executing macro string is discarded.
+- `#` marks the beginning of a comment. The rest of the currently executing macro string is discarded. In file mode, all comments are removed before executing the script.
 
 ## Memory model diagram
+Note: "theoretically unlimited" only means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
 ```
 Basic object "Obj":
 +--------+
@@ -150,7 +155,7 @@ Register object "RegObj":
 +-----+-----+-----+----
 Each RegObj has its own array.
 Note that arrays are continuous (all lower indices are always valid to read from).
-Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0.
+Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using the current working precision).
 
 Register:
 +--------+--------+--------+----
@@ -158,7 +163,7 @@ Register:
 +--------+--------+--------+----
 RegObj buffer:
 +--------+
-| RegObj | initialized with number 0 and empty array
+| RegObj | initialized with number 0 (W=256) and empty array
 +--------+
 s and l overwrite and copy the top RegObj's principal Obj, S and L push and pop the whole RegObj (which wastes the array).
 There is also a buffer for one RegObj, which is written to by `j`/`J` and read from by `h`/`H` (preserving the array).
