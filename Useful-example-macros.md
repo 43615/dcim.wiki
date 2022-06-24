@@ -7,5 +7,6 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Infinite loop with constant memory usage (CPU stress test): `[lax]salax`
 - Sum the entire stack: `[+]z2-X`
 - Average the entire stack: `zSa[+]la1-XLa/`
+- Factorial (assuming positive integer): `d1-dSa[d1-]rX[*]LaX`
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
