@@ -1,21 +1,26 @@
 # Full reference manual
 
-This page details the behavior of all available language features. For a list of operating modes, run `dcim h`.
+This page details the behavior of all available commands/language features. For a list of operating modes, run `dcim h`.
 
 Examples are not listed here, see [this page](wiki/Useful-example-macros).
 
 ## Introduction, core ideas and working principles
 - dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to an esoteric math-focused programming language.
-- Most (technically all) commands are only one character long, which results in compact but probably hard-to-understand scripts.
+- All commands are only one character long, which results in compact but probably hard-to-understand scripts.
 - The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which data *is* code.
+
+## Technical details
 - All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
-- Numbers are stored in the form (signed mantissa 0.5≤|m|<1 with [W](#environment-parameters) bits of precision) * 2 ^ (exponent in range ±1'073'741'823). In decimal, this corresponds to an exponent range of ≈10^±323'228'496. Numbers that fall outside this range are converted to 0 and ±infinity.
+- Numbers are stored in a binary floating-point format with variable precision:
+  - (signed mantissa 0.5≤|m|<1 with length [W](#environment-parameters)) * 2 ^ (exponent in range ±1'073'741'823)
+- This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value. NaN and ±∞ may cause issues, commands that need integers implicitly convert them to 0.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
+- As tends to happen with Rust, many exceptions are handled and performance is highly optimized.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
@@ -101,6 +106,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - 65536 registers are available for usage. This is a somewhat arbitrary limit, but it ensures efficient access.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
+  - For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).
 - The DRS becomes disabled after one use by any register manipulation command.
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
@@ -121,12 +127,13 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] #B.0.. X` executes A B times. Unlike simply repeating the string (`*x`), this is affected by `Q`.
 - `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `q` exits dc:im immediately. If the [DRS](#Registers) is set, its value is used as the exit code.
+- `q` exits dc:im immediately. If the [DRS](#registers) is set, its value is used as the exit code.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
+  - Note: In Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` clears the screen.
 - `#` marks the beginning of a comment. The rest of the currently executing macro string is discarded. In file mode, all comments are removed before executing the script.
 
 ## Memory model diagram
