@@ -1,4 +1,4 @@
-- All constants are calculated on-demand according to the current working precision. All hard-coded "raw" values are exact.
+- All constants are calculated on-demand according to the current [working precision](./#environment-parameters). All hard-coded "raw" values are exact.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 - Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see [readme](../#library-of-constants-and-conversion-factors) for examples).
