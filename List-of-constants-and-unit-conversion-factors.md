@@ -71,6 +71,7 @@
 - `h`: hour
 - `d`: day
 - `w`: week
+- There are no "month" and "year" values since these units are ambiguous.
 ## Other units
 - **`J`: joule**
 - `cal`: calorie (thermochemical)
