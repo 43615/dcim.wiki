@@ -2,7 +2,8 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Clear screen: `[clear]\` on most *nixes, `[cmd /c cls]\` on Windows
 - Leave only the top element on the stack: `zRz1-C` or `SacLa`
 - Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C` (unsafe: `zsa[laRla1-dsa1!=b]sblbx`)
-  - "Three-point turn" version, assuming regs a and b are empty: `[Sa]z1-X[LaSb]ZaX[Lb]ZbX`
+  - "Three-point turn" version, assuming regs a and b are empty: `zdSz[Sa]rX[LaSb]lzX[Lb]LzX`
+  - *I know these are ridiculously long, there is no simple command for this since it's rarely useful.*
 - Isolate 5th character of string: `5/_1/`
 - Infinite loop with constant memory usage (CPU stress test): `[lax]salax`
 - Sum the entire stack: `[+]z2-X`
