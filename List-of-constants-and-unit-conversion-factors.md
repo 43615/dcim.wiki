@@ -63,7 +63,7 @@
 - `dbbl`: dry barrel
 ## Mass units
 - **`kg`: kilogram**
-  - *Unfortunately, this is the international standard unit. Be mindful when dealing with grams (ng = `-12kg`)*
+  - *Unfortunately, this is the international standard unit. Be mindful when dealing with grams (ng = `-12kg`).*
 - `ct`: carat
 - `oz`: ounce
 - `lb`: pound
@@ -84,6 +84,7 @@
 ## Special values and functions
 - `time`: current system time in seconds since the Unix epoch
 - `timens`: current system time in nanoseconds since the Unix epoch
+  - *Might have less precision on some platforms.*
 - `pid`: OS-assigned process ID of this dc:im instance
 - `author`: 43615
 ### Terminating functions
