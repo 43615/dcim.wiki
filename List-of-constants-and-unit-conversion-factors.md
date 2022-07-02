@@ -3,7 +3,7 @@
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 - Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see [readme](../#library-of-constants-and-conversion-factors) for examples).
 - Simplified notation for unit conversion: `[oneunit otherunit]"*` (exactly one space).
-- Signed integers at the beginning of unit names are removed and applied as scale prefixes (10^n).
+- Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
   - Using explicit numbers instead of the standard SI prefixes resolves ambiguity and allows for arbitrary scaling.
 - Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
 ## Mathematical constants
