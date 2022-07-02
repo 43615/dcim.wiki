@@ -2,7 +2,7 @@
 
 This page details the behavior of all available commands/language features. For a list of operating modes, run `dcim h`.
 
-Examples are not listed here, see [this page](wiki/Useful-example-macros).
+Examples are not listed here, see [this page](wiki/Example-macros).
 
 ## Introduction, core ideas and working principles
 - dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1971.
