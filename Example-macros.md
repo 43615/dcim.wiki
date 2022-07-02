@@ -10,3 +10,10 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Factorial (assuming positive integer): `d1-dSa[d1-]rX[*]LaX`
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
+### Interesting ways of quitting (try to find your own!)
+- `113ax` - value of `q`
+- `69 420 2 7^|ax` - haha funny numbers
+- `1.562tax` - x tan grows rapidly close to xπ2/=
+- `zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzax` - top-of-stack increment
+- `[Quit! ]19*1-gax` - 6 19*114=
+- `[q][x][d]@8Xx` - `[x]` chain reaction, needs a lot of memory
