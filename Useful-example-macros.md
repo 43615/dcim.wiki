@@ -1,5 +1,5 @@
 The complexity is to ensure that no garbage is left in registers. Numbers are in base 10, use `{` and `}` if you're in a different base.
-- Clear screen: `[clear]\` (platform-dependent)
+- Clear screen: `[clear]\` on most *nixes, `[cmd /c cls]\` on Windows
 - Leave only the top element on the stack: `zRz1-C` or `SacLa`
 - Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C` (unsafe: `zsa[laRla1-dsa1!=b]sblbx`)
   - "Three-point turn" version, assuming regs a and b are empty: `[Sa]z1-X[LaSb]ZaX[Lb]ZbX`
