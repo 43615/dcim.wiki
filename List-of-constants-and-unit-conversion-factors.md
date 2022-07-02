@@ -4,6 +4,7 @@
 - Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see [readme](../#library-of-constants-and-conversion-factors) for examples).
 - Simplified notation for unit conversion: `[oneunit otherunit]"*` (exactly one space).
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10^n).
+  - Using explicit numbers instead of the standard SI prefixes resolves ambiguity and allows for arbitrary scaling.
 - Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
@@ -62,6 +63,7 @@
 - `dbbl`: dry barrel
 ## Mass units
 - **`kg`: kilogram**
+  - *Unfortunately, this is the international standard unit. Be mindful when dealing with grams (ng = `-12kg`)*
 - `ct`: carat
 - `oz`: ounce
 - `lb`: pound
