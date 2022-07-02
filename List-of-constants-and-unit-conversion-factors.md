@@ -37,14 +37,15 @@
 ## Area and volume units with no length equivalent
 - `ac` or `acre`: acre
 - `l`: liter
-### Imperial and US units are distinguished with the prefixes `i` and `u`.
-#### Imperial system:
+### Imperial and US units
+*Identical names are distinguished with the prefixes `i` and `u`.*
+#### Imperial system
 - `ifloz`: fluid ounce
 - `ipt`: pint
 - `iqt`: quart
 - `igal`: gallon
 - `ibu` or `ibsh`: bushel
-#### US liquid system:
+#### US liquid system
 - `ufldr`: fluid dram
 - `tsp`: teaspoon
 - `tbsp`: tablespoon
@@ -53,7 +54,7 @@
 - `uqt`: quart
 - `ugal`: gallon
 - `bbl`: oil barrel
-#### US dry system:
+#### US dry system
 - `udpt`: dry pint
 - `udqt`: dry quart
 - `udgal`: dry gallon
@@ -71,7 +72,7 @@
 - `h`: hour
 - `d`: day
 - `w`: week
-- There are no "month" and "year" values since these units are ambiguous.
+- *There are no "month" or "year" values since these units are ambiguous.*
 ## Other units
 - **`J`: joule**
 - `cal`: calorie (thermochemical)
@@ -83,7 +84,8 @@
 - `timens`: current system time in nanoseconds since the Unix epoch
 - `pid`: OS-assigned process ID of this dc:im instance
 - `author`: 43615
-### Instead of returning a number, the following unit names cause dc:im to exit abnormally.
-- ⚠ *`abort` terminates this dc:im instance, indicating "abnormal" behaviour to the OS.*
-- ⚠ *`crash` crashes this dc:im instance by intentionally overflowing the call stack.*
-- ⚠ *`panic` panics this dc:im instance. If the top-of-stack is a string, it is returned as the panic message.*
+### Terminating functions
+*Instead of returning a number, the following unit names cause dc:im to exit abnormally.*
+- ⚠ **`abort` terminates this dc:im instance, indicating "abnormal" behaviour to the OS.**
+- ⚠ **`crash` crashes this dc:im instance by intentionally overflowing the call stack.**
+- ⚠ **`panic` panics this dc:im instance. If the top-of-stack is a string, it is returned as the panic message.**
