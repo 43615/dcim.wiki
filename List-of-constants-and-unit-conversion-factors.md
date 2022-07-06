@@ -39,7 +39,7 @@
 - `ac` or `acre`: acre
 - `l`: liter
 ### Imperial and US units
-*Identical names are distinguished with the prefixes `i` and `u`.*
+*Sad fact: The non-metric volume systems aren't even unified! Identical names are distinguished with the prefixes `i` and `u`.*
 #### Imperial system
 - `ifloz`: fluid ounce
 - `ipt`: pint
@@ -63,7 +63,7 @@
 - `dbbl`: dry barrel
 ## Mass units
 - **`kg`: kilogram**
-  - *Unfortunately, this is the international standard unit. Be mindful when dealing with grams (ng = `-12kg`).*
+  - *Unfortunately, the gram is not the primary international standard unit. Be careful about that (ng = `-12kg`).*
 - `ct`: carat
 - `oz`: ounce
 - `lb`: pound
@@ -74,7 +74,7 @@
 - `h`: hour
 - `d`: day
 - `w`: week
-- *There are no "month" or "year" values since these units are ambiguous.*
+- *There are no "month" or "year" values since these units aren't well-defined (28-31 days per Gregorian calendar month; 365, 365.25, 365.2425 or 365.2421???? days per year depending on definition).*
 ## Other units
 - **`J`: joule**
 - `cal`: calorie (thermochemical)
