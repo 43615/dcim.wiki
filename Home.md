@@ -11,13 +11,13 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
-- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which data *is* code.
+- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which code *is* data.
 
 ## Technical details
 - All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in a binary floating-point format with variable precision:
   - (signed mantissa 0.5≤|m|<1 with length [W](#environment-parameters)) * 2 ^ (exponent in range ±1'073'741'823)
-- This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value. NaN and ±∞ may cause issues, commands that need integers implicitly convert them to 0.
+- This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
 - As tends to happen with Rust, many exceptions are handled and performance is highly optimized.
