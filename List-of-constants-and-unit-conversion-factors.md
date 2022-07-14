@@ -82,6 +82,7 @@
 - `atm`: atmosphere
 - `psi`: pound per square inch
 ## Special values and functions
+*These are not necessarily constant!*
 - `time`: current system time in seconds since the Unix epoch
 - `timens`: current system time in nanoseconds since the Unix epoch
   - *Might have less precision on some platforms.*
