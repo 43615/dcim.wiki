@@ -33,7 +33,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 ## Number input (standard)
 All-features example: `'_123.abcZYX@_987` (valid in base 36)
 - Because `-` is the subtraction command, `_` is used as the negative sign (only in standard number i/o).
-- Encountering a second `_` or fractional separator `.` starts a new number. Separating different numbers with spaces is still recommended for clarity.
+- Encountering a second `_` or fractional separator `.` starts a new number (`...` creates 3 zeros). Separating different numbers with spaces is still recommended for clarity.
 - The input base can be changed with `i`, see [below](#environment-parameters).
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
   - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`1@20` in base 2 = `1048576` in base 10).
@@ -58,7 +58,7 @@ Strings are sequences of characters input `[within square brackets]`. Nesting is
 ## Printing commands
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
 
-Printing of numbers is always controlled by the [parameters K and O](#environment-parameters).
+Printing of numbers is always controlled by the [parameters K and O](#environment-parameters). Negative numbers are printed using `_` to match the input syntax.
 - `p` is the most basic printing command. It prints the top-of-stack with a newline, without altering anything.
 - `f` prints the entire main stack (top object first) without altering it. Useful as a diagnostic tool.
 - `A n` pops one object and prints it without a newline.
@@ -94,7 +94,7 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
 - `#A.-1.. k`: Output precision, amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
-- `#A.2.. io`: Input and output bases. Default = 10. Values over 36 invoke a custom ["any-base" format](#any-base-input-and-output).
+- `#A.2.. io`: Input and output bases. Default = 10. Values over 36 force a custom ["any-base" format](#any-base-input-and-output).
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
 - `KIOW -> #Z.` pushes a parameter to the stack.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
@@ -103,7 +103,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- 65536 registers are available for usage. This is a somewhat arbitrary limit, but it ensures efficient access.
+- 65536 registers are available for usage. This is an arbitrary limit, but it ensures efficient access. This specific value was chosen to enable any character from Unicode's Basic Multilingual Plane to be used as a register name.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
   - For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).
@@ -116,8 +116,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
-- `j` and `J` are like `l` and `L`, but load to the buffer instead of the main stack.
-- `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
+  - `j` and `J` are like `l` and `L`, but load to the buffer (overwriting its previous value) instead of the main stack.
+  - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
 - `ZR -> #Z.0..` pushes the depth of register R.
 
 ## Macros and string conversion
@@ -134,7 +134,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
   - Note: In Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` clears the screen.
-- `#` marks the beginning of a comment. The rest of the currently executing macro string is discarded. In file mode, all comments are removed before executing the script.
+
+## Special
+- `#` marks the beginning of a comment. The rest of the currently executing macro string is discarded. In file mode, all comments are removed (until the end of the line) before executing the script.
+- Any other characters except for whitespace and NUL cause an "invalid command" message when being interpreted as commands.
 
 ## Memory model diagram
 Note: "theoretically unlimited" only means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
