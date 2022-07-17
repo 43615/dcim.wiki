@@ -95,9 +95,9 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
 - `#A.-1.. k`: Output precision, amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
-- `#A.2.. io`: Input and output bases. Default = 10. Values over 36 force a custom ["any-base" format](#any-base-input-and-output).
+- `#A.2.. io`: Input and output bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
 - `#A.1..4294967295 w`: Working precision, mantissa size in bits of all newly created numbers. Default = 256.
-- `KIOW -> #Z.` pushes a parameter to the stack.
+- `KIOW -> #Z.` pushes the corresponding parameter to the stack.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
 - `{` creates a new parameter context with defaults `_1k 10i 10o`.
 - `}` returns to the previous context or resets the parameters if no previous context exists.
