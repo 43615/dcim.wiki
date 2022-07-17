@@ -108,7 +108,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
   - For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).
-- The DRS becomes disabled after one use by any register manipulation command.
+- The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
+  - This single-use behavior avoids intoducing complex new syntax. A manual DRS toggle would be clunky.
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
@@ -117,7 +118,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A #B.0.. :R` saves an object to the top-of-register's array at index B.
 - `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
-  - `j` and `J` are like `l` and `L`, but load to the buffer (overwriting its previous value) instead of the main stack.
+  - `j` and `J` are like `l` and `L`, but load to the buffer (overwriting its previous content) instead of the main stack.
   - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
 - `ZR -> #Z.0..` pushes the depth of register R.
 
@@ -125,7 +126,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
 - `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 - `A x` assumes A is a string and executes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
-- `[A] #B.0.. X` executes A B times. Unlike simply repeating the string (`*x`), this is affected by `Q`.
+- `[A] #B.0.. X` executes A B times.
+  - Unlike simply repeating the string (`*x`), this is affected by `Q` and ensures the strings are separated (`[5]*3x` creates 555, `[5]3X` creates three 5s).
 - `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
 - `q` exits dc:im immediately. If the [DRS](#registers) is set, its value is used as the exit code.
