@@ -41,7 +41,7 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
   - If no mantissa is given before `@`, 1 is implied.
 - To input digits above 9 (a-z or A-Z), the number needs to be prefixed with `'`. All subsequent letters will then also be processed as part of the number until the number is finished (such as on whitespace).
 - "Empty" numbers like `.`, `_` and `'` default to 0.
-- Digits that are too high for the current input base, such as `'a` when input base is 10, are not allowed.
+- Digits that are too high for the current input base, such as `'a` when I=10, are not allowed.
 
 ## String input
 Strings are sequences of characters input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
@@ -130,16 +130,17 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s).
 - `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-- `q` exits dc:im immediately. If the [DRS](#registers) is set, its value is used as the exit code.
+- `q` exits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
-  - Note: In Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` clears the screen.
+  - The syntax is very basic, this is not supposed to be a shell.
+  - Note: In Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` must be used to clear the screen.
 
 ## Special
-- `#` marks the beginning of a comment. The rest of the currently executing macro string is discarded. In file mode, all comments are removed (until the end of the line) before executing the script.
+- `#` marks the beginning of a comment. If a macro string contains it, everything after it is ignored. In file mode, all comments are removed (until the end of the line) before executing the script.
 - Any other characters except for whitespace and NUL cause an "invalid command" message when being interpreted as commands.
 
 ## Memory model diagram
