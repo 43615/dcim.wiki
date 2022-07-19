@@ -11,6 +11,7 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Absolute value: `[_1*]s|d0>|`
   - *Has to use a register for the helper macro, leaves it there. Use `d0>|` on successive runs.*
 - Round down (positive only): `d1+%`
+  - *Rounding is a side effect of all commands that take integers.*
 - Factorial (assuming positive integer): `d1-dSa[d1-]rX[*]LaX`
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
