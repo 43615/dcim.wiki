@@ -6,6 +6,7 @@
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
   - Using explicit numbers instead of the standard SI prefixes resolves ambiguity and allows for arbitrary scaling.
 - Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
+- Valid unit names match `^-?\d*[a-zA-Z°]+\d*$`.
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
 - `pi`: π, 3.1415926535...
