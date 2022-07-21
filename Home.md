@@ -39,7 +39,8 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
   - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`1@20` in base 2 = `1048576` in base 10).
   - If no mantissa is given before `@`, 1 is implied.
-- To input digits above 9 (a-z or A-Z), the number needs to be prefixed with `'`. All subsequent letters will then also be processed as part of the number until the number is finished (such as on whitespace).
+- Digits above 9 (a-z or A-Z) would normally be processed as commands and impossible to input. To force letters to be part of a number, it needs to be prefixed with `'`. This will affect all encountered letters until the number ends (on whitespace or a non-letter command).
+  - *This might seem inelegant since GNU dc just uses capital A-F for hexadecimal digits. However, escaping allows for bases up to 36 and allows A-F to be used as new commands (which they are).*
 - "Empty" numbers like `.`, `_` and `'` default to 0.
 - Digits that are too high for the current input base, such as `'a` when I=10, are not allowed.
 
@@ -47,14 +48,14 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
 Strings are sequences of characters input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
-- Numbers can be input and output in [bases over 36](#environment-parameters) using a special format.
+- Numbers can* be input and output in [bases over 36](#environment-parameters) using a special format.
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
 - Example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
-- Due to a limitation of the current base conversion algorithm, any-base output is limited in the amount of digits that can be printed and may create inaccurate digits at the end of fractional values. It is only guaranteed to be correct for integers of non-extreme size.
+- *\*Due to a limitation of the current base conversion algorithm, any-base output is limited in the amount of digits that can be printed and may create inaccurate digits at the end of fractional values. It is only guaranteed to be correct for integers of non-extreme size.*
 
 ## Printing commands
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
