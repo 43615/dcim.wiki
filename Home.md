@@ -21,7 +21,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
-- As tends to happen with Rust, many exceptions are handled and performance is highly optimized.
+- All input parsing is done on the strings themselves, without pre-parsing into a queue of command tokens or other wasteful techniques.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
@@ -45,7 +45,7 @@ All-features example: `'_123.abcZYX@_987` (valid in base 36)
 - Digits that are too high for the current input base, such as `'a` when I=10, are not allowed.
 
 ## String input
-Strings are sequences of characters input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
+Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
 - Numbers can* be input and output in [bases over 36](#environment-parameters) using a special format.
