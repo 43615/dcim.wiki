@@ -82,6 +82,7 @@
 - **`Pa`: pascal**
 - `atm`: atmosphere
 - `psi`: pound per square inch
+- `torr`: torr
 ## Special values and functions
 *These are not necessarily constant!*
 - `time`: current system time in seconds since the Unix epoch
