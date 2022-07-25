@@ -148,43 +148,44 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 Note: "theoretically unlimited" only means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
 ```
 Basic object "Obj":
-+--------+
-| String |
-+--------+
-| Number |
-+--------+
-|  Type  |
-+--------+
+┌────────┐
+│ String │
+├────────┤
+│ Number │
+├────────┤
+│  Type  │
+└────────┘
 Boolean "Type" (true iff string) solely determines how an object is treated. The thereby "deactivated" field is never used.
 
 Main stack:
-+-----+-----+-----+----
-| Obj | Obj | Obj | ... theoretically unlimited
-+-----+-----+-----+----
+┌─────┬─────┬─────┬────
+│ Obj │ Obj │ Obj │ ... theoretically unlimited
+└─────┴─────┴─────┴────
 
 Register object "RegObj":
-+-----+
-| Obj | principal object (s/l)
-+-------+-------+-------+----
-| Obj 0 | Obj 1 | Obj 2 | ... array of objects (:/;), theoretically unlimited
-+-------+-------+-------+----
+┌─────┐
+│ Obj │ principal object (s/l)
+├─────┴─┬───────┬───────┬────
+│ Obj 0 │ Obj 1 │ Obj 2 │ ... array of objects (:/;), theoretically unlimited
+└───────┴───────┴───────┴────
 Each RegObj has its own array.
-Note that arrays are continuous (all lower indices are always valid to read from).
+Arrays are continuous (all lower indices are always valid to read from).
 Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using the current working precision).
 
 Register:
-+--------+--------+--------+----
-| RegObj | RegObj | RegObj | ... S/L, theoretically unlimited
-+--------+--------+--------+----
+┌────────┬────────┬────────┬────
+│ RegObj │ RegObj │ RegObj │ ... S/L, theoretically unlimited
+└────────┴────────┴────────┴────
 RegObj buffer:
-+--------+
-| RegObj | initialized with number 0 (W=256) and empty array
-+--------+
+┌────────┐
+│ RegObj │ initialized with number 0 (W=256) and empty array
+└────────┘
 s and l overwrite and copy the top RegObj's principal Obj, S and L push and pop the whole RegObj (which wastes the array).
 There is also a buffer for one RegObj, which is written to by `j`/`J` and read from by `h`/`H` (preserving the array).
 
 Array of all registers:
-+------------+------------+------------+-----+----------------+
-| Register 0 | Register 1 | Register 2 | ... | Register 65535 |
-+------------+------------+------------+-----+----------------+
+┌────────────┬────────────┬────────────┬─────┬────────────────┐
+│ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
+└────────────┴────────────┴────────────┴─────┴────────────────┘
+
 ```
