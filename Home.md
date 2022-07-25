@@ -165,9 +165,9 @@ Main stack:
 Register object "RegObj":
 +-----+
 | Obj | principal object (s/l)
-+-----+-----+-----+----
-| Obj | Obj | Obj | ... array of objects (:/;), theoretically unlimited
-+-----+-----+-----+----
++-------+-------+-------+----
+| Obj 0 | Obj 1 | Obj 2 | ... array of objects (:/;), theoretically unlimited
++-------+-------+-------+----
 Each RegObj has its own array.
 Note that arrays are continuous (all lower indices are always valid to read from).
 Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using the current working precision).
