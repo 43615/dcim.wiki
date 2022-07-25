@@ -184,7 +184,7 @@ s and l overwrite and copy the top RegObj's principal Obj, S and L push and pop 
 There is also a buffer for one RegObj, which is written to by `j`/`J` and read from by `h`/`H` (preserving the array).
 
 Array of all registers:
-+----------+----------+----------+-----+----------+
-| Register | Register | Register | ... | Register | size fixed to 65536
-+----------+----------+----------+-----+----------+
++------------+------------+------------+-----+----------------+
+| Register 0 | Register 1 | Register 2 | ... | Register 65535 |
++------------+------------+------------+-----+----------------+
 ```
