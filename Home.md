@@ -170,7 +170,7 @@ Register object "RegObj":
 └───────┴───────┴───────┴────
 Each RegObj contains one principal Obj and an optional indexed array of Objs.
 Arrays are continuous (all indices in the initialized range are always valid to read from).
-Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using the current working precision).
+Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (current W).
 Manual freeing isn't possible, arrays can only grow.
 
 Register:
