@@ -8,7 +8,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1970-72 *(predating C!)*.
 - It implements a unique RPN calculator/stack machine/programming language using simple atomic commands. Applications range from a powerful interactive calculator to an esoteric math-focused programming language.
 - All commands are only one character long, which results in compact but probably hard-to-understand scripts.
-- The main working area is a (theoretically unlimited) ***one-dimensional stack*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
+- The main working area is a (theoretically unlimited) ***stack/LIFO queue*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which code *is* data.
