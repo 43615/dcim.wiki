@@ -168,24 +168,25 @@ Register object "RegObj":
 ├─────┴─┬───────┬───────┬────
 │ Obj 0 │ Obj 1 │ Obj 2 │ ... array of objects (:/;), theoretically unlimited
 └───────┴───────┴───────┴────
-Each RegObj has its own array.
-Arrays are continuous (all lower indices are always valid to read from).
+Each RegObj contains one principal Obj and an optional indexed array of Objs.
+Arrays are continuous (all indices in the initialized range are always valid to read from).
 Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using the current working precision).
+Manual freeing isn't possible, arrays can only grow.
 
 Register:
 ┌────────┬────────┬────────┬────
 │ RegObj │ RegObj │ RegObj │ ... S/L, theoretically unlimited
 └────────┴────────┴────────┴────
+
 RegObj buffer:
 ┌────────┐
 │ RegObj │ initialized with number 0 (W=256) and empty array
 └────────┘
-s and l overwrite and copy the top RegObj's principal Obj, S and L push and pop the whole RegObj (which wastes the array).
-There is also a buffer for one RegObj, which is written to by `j`/`J` and read from by `h`/`H` (preserving the array).
+With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
+To solve this, a buffer for one RegObj is available. It can be written to with j/J and read from with h/H.
 
 Array of all registers:
 ┌────────────┬────────────┬────────────┬─────┬────────────────┐
 │ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
 └────────────┴────────────┴────────────┴─────┴────────────────┘
-
 ```
