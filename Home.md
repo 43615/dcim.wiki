@@ -17,7 +17,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in a binary floating-point format with variable precision:
   - (signed mantissa 0.5≤|m|<1 with length [W](#environment-parameters)) * 2 ^ (exponent in range ±1'073'741'823)
-  - The normally implied 1 at the start of the mantissa is stored explicitly here, meaning that W=1 can only store powers of 2. Thus, to achieve the same precision as an IEEE 754 `double`, W must be set to 54.
+  - *The normally implied 1 at the start of the mantissa is stored explicitly here, meaning that W=1 can only store powers of 2. Thus, to achieve the same precision as an IEEE 754 `double`, W must be set to 54.*
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
@@ -108,9 +108,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - 65536 registers are available for usage. This is an arbitrary limit, but it ensures efficient access. This specific value was chosen to enable any character from Unicode's Basic Multilingual Plane to be used as a register name.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
-  - For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).
+  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
 - The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
-  - This single-use behavior avoids intoducing complex new syntax. A manual DRS toggle would be clunky.
+  - *This single-use behavior avoids intoducing complex new syntax. A manual DRS toggle would be clunky.*
 - `#A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` saves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
@@ -124,23 +124,24 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `ZR -> #Z.0..` pushes the depth of register R.
 
 ## Macros and string conversion
-- `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
-- `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 - `A x` assumes A is a string and executes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
 - `[A] #B.0.. X` executes A B times.
-  - `X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s).
+  - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s).*
 - `!` inverts the next comparison operator. Double negation is allowed.
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
 - `q` exits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
 - `#A.0.. Q` exits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
-- `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
-- `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
-- `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
-  - The syntax is very basic, this is not supposed to be a shell.
-  - Note: In Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` must be used to clear the screen.
+- `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
+- `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 
 ## Special
+- `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
+  - *Enables easy usage of scripts from within interactive mode.*
+- `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
+- `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
+  - *The syntax is very basic, this is not supposed to be a shell.*
+  - *Keep in mind that in Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` must be used to clear the screen.*
 - `#` marks the beginning of a comment. If a macro string contains it, everything after it is ignored. In file mode, all comments are removed (until the end of the line) before executing the script.
 - Any other characters except for whitespace and NUL cause an "invalid command" message when being interpreted as commands.
 
