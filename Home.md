@@ -195,3 +195,6 @@ Array of all registers:
 │ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
 └────────────┴────────────┴────────────┴─────┴────────────────┘
 ```
+
+## Command overview/cheat sheet
+![dcim](https://user-images.githubusercontent.com/53740368/186768573-c118c368-3b02-40e8-b7d7-8704b36bb6a2.png)
