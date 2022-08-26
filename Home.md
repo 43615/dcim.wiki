@@ -198,4 +198,4 @@ Array of all registers:
 
 ## Command overview/cheat sheet
 Black commands are present in GNU dc, blue commands are new and red commands are altered (incompatible).
-![dcim](https://user-images.githubusercontent.com/53740368/186768573-c118c368-3b02-40e8-b7d7-8704b36bb6a2.png)
+![dcim](https://user-images.githubusercontent.com/53740368/186794261-67d75254-8994-4178-9199-c9a560432038.png)
