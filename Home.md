@@ -130,6 +130,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] #B.0.. X` e***x***ecutes A B times.
   - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s).*
 - `!` inverts the next comparison operator. Double negation is allowed.
+  - *Negation status only persists within the current line of input in `-i` and the current expression/script in `-e`/`-f`.*
 - `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - *Comparison of strings is possible with `a`/`A` (below).*
 - `q` ***q***uits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
