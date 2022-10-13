@@ -15,9 +15,9 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 
 ## Technical details
 - All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
-- Numbers are stored in a binary floating-point format with variable precision:
+- Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
   - (signed mantissa 0.5≤|m|<1 with length [W](#environment-parameters)) * 2 ^ (exponent in range ±1'073'741'823)
-  - *The normally implied 1 at the start of the mantissa is stored explicitly here, meaning that W=1 can only store powers of 2. For example, to achieve the same precision as an IEEE 754 `double`, W must be set to 54.*
+  - *The normally implied 1 at the start of the mantissa is stored explicitly here, meaning that W=1 can only store powers of 2. For example, to achieve the same precision as IEEE 754 "double", W must be set to 54.*
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls are optimized, looping macros have constant memory usage.
