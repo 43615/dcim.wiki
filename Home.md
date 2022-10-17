@@ -32,7 +32,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - The part after `->` is the output which is pushed to the stack.
 
 ## Number input (standard)
-All-features example: `'_123.abcZYX@_987` (valid in base 36)
+"Pangram" example: `'_123.abcZYX@_987` (valid in base 36)
 - Because `-` is the subtraction command, `_` is used as the negative sign (only in standard number i/o).
 - Encountering a second `_` or fractional separator `.` starts a new number (`...` creates 3 zeros). Separating different numbers with spaces is still recommended for clarity.
 - The input base can be changed with `i`, see [below](#environment-parameters).
@@ -50,7 +50,7 @@ Strings are sequences of Unicode characters. They can be input `[within square b
 ## Any-base input and output
 - Numbers can* be input and output in [bases over 36](#environment-parameters) using a special format.
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
-- Example: `(-123 456.789@-4321)` (valid in base 790 and higher)
+- "Pangram" example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
