@@ -83,7 +83,7 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 - `'A ° -> 'Z` converts a degree value to radians. Equivalent to `[°]"*`.
 - `'A uytUYT -> 'Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
   - *Mnemonic/reason for placement: On QWERTY, this is one of two three-key runs not used by GNU dc. T matches "tangent", sin and cos are next to it to create the traditional three-key layout found on many calculators (albeit reversed).*
-- `'A.1.. N -> 'Z.` generates a ra***n***dom integer 0≤Z<A.
+- `'A.1.. N -> 'Z.` generates a ra***n***dom integer 0≤Z<A. Mersenne twister with high-entropy seeds, can't vouch for cryptographic security.
 - `[A] " -> 'Z` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors).
 
 ## String manipulation
