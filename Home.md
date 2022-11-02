@@ -24,7 +24,7 @@ Examples are not listed here, see [this page](wiki/Example-macros).
 - All command parsing is done directly on the strings, which are stored in reverse to work in O(n) time. Because all programming is done via strings, such optimizations are significant.
 
 ## Notation conventions for command signatures
-- Argument type abbreviations: `A`: any type, `[B]`: string, `#C`: number, `#D.`: integer, `#E.1..10`: integer in range 1-10 (inclusive).
+- Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are wasted.
 - Similar commands with identical signatures are documented together for brevity.
 - Commands that expect integers always implicitly round numbers "towards zero" (discarding the fractional part).
@@ -68,39 +68,39 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 - `FR` prints the entire (***f***ull) register R, including arrays.
 
 ## Arithmetic and string manipulation commands
-- `#A #B + -> #Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
-- `#A #B - -> #Z` or `[A] #B. - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
-- `#A #B * -> #Z` or `[A] #B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
-- `#A #B / -> #Z` or `[A] #B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
-- `#A. #B. % -> #Z.` computes A modulo B.
-- `#A. #B. ~ -> #Y. #Z.0..` or `[A] #B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
-- `#A #B ^ -> #Z` raises A to the Bth power.
-- `#A. #B. #C. | -> #Z.0..` computes A^B mod C efficiently and with higher limits.
-- `#A v -> #Z` computes the positive square root (***√***) of A.
-- `#A #B V -> #Z` computes the principal Bth root (***√***) of A. Equivalent to A^(1/B).
-- `#A g -> #Z` or `[A] g -> #Z.0..` computes the natural lo***g***arithm of A or the length of string A.
-- `#A #B G -> #Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
-- `#A ° -> #Z` converts a degree value to radians. Equivalent to `[°]"*`.
-- `#A uytUYT -> #Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
+- `'A 'B + -> 'Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
+- `'A 'B - -> 'Z` or `[A] 'B. - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
+- `'A 'B * -> 'Z` or `[A] 'B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
+- `'A 'B / -> 'Z` or `[A] 'B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
+- `'A. 'B. % -> 'Z.` computes A modulo B.
+- `'A. 'B. ~ -> 'Y. 'Z.0..` or `[A] 'B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
+- `'A 'B ^ -> 'Z` raises A to the Bth power.
+- `'A. 'B. 'C. | -> 'Z.0..` computes A^B mod C efficiently and with higher limits.
+- `'A v -> 'Z` computes the positive square root (***√***) of A.
+- `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Equivalent to A^(1/B).
+- `'A g -> 'Z` or `[A] g -> 'Z.0..` computes the natural lo***g***arithm of A or the length of string A.
+- `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
+- `'A ° -> 'Z` converts a degree value to radians. Equivalent to `[°]"*`.
+- `'A uytUYT -> 'Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
   - *Mnemonic/reason for placement: On QWERTY, this is one of two three-key runs not used by GNU dc. T matches "tangent", sin and cos are next to it to create the traditional three-key layout found on many calculators (albeit reversed).*
-- `#A.1.. N -> #Z.` generates a ra***n***dom integer 0≤Z<A.
-- `[A] " -> #Z` or `#A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
+- `'A.1.. N -> 'Z.` generates a ra***n***dom integer 0≤Z<A.
+- `[A] " -> 'Z` or `'A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
 - `c` ***c***lears the entire stack.
-- `#A.0.. C` ***c***lears the top A objects from the stack.
+- `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
-- `#A.0.. D` ***d***uplicates the top A objects of the stack.
+- `'A.0.. D` ***d***uplicates the top A objects of the stack.
 - `r` swaps (***r***everses) the top 2 objects of the stack.
-- `#A. R` ***r***otates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
-- `z -> #Z.0..` pushes the depth of the main stack (amount of objects).
+- `'A. R` ***r***otates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
+- `z -> 'Z.0..` pushes the depth of the main stack (amount of objects).
 
 ## Environment parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
-- `#A.-1.. k`: Output precision (originally "s***k***ale"), amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
-- `#A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
-- `#A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 256.
-- `KIOW -> #Z.` pushes the corresponding parameter to the stack.
+- `'A.-1.. k`: Output precision (originally "s***k***ale"), amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
+- `'A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format]('any-base-input-and-output).
+- `'A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 256.
+- `KIOW -> 'Z.` pushes the corresponding parameter to the stack.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
 - `{` creates a new parameter context with defaults `_1k 10i 10o`.
 - `}` returns to the previous context or resets the parameters if no previous context exists.
@@ -113,32 +113,32 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
 - The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
-- `#A.0..65535 ,` writes to the DRS and enables it.
+- `'A.0..65535 ,` writes to the DRS and enables it.
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
-- `A #B.0.. :R` saves an object to the top-of-register's array at index B.
-- `#A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
+- `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
+- `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `j` and `J` are like `l` and `L`, but load to the buffer (overwriting its previous content) instead of the main stack.
   - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
   - *Mnemonics: J looks like a flipped L, H is next to it on QWERTY.*
-- `ZR -> #Z.0..` pushes the depth of register R.
+- `ZR -> 'Z.0..` pushes the depth of register R.
 
 ## Macros and string conversion
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
-- `[A] #B.0.. X` e***x***ecutes A B times.
+- `[A] 'B.0.. X` e***x***ecutes A B times.
   - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s).*
 - `!` inverts the next comparison operator. Double negation is allowed.
   - *Negation status only persists within the current line of input in `-i` and the current expression/script in `-e`/`-f`.*
-- `#A #B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
+- `'A 'B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - *Comparison of strings is possible with `a`/`A` (below).*
 - `q` ***q***uits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
-- `#A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
+- `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
-- `#A.0..1114111 a -> [Z]` or `[A] a -> #Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
-- `#A. A -> [Z]` or `[A] A -> #Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
+- `'A.0..1114111 a -> [Z]` or `[A] a -> 'Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
+- `'A. A -> [Z]` or `[A] A -> 'Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
 
 ## Special
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
