@@ -85,6 +85,9 @@
 - `torr`: torr
 ## Special values and functions
 *These are not necessarily constant!*
+- `inf`: +∞
+- `ninf`: -∞
+- `nan`: NaN
 - `time`: current system time in seconds since the Unix epoch
 - `timens`: current system time in nanoseconds since the Unix epoch
   - *Might have less precision on some platforms.*
