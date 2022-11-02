@@ -57,7 +57,7 @@ Strings are sequences of Unicode characters. They can be input `[within square b
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
 - *\*Due to a limitation of the current base conversion algorithm, any-base output is limited in the amount of digits that can be printed and may create inaccurate digits at the end of fractional values. It is only guaranteed to be correct for integers of non-extreme size.*
 
-## Printing commands
+## Printing
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
 
 Printing of numbers is always controlled by the [parameters K and O](#environment-parameters). Negative numbers are printed using `_` to match the input syntax.
@@ -67,24 +67,37 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 - `A P` ***p***ops one object and ***p***rints it with a newline.
 - `FR` prints the entire (***f***ull) register R, including arrays.
 
-## Arithmetic and string manipulation commands
-- `'A 'B + -> 'Z` or `[A] [B] + -> [Z]` adds two numbers or concatenates two strings.
-- `'A 'B - -> 'Z` or `[A] 'B. - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
-- `'A 'B * -> 'Z` or `[A] 'B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
-- `'A 'B / -> 'Z` or `[A] 'B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
-- `'A. 'B. % -> 'Z.` or `[A] 'B.0.. % -> [Z]` computes A modulo B or isolates the Bth character of A (starting at 0).
-- `'A. 'B. ~ -> 'Y. 'Z.0..` or `[A] 'B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
-- `'A 'B ^ -> 'Z` or `[A] [B] ^ -> 'Z.-1..` raises A to the Bth power or searches for B in A, pushing the character index of the first match (-1 if not found).
-- `'A. 'B. 'C. | -> 'Z.0..` or `[A] [B] [C] | -> [Z]` computes A^B mod C efficiently and with higher limits or searches A for occurences of B, replacing them with C.
+## Arithmetic
+- `'A 'B + -> 'Z` adds two numbers.
+- `'A 'B - -> 'Z` subtracts B from A.
+- `'A 'B * -> 'Z` multiplies two numbers.
+- `'A 'B / -> 'Z` divides A by B.
+- `'A. 'B. % -> 'Z.` computes A modulo B.
+- `'A. 'B. ~ -> 'Y. 'Z.0..` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive).
+- `'A 'B ^ -> 'Z` raises A to the Bth power.
+- `'A. 'B. 'C. | -> 'Z.0..` computes A^B mod C efficiently and with higher limits.
 - `'A v -> 'Z` computes the positive square root (***√***) of A.
 - `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Equivalent to A^(1/B).
-- `'A g -> 'Z` or `[A] g -> 'Z.0..` computes the natural lo***g***arithm of A or the length of string A.
+- `'A g -> 'Z` computes the natural lo***g***arithm of A.
 - `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
 - `'A ° -> 'Z` converts a degree value to radians. Equivalent to `[°]"*`.
 - `'A uytUYT -> 'Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
   - *Mnemonic/reason for placement: On QWERTY, this is one of two three-key runs not used by GNU dc. T matches "tangent", sin and cos are next to it to create the traditional three-key layout found on many calculators (albeit reversed).*
 - `'A.1.. N -> 'Z.` generates a ra***n***dom integer 0≤Z<A.
-- `[A] " -> 'Z` or `'A " -> [Z]` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors) or converts number A to its string representation as if it was printed.
+- `[A] " -> 'Z` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors).
+
+## String manipulation
+These are "overloaded" versions of arithmetic commands with the same adicity, but different types.
+- `[A] [B] + -> [Z]` concatenates two strings.
+- `[A] 'B. - -> [Z]` removes |B| characters from string A: from the back if B>0 or from the front if B<0.
+- `[A] 'B. * -> [Z]` repeats string A |B| times, reversing it if B<0.
+- `[A] 'B. / -> [Z]` truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
+- `[A] 'B.0.. % -> [Z]` isolates the Bth character of A (starting at 0).
+- `[A] 'B.0.. ~ -> [Y] [Z]` splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
+- `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
+- `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C.
+- `[A] g -> 'Z.0..` pushes the length of string A.
+- `'A " -> [Z]` converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
 - `c` ***c***lears the entire stack.
