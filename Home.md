@@ -72,10 +72,10 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 - `'A 'B - -> 'Z` or `[A] 'B. - -> [Z]` subtracts B from A or removes |B| characters from string A: from the back if B>0 or from the front if B<0.
 - `'A 'B * -> 'Z` or `[A] 'B. * -> [Z]` multiplies two numbers or repeats string A |B| times, reversing it if B<0.
 - `'A 'B / -> 'Z` or `[A] 'B. / -> [Z]` divides A by B or truncates string A to length |B|, removing characters from the back if B>0 or from the front if B<0.
-- `'A. 'B. % -> 'Z.` computes A modulo B.
+- `'A. 'B. % -> 'Z.` or `[A] 'B.0.. % -> [Z]` computes A modulo B or isolates the Bth character of A (starting at 0).
 - `'A. 'B. ~ -> 'Y. 'Z.0..` or `[A] 'B.0.. ~ -> [Y] [Z]` performs Euclidean division of A by B, pushing the floor quotient Y and the remainder Z (always positive), or splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
-- `'A 'B ^ -> 'Z` raises A to the Bth power.
-- `'A. 'B. 'C. | -> 'Z.0..` computes A^B mod C efficiently and with higher limits.
+- `'A 'B ^ -> 'Z` or `[A] [B] ^ -> 'Z.-1..` raises A to the Bth power or searches for B in A, pushing the character index of the first match (-1 if not found).
+- `'A. 'B. 'C. | -> 'Z.0..` or `[A] [B] [C] | -> [Z]` computes A^B mod C efficiently and with higher limits or searches A for occurences of B, replacing them with C.
 - `'A v -> 'Z` computes the positive square root (***√***) of A.
 - `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Equivalent to A^(1/B).
 - `'A g -> 'Z` or `[A] g -> 'Z.0..` computes the natural lo***g***arithm of A or the length of string A.
