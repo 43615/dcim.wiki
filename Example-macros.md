@@ -4,7 +4,6 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C` (unsafe: `zsa[laRla1-dsa1!=b]sblbx`)
   - "Three-point turn" version, assuming regs a and b are empty: `zdSz[Sa]rX[LaSb]lzX[Lb]LzX`
   - *I know these are ridiculously long, there is no simple command for this since it's rarely useful.*
-- Isolate 5th character of string: `5/_1/`
 - Infinite loop with constant memory usage (CPU stress test): `[lax]salax`
 - Sum the entire stack: `[+]z2-X`
 - Average the entire stack: `zSa[+]la1-XLa/`
@@ -16,6 +15,9 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
 - Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
+- Object type detectors, run `n` if number and `s` if string:
+  - Assume number: `zSz0+zLz2D=n!=s`
+  - Assume string: `zSz[]+zLz2D=s!=n`
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
 - `69 420 2 7^|ax` - haha funny numbers
