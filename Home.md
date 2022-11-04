@@ -220,7 +220,7 @@ Parameter stack:
 ├────┼────┼────┤
 │ O0 │ O1 │ O2 │
 └────┴────┴────┴────
-All relevant commands (kiowKIOWpfnPF and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
+All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
 } destroys the top entry, creating a new one if the stack becomes empty.
 ```
 
