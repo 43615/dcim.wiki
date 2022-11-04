@@ -24,4 +24,4 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - `1.562tax` - x tan grows rapidly close to xπ2/=
 - `zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzax` - top-of-stack increment
 - `[Quit! ]19*1-gax` - 6 19*114=
-- `[qxd]1~1~@8Xx` - chain reaction using `[x]`, needs a lot of memory (`@7` for lite version)
+- `[qxd]1~1~@8Xx` - chain reaction using `[x]`, needs ~10G of memory (`@7` for lite version)
