@@ -211,6 +211,17 @@ Array of all registers:
 ┌────────────┬────────────┬────────────┬─────┬────────────────┐
 │ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
 └────────────┴────────────┴────────────┴─────┴────────────────┘
+
+Parameter stack:
+┌────┬────┬────┬────
+│ K0 │ K1 │ K2 │
+├────┼────┼────┤
+│ I0 │ I1 │ I2 │ ...
+├────┼────┼────┤
+│ O0 │ O1 │ O2 │
+└────┴────┴────┴────
+All relevant commands (kiowKIOWpfnPF and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
+} destroys the top entry, creating a new one if the stack becomes empty.
 ```
 
 ## Command overview/cheat sheet
