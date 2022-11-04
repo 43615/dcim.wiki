@@ -215,9 +215,7 @@ Array of all registers:
 Parameter stack:
 ┌────┬────┬────┬────
 │ K0 │ K1 │ K2 │
-├────┼────┼────┤
 │ I0 │ I1 │ I2 │ ...
-├────┼────┼────┤
 │ O0 │ O1 │ O2 │
 └────┴────┴────┴────
 All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
