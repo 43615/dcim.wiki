@@ -18,6 +18,7 @@ The complexity is to ensure that no garbage is left in registers. Numbers are in
 - Object type detectors, run `n` if number and `s` if string:
   - Assume number: `zSz0+zLz2D=n!=s`
   - Assume string: `zSz[]+zLz2D=s!=n`
+- Generate random UUID: `{16o[][16N"+]32X}8~[4~]3X[[-]r++]4X`
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
 - `69 420 2 7^|ax` - haha funny numbers
