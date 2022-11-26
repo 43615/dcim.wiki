@@ -1,4 +1,7 @@
 Many of these are not optimal in terms of length, but serve as understandable explanations of different features. Try to read them in detail and understand what's happening!
+
+I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced programs.
+
 - Clear screen: `[clear]\` on Linux &c, `[cmd /c cls]\` on Windows
 - Leave only the top element on the stack: `zRz1-C` or `SacLa`
 - Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C` (doesn't leave litter)
