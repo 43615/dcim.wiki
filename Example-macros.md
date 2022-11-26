@@ -21,7 +21,7 @@ Many of these are not optimal in terms of length, but serve as understandable ex
 - Generate random UUID: `{16o[][16N"+]32X}8~[4~]3X[[-]r++]4X`
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
-- `69 420 2 7^|ax` - haha funny numbers
+- `69 420 128|ax` - peak comedy numbers, found the magic value of 128 using dc:im itself!
 - `1.562tax` - x tan grows rapidly close to xπ2/=
 - `zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzax` - top-of-stack increment
 - `[6chrs ]19*1-gax` - 6 19*114=
