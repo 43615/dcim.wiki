@@ -1,3 +1,4 @@
+- This list only applies to this implementation and is not a hard specification.
 - All constants are calculated on-demand according to the current [working precision](./#environment-parameters). All hard-coded "raw" values are exact.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
