@@ -98,7 +98,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
   - *Empty B always returns 0.*
 - `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C.
-  - *Empty B results in C being placed between every character (`[abc][][-]|` -> `[-a-b-c-]`).*
+  - *Empty B results in C being inserted between all characters (`[abc][][-]|` -> `[-a-b-c-]`).*
 - `[A] g -> 'Z.0..` pushes the length of string A.
 - `'A " -> [Z]` converts number A to its string representation as if it was printed.
 
