@@ -154,7 +154,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
-- `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes string A as a UTF-8 byte sequence and converts it to a number (first char -> highest value) or reverses the conversion. Invalid byte sequences are checked for.
+- `[A] A -> 'Z.0..` or `'A. A -> [Z]` treats string A as a UTF-8 byte sequence and converts it to an integer representation (first char -> highest value) or reverses the conversion. Invalid byte sequences are checked for.
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> error*
 
 ## Special
