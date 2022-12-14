@@ -153,8 +153,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `q` ***q***uits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
-- `'A.0..1114111 a -> [Z]` or `[A] a -> 'Z.0..1114111` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
-- `'A. A -> [Z]` or `[A] A -> 'Z.0..` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
+- `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts number A to a string containing the character with that number or converts the first character of string A to its numerical value.
+- `[A] A -> 'Z.0..` or `'A. A -> [Z]` splits number A into a sequence of bytes (most significant first) and converts it to a UTF-8 string or converts string A back to its numerical representation. Invalid UTF-8 sequences are checked for.
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413*
 
 ## Special
