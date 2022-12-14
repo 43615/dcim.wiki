@@ -22,6 +22,7 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
   - Assume number: `zSz0+zLz2D=n!=s`
   - Assume string: `zSz[]+zLz2D=s!=n`
 - Generate random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
+  - *2 chars shorter than a UUID!*
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
 - `69 420 128|ax` - peak comedy numbers, found the magic value of 128 using dc:im itself!
