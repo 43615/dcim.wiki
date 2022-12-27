@@ -18,9 +18,6 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
 - Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
-- Object type detectors, run `n` if number and `s` if string:
-  - Assume number: `zSz0+zLz2D=n!=s`
-  - Assume string: `zSz[]+zLz2D=s!=n`
 - Generate random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
   - *2 chars shorter than a UUID!*
 ### Interesting ways of quitting (try to find your own!)
