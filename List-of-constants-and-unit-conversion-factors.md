@@ -76,7 +76,10 @@
 - `h`: hour
 - `d`: day
 - `w`: week
-- *There are no "month" or "year" values since these units aren't well-defined (28-31 days per Gregorian calendar month; 365, 365.25, 365.2425 or 365.2421???? days per year depending on definition).*
+- `mo`: average month (30 d)
+- `a`: common year (365 d)
+- `aj`: Julian year (365.25 d)
+- `ag`: Gregorian year (365.2425 d)
 ## Other units
 - **`J`: joule**
 - `cal`: calorie (thermochemical)
