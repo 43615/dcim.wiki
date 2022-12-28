@@ -1,6 +1,6 @@
 # Full reference manual
 
-This page details the behavior of all available commands/features. For a list of operating modes, run `dcim -h`.
+This page details the behavior of all available language features. For command line options, run `dcim -h`.
 
 Look [here](wiki/Example-macros) for advanced examples.
 
