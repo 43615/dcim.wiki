@@ -1,5 +1,7 @@
 Many of these are not optimal in terms of length, but serve as understandable explanations of different features. Try to read them in detail and understand what's happening!
 
+For a more general introduction, especially for use as a calculator: [Wikipedia article about dc](https://en.wikipedia.org/wiki/dc_(computer_program))
+
 I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced programs.
 
 - Clear screen: `[clear]\` on Linux &c, `[cmd /c cls]\` on Windows
