@@ -66,7 +66,7 @@ Printing of numbers is always controlled by the [parameters K and O](#environmen
 - `f` prints the entire (***f***ull) main stack (top object first) without altering it. Useful as a learning/diagnostic tool.
 - `A n` pops one object and prints it with ***n***o newline.
 - `A P` ***p***ops one object and ***p***rints it with a newline.
-- `FR` prints the entire (***f***ull) register R, including arrays.
+- `FR` prints the entire (***f***ull) register R, including arrays with indices.
 
 ## Arithmetic
 - `'A 'B + -> 'Z` adds two numbers.
