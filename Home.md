@@ -222,8 +222,3 @@ Parameter stack:
 All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
 } destroys the top entry, creating a new one if the stack becomes empty.
 ```
-
-## Command overview/cheat sheet
-Black commands are present in GNU dc, blue commands are new and red commands are altered (incompatible).
-Excuse the jank, this was made quickly using [this](http://www.keyboard-layout-editor.com/) tool.
-![dcim](https://user-images.githubusercontent.com/53740368/186794261-67d75254-8994-4178-9199-c9a560432038.png)
