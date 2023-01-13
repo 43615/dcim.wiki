@@ -137,9 +137,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
 - `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
-  - `j` and `J` are like `l` and `L`, but load to the buffer (overwriting its previous content) instead of the main stack.
-  - `h` and `H` are like `s` and `S`, but read from the buffer (preserving it).
-  - *Mnemonics: J looks like a flipped L, H is next to it on QWERTY.*
+  - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
+  - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
 - `ZR -> 'Z.0..` pushes the depth of register R.
 
 ## Macros and string conversion
@@ -207,7 +206,7 @@ RegObj buffer:
 │ RegObj │ initialized with number 0 (W=256) and empty array
 └────────┘
 With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
-To solve this, a buffer for one RegObj is available. It can be written to with j/J and read from with h/H.
+To solve this, a buffer for one RegObj is available. It can be written to with b and read from with B.
 
 Array of all registers:
 ┌────────────┬────────────┬────────────┬─────┬────────────────┐
