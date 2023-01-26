@@ -193,7 +193,7 @@ Register object "RegObj":
 └───────┴───────┴───────┴────
 Each RegObj contains one principal Obj and an optional indexed array of Objs.
 Arrays are continuous (all indices in the initialized range are always valid to read from).
-Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs with the number 0 (using current W).
+Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs as empty strings.
 Manual freeing isn't possible, arrays can only grow.
 
 Register:
@@ -204,7 +204,7 @@ S and L create and destroy entire RegObjs.
 
 RegObj buffer:
 ┌────────┐
-│ RegObj │ initialized with number 0 (W=256) and empty array
+│ RegObj │ initialized with empty string and 0-sized array
 └────────┘
 With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
 To solve this, a buffer for one RegObj is available. It can be written to with b and read from with B.
