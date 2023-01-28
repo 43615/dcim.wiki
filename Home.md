@@ -123,13 +123,13 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- 65536 registers are available for usage. A limited size ensures efficient access via an array. This specific value was chosen to enable any character from Unicode's Basic Multilingual Plane to be used as a register name.
+- An unlimited amount of numbered registers is available. To ensure efficient access, the first 65536 are preallocated.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
 - The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
-- `'A.0..65535 ,` writes to the DRS and enables it.
+- `'A. ,` or `[A] ,` writes to the DRS and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion)).
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
@@ -209,10 +209,14 @@ RegObj buffer:
 With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
 To solve this, a buffer for one RegObj is available. It can be written to with b and read from with B.
 
-Array of all registers:
+Array of "low" registers:
 ┌────────────┬────────────┬────────────┬─────┬────────────────┐
 │ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
 └────────────┴────────────┴────────────┴─────┴────────────────┘
+Hashmap of "high" registers, arbitrary indices:
+┌────────────┬────────────┬────────────┬────
+│ Register X │ Register Y │ Register Z │ ...
+└────────────┴────────────┴────────────┴────
 
 Parameter stack:
 ┌────┬────┬────┬────
