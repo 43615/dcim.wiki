@@ -23,6 +23,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - All command parsing is done directly on the strings, which are stored in reverse to work in O(n) time. Because all programming is done via strings, such optimizations are significant.
+- The first 65536 registers are preallocated and stored in an array to make accesses more efficient. Other registers (indices outside u16) are created on demand and stored in a hashmap with bigint indices.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
