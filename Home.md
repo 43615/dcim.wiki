@@ -130,7 +130,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
 - The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
-- `'A. ,` or `[A] ,` writes to the DRS and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion)).
+- `'A. ,` or `[A] ,` writes to the DRS and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but with no loss of accuracy).
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
