@@ -16,7 +16,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 ## Technical details
 - All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
-  - (signed mantissa 0.5≤|m|<1 with length [W](#environment-parameters)) * 2 ^ (exponent in range ±1'073'741'823)
+  - (signed mantissa 0.5≤|m|<1 with length [W](#parameters)) * 2 ^ (exponent in range ±1'073'741'823)
   - *The normally implied 1 at the start of the mantissa is stored explicitly here, meaning that W=1 can only store powers of 2. For example, to achieve the same precision as IEEE 754 "double", W must be set to 54.*
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
@@ -37,7 +37,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 "Pangram" example: `'_123.abcZYX@_987` (valid in base 36)
 - Because `-` is the subtraction command, `_` is used as the negative sign (only in standard number i/o).
 - Encountering a second `_` or fractional separator `.` starts a new number (`...` creates 3 zeros). Separating different numbers with spaces is still recommended for clarity.
-- The input base can be changed with `i`, see [below](#environment-parameters).
+- The input base can be changed with `i`, see [below](#parameters).
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
   - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`1@20` in base 2 = `1048576` in base 10).
   - If no mantissa is given before `@`, 1 is implied.
@@ -50,7 +50,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
-- Numbers can* be input and output in [bases over 36](#environment-parameters) using a special format.
+- Numbers can* be input and output in [bases over 36](#parameters) using a special format.
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
 - "Pangram" example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
@@ -62,7 +62,7 @@ Strings are sequences of Unicode characters. They can be input `[within square b
 ## Printing
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
 
-Printing of numbers is always controlled by the [parameters K and O](#environment-parameters). Negative numbers are printed using `_` to match the input syntax.
+Printing of numbers is always controlled by the [parameters K and O](#parameters). Negative numbers are printed using `_` to match the input syntax.
 - `p` is the most basic ***p***rinting command. It prints the top-of-stack with a newline, without altering anything.
 - `f` prints the entire (***f***ull) main stack (top object first) without altering it. Useful as a learning/diagnostic tool.
 - `A n` pops one object and prints it with ***n***o newline.
@@ -112,7 +112,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `'A. R` ***r***otates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
 - `z -> 'Z.0..` pushes the depth of the main stack (amount of objects).
 
-## Environment parameters
+## Parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
 - `'A.-1.. k`: Output precision (originally "s***k***ale"), amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
 - `'A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
@@ -127,7 +127,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - An unlimited amount of numbered registers is available.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
-  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
+  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
 - The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
 - `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but with no loss of accuracy).
