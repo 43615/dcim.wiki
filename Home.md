@@ -23,7 +23,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - All command parsing is done directly on the strings, which are stored in reverse to work in O(n) time. Because all programming is done via strings, such optimizations are significant.
-- The first 65536 registers are preallocated and stored in an array to make accesses more efficient. Other registers (indices outside u16) are created on demand and stored in a hashmap with bigint indices.
+- Registers are stored in a hashmap with bigint indices, and are only allocated when needed.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
@@ -124,13 +124,13 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- An unlimited amount of numbered registers is available. To ensure efficient access, the first 65536 are preallocated.
+- An unlimited amount of numbered registers is available.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
-- Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "direct register selector" (DRS) if it's enabled.
+- Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#environment-parameters).*
-- The DRS becomes disabled after one use by any register manipulation command (even on semantic errors).
+- The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
-- `'A. ,` or `[A] ,` writes to the DRS and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but with no loss of accuracy).
+- `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but with no loss of accuracy).
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
@@ -210,11 +210,7 @@ RegObj buffer:
 With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
 To solve this, a buffer for one RegObj is available. It can be written to with b and read from with B.
 
-Array of "low" registers:
-┌────────────┬────────────┬────────────┬─────┬────────────────┐
-│ Register 0 │ Register 1 │ Register 2 │ ... │ Register 65535 │
-└────────────┴────────────┴────────────┴─────┴────────────────┘
-Hashmap of "high" registers, arbitrary indices:
+Hashmap of registers, arbitrary indices:
 ┌────────────┬────────────┬────────────┬────
 │ Register X │ Register Y │ Register Z │ ...
 └────────────┴────────────┴────────────┴────
