@@ -66,7 +66,7 @@ Other chars, ⇒⇓ on QWERTY:
 - `"` print number to string / get constant by name
 - `\` execute OS command
 - `|` A^B mod C / search A for B and replace with C
-- `,` set direct register selector
+- `,` set register pointer
 - `<` execute register if B<A
 - `.` fractional separator, defaults to 0 on its own
 - `>` execute register if B>A
