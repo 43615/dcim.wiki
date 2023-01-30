@@ -18,7 +18,6 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
   - *Rounding is a side effect of all commands that take integers.*
 - Factorial (assuming positive integer): `d1-dSa[d1-]rX[*]LaX`
 - Recreate number (to apply W change): `{"x}`
-- Clear all registers: `0[d,Z[d,L1C]rX1+]65536X1C`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
 - Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
 - Generate random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
