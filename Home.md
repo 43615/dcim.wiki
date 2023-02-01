@@ -36,7 +36,6 @@ Look [here](wiki/Example-macros) for advanced examples.
 ## Number input (standard)
 "Pangram" example: `'_123.abcZYX@_987` (valid in base 36)
 - Because `-` is the subtraction command, `_` is used as the negative sign (only in standard number i/o).
-- Encountering a second `_` or fractional separator `.` starts a new number (`...` creates 3 zeros). Separating different numbers with spaces is still recommended for clarity.
 - The input base can be changed with `i`, see [below](#parameters).
 - Exponential notation is available and uses `@` instead of the traditional `e`/`E` to work with all input bases unambiguously.
   - The exponent must be a decimal integer regardless of input base. It is always applied to the current input base (`1@20` in base 2 = `1048576` in base 10).
