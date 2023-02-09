@@ -5,8 +5,9 @@ For a more general introduction, especially for use as a calculator: [Wikipedia 
 I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced programs.
 
 - Clear screen: `[clear]\` on Linux &c, `[cmd /c cls]\` on Windows
-- Leave only the top element on the stack: `zRz1-C` or `SacLa`
+- Leave only the top objects on the stack: `zRz1-C` or `SacLa`
 - Reverse the entire stack: `zSa[laRla1-dsa1!=b]SblbxLaLb2C` (doesn't leave litter)
+  - Generalized algorithm for reversing N objects: `NR N1-R N2-R ... 4R 3R r`
   - "Three-point turn" version, assuming regs a and b are empty: `zdSz[Sa]rX[LaSb]lzX[Lb]LzX`
   - *I know these are ridiculously long, there is no simple command for this since it's rarely useful.*
 - Infinite loop with constant memory usage (CPU stress test): `[lax]salax`
