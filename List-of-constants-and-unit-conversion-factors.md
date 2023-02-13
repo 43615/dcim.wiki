@@ -8,7 +8,7 @@
 - Unit conversion doesn't happen automatically, the `"` command only creates a conversion factor in respect to the standard unit of the dimension (in **bold**).
   - To convert from a different unit to the standard one, multiply with the factor.
   - To convert from the standard unit to a different one, divide by the factor.
-- Simplified syntax for unit conversion: `[foo bar]"*` (exactly one space).
+- Combined syntax for unit conversion: `[foo bar]"*` (exactly one space).
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
   - *Using numbers instead of the standard SI prefixes avoids ambiguity and allows for arbitrary scaling.*
 - Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
