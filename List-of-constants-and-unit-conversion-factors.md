@@ -1,19 +1,24 @@
+## Explanation
+### Technical
 - This list only applies to this implementation and is not a hard specification.
 - All constants are calculated on-demand according to the current [working precision](./#environment-parameters). All hard-coded "raw" values are exact.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
-- Units in **bold** are the standard units for their dimension (return 1) and may be omitted when converting (see examples).
-- Simplified syntax for unit conversion: `[oneunit otherunit]"*` (exactly one space).
+### Unit conversion
+- Unit conversion doesn't happen automatically, the `"` command only creates a conversion factor in respect to the standard unit of the dimension (in **bold**).
+  - To convert from a different unit to the standard one, multiply with the factor.
+  - To convert from the standard unit to a different one, divide by the factor.
+- Simplified syntax for unit conversion: `[foo bar]"*` (exactly one space).
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
-  - Using numbers instead of the standard SI prefixes avoids ambiguity and allows for arbitrary scaling.
+  - *Using numbers instead of the standard SI prefixes avoids ambiguity and allows for arbitrary scaling.*
 - Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
-- Usage examples:
-  - `[phi]"` pushes the golden ratio.
-  - `90[deg]"*` converts 90° to radians.
-  - `80[lb]"/` converts 80 kilograms to pounds.
-  - `3[6in nmi]"*` converts 3 million inches to nautical miles.
-  - `5[in3 -2m3]"*` converts 5 cubic inches to cubic centimeters.
-  - `69[w2 21tsp]"*` converts 69 square weeks to zetateaspoons. Nonsense is possible, be careful.
+### Usage examples:
+- `[phi]"` pushes the golden ratio.
+- `90[deg]"*` converts 90° to radians.
+- `80[lb]"/` converts 80 kilograms to pounds.
+- `3[6in nmi]"*` converts 3 million inches to nautical miles.
+- `5[in3 -2m3]"*` converts 5 cubic inches to cubic centimeters.
+- `69[w2 21tsp]"*` converts 69 square weeks to zetateaspoons. Nonsense is possible, be careful.
 
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
