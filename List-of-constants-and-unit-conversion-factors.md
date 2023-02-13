@@ -18,7 +18,7 @@
 - `80[lb]"/` converts 80 kilograms to pounds.
 - `3[6in nmi]"*` converts 3 million inches to nautical miles.
 - `5[in3 -2m3]"*` converts 5 cubic inches to cubic centimeters.
-- `69[w2 21tsp]"*` converts 69 square weeks to zetrateaspoons. Nonsense is possible, be careful.
+- `69[w2 21tsp]"*` converts 69 square weeks to zettateaspoons. Nonsense is possible, be careful.
 
 ## Mathematical constants
 - `e`: Euler's number, 2.7182818284...
