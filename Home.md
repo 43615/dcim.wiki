@@ -158,6 +158,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
 
 ## Special
+*The following 3 commands may be disabled using the `safe` option of `exec` (`-s`|`--safe` cli flag in this implementation).*
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
   - *Enables easy usage of scripts from within interactive mode.*
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
