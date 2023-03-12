@@ -110,7 +110,7 @@
 - `pid`: OS-assigned process ID of this dc:im instance
 - `author`: 43615
 ### Terminating functions
-*Instead of returning a number, the following unit names cause dc:im to exit abnormally.*
+*Instead of returning a number, the following unit names cause dc:im to exit abnormally. They can be disabled with the `safe` toggle.*
 - ⚠ **`abort` terminates this dc:im instance, indicating "abnormal" behaviour to the OS.**
 - ⚠ **`crash` crashes this dc:im instance by intentionally overflowing the call stack.**
 - ⚠ **`panic` panics this dc:im instance.**
