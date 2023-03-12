@@ -1,5 +1,5 @@
-- `a` character ⇌ Unicode value
-- `A` string ⇌ integer from UTF-8 byte seq
+- `a` char ↔ code point
+- `A` string ↔ integer from UTF-8 byte seq
 - `b` pop register to buffer
 - `B` push buffer to register
 - `c` clear stack
@@ -16,7 +16,7 @@
 - `K` get output precision
 - `l` load register
 - `L` pop register
-- `n` pop and print raw
+- `n` pop and print
 - `N` random natural number below A
 - `o` set output base
 - `O` get output base
@@ -43,7 +43,7 @@
 - `z` stack depth
 - `Z` register depth
 
-Other chars, ⇒⇓ on QWERTY:
+Other chars, →↓ on QWERTY:
 - `~` mod and remainder / split string A at index B
 - `!` invert next conditional (<=>)
 - `@` scientific notation input (like e/E)
@@ -59,17 +59,17 @@ Other chars, ⇒⇓ on QWERTY:
 - `=` execute register if B=A
 - `+` add / concat
 - `[]` string input
-- `{}` create/destroy temp parameter context with defaults k,i,o = -1,10,10
+- `{}` create/destroy parameter context with defaults k,i,o = -1,10,10
 - `;` load from register array at [A]
 - `:` save to register array at [B]
-- `'` force number input (to use letters in higher bases)
+- `'` force number input (for bases > 10)
 - `"` print number to string / get constant by name
 - `\` execute OS command
 - `|` A^B mod C / search A for B and replace with C
 - `,` set register pointer
 - `<` execute register if B<A
-- `.` fractional separator, defaults to 0 on its own
+- `.` fractional separator
 - `>` execute register if B>A
 - `/` divide / shorten to B chars (remove from front if neg)
 - `?` prompt for one line of input and execute
-- `°` (not on QWERTY) deg ⇒ rad shorthand
+- `°` deg → rad shorthand
