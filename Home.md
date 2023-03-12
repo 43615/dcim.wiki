@@ -149,7 +149,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Negation status only persists within the current line of input in `-i` and the current expression/script in `-e`/`-f`.*
 - `'A 'B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - *Comparison of strings is possible with `a`/`A` (below).*
-- `q` ***q***uits dc:im immediately. If the [DRS](#registers) is set, its value is returned as the exit code.
+- `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
