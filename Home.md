@@ -154,7 +154,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `?` prompts for one line of input and executes it. Enables scripts to request user input.
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
   - *Only the lowest 32 bits of 'A are considered.*
-- `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer representation (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
+- `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
   - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored.*
 
