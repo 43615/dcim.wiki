@@ -22,6 +22,7 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
 - Generate random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
   - *2 chars shorter than a UUID!*
+- Steal all system memory with the shortest macro possible: `@99dd,:`
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
 - `69 420 128|ax` - peak comedy numbers, found the magic value of 128 using dc:im itself!
