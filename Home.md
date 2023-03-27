@@ -113,12 +113,12 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 
 ## Parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
-- `'A.-1.. k`: Output precision (originally "s***k***ale"), amount of digits after the period. If set to -1, as many digits are printed as is necessary to reconstruct the number exactly. Default = -1.
+- `'A.0.. k`: Output precision (originally "s***k***ale"), amount of significant digits. If set to 0, as many digits are printed as is necessary to reconstruct the number exactly. Default = 0.
 - `'A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
-- `'A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 256.
+- `'A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 64.
 - `KIOW -> 'Z.` pushes the corresponding parameter to the stack.
 - There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
-- `{` creates a new parameter context with defaults `_1k 10i 10o`.
+- `{` creates a new parameter context with defaults `0k 10i 10o`.
 - `}` returns to the previous context or resets the parameters if no previous context exists.
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
@@ -222,6 +222,6 @@ Parameter stack:
 │ I0 │ I1 │ I2 │ ...
 │ O0 │ O1 │ O2 │
 └────┴────┴────┴────
-All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (-1,10,10).
+All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (0,10,10).
 } destroys the top entry, creating a new one if the stack becomes empty.
 ```
