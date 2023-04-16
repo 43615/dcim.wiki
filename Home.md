@@ -5,7 +5,7 @@ This page details the behavior of all available language features. For command l
 Look [here](wiki/Example-macros) for advanced examples.
 
 ## Introduction, core ideas and working principles
-- dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program from around 1970-72 *(predating C!)*.
+- dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program for the PDP-11 from around 1970-72 *(predating C!)*.
 - It implements a stack-based math environment using simple atomic commands. Applications range from a powerful interactive calculator to a compact algorithm sketchbook.
 - Most commands are single characters, which results in compact but possibly hard-to-understand scripts.
 - The main working area is a (theoretically unlimited) ***stack/LIFO queue*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
