@@ -77,7 +77,7 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `'A 'B ^ -> 'Z` raises A to the Bth power.
 - `'A. 'B. 'C. | -> 'Z.0..` computes A^B mod C efficiently and with higher limits.
 - `'A v -> 'Z` computes the positive square root (***√***) of A.
-- `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Equivalent to A^(1/B).
+- `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Exactly equivalent to A^(1/B).
 - `'A g -> 'Z` computes the natural lo***g***arithm of A.
 - `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
 - `'A ° -> 'Z` converts a degree value to radians. Equivalent to `[°]"*`.
