@@ -21,7 +21,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
-- Registers are stored in a hashmap with bigint indices, and are only allocated when needed. Large indices do not impact memory/performance, but an excessive amount of registers will.
+- Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
