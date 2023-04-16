@@ -21,7 +21,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
-- Registers are stored in a hashmap with bigint indices, and are only allocated when needed.
+- Registers are stored in a hashmap with bigint indices, and are only allocated when needed. Large indices do not impact memory/performance, but an excessive amount of registers will.
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
@@ -128,7 +128,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
 - The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
-- `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but with no loss of accuracy).
+- `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), not dependent on working precision).
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
@@ -139,6 +139,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
   - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
 - `ZR -> 'Z.0..` pushes the depth of register R.
+- Suggested register usage conventions, for script readability:
+  - `0`-`9`: Temporary data/macros within functions
+  - `a`-`z`, `A`-`Z`: Functions within scripts
+  - Multi-character (`[example],`): User-facing functions
 
 ## Macros and string conversion
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
