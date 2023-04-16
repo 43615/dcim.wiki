@@ -47,7 +47,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
-- Numbers can‡ be input and output in [bases over 36](#parameters) using a special format.
+- Numbers can¹ be input and output in [bases over 36](#parameters) using a special format.
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
 - "Pangram" example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
@@ -55,7 +55,7 @@ Strings are sequences of Unicode characters. They can be input `[within square b
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits too high for the input base are not allowed and break the entire number.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
-- *‡Due to a limitation of the current base conversion algorithm, any-base output is limited in the amount of digits that can be printed and may create inaccurate digits at the end of fractional values. It is only guaranteed to be correct for integers of non-extreme size.*
+- *¹Due to a limitation of the current base conversion algorithm, any-base output is limited in the amount of digits that can be printed and may create inaccurate digits at the end of fractional values. It is only guaranteed to be correct for integers of non-extreme size.*
 
 ## Printing
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
