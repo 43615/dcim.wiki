@@ -173,28 +173,25 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Any other characters except for whitespace and NUL cause an "invalid command" message when being interpreted as commands.
 
 ## Memory model diagram
-Note: "theoretically unlimited" only means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
+"..." means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
 ```
 Basic object "Obj":
 ┌────────┐
 │ String │
-├────────┤
+├── or ──┤
 │ Number │
-├────────┤
-│  Type  │
 └────────┘
-Boolean "Type" (true iff string) solely determines how an object is treated. The thereby "deactivated" field is never used.
 
 Main stack:
 ┌─────┬─────┬─────┬────
-│ Obj │ Obj │ Obj │ ... theoretically unlimited
+│ Obj │ Obj │ Obj │ ...
 └─────┴─────┴─────┴────
 
 Register object "RegObj":
 ┌─────┐
 │ Obj │ principal object (accessed by s/l)
 ├─────┴─┬───────┬───────┬────
-│ Obj 0 │ Obj 1 │ Obj 2 │ ... array of objects (accessed by :/;), theoretically unlimited
+│ Obj 0 │ Obj 1 │ Obj 2 │ ... array of objects (accessed by :/;)
 └───────┴───────┴───────┴────
 Each RegObj contains one principal Obj and an optional indexed array of Objs.
 Arrays are continuous (all indices in the initialized range are always valid to read from).
@@ -203,7 +200,7 @@ Manual freeing isn't possible, arrays can only grow.
 
 Register:
 ┌────────┬────────┬────────┬────
-│ RegObj │ RegObj │ RegObj │ ... accessed by S/L, theoretically unlimited
+│ RegObj │ RegObj │ RegObj │ ... accessed by S/L
 └────────┴────────┴────────┴────
 S and L create and destroy entire RegObjs.
 
