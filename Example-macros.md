@@ -20,7 +20,9 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Recreate number (to apply W change): `{"x}`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
 - Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
-- Generate random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
+- Random character in the ASCII printable range: `95N32+a`
+  - 20-char password: `[][95N32+a+]20X`
+- Random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
   - *2 chars shorter than a UUID!*
 - Allocate ~30G of memory with the shortest macro possible: `@9dd,:`
 ### Interesting ways of quitting (try to find your own!)
