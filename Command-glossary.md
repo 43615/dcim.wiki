@@ -16,6 +16,8 @@
 - `K` get output precision
 - `l` load register
 - `L` pop register
+- `m` spawn thread, lock reg
+- `M` wait for thread or timeout, save thread stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
