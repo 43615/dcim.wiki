@@ -168,7 +168,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - the buffer used by `b` and `B`
   - register pointer (always unset)
   - parameter stack (K, I, O) and W
-- `'A. MR` waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread finishes, the contents of its main stack are pushed to R.
+- `'A. MR` waits until the thread locked to R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread finishes, the contents of its main stack are pushed onto R.
   - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
 
 ## Special
