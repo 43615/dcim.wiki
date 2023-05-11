@@ -161,6 +161,16 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
   - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored.*
 
+## Multithreading
+- `[A] mR` spawns a child thread that executes macro A and locks register R (one thread per reg). The thread is given a copy of the whole current state:
+  - main stack
+  - all register contents, but with the aforementioned locks removed (allows recursive spawning)
+  - the buffer used by `b` and `B`
+  - register pointer (always unset)
+  - parameter stack (K, I, O) and W
+- `'A. MR` waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread finishes, the contents of its main stack are pushed to R.
+  - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
+
 ## Special
 *The following 3 commands may be disabled using the `safe` option of `exec` (`-s`|`--safe` cli flag in this implementation).*
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
@@ -201,8 +211,12 @@ Manual freeing isn't possible, arrays can only grow.
 Register:
 ┌────────┬────────┬────────┬────
 │ RegObj │ RegObj │ RegObj │ ... accessed by S/L
-└────────┴────────┴────────┴────
+├────────┴────┬───┴────────┴────
+│ Thread lock │
+└─────────────┘
 S and L create and destroy entire RegObjs.
+The thread lock optionally contains a reference to a thread spawned by m. If present, no further threads referencing this register can be spawned.
+M extracts the thread's results when it's finished, removing the lock.
 
 RegObj buffer:
 ┌────────┐
