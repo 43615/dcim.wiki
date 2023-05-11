@@ -1,5 +1,5 @@
-- `a` char ↔ code point
-- `A` string ↔ integer from UTF-8 byte seq
+- `a` char <-> code point
+- `A` string <-> integer from UTF-8 byte seq
 - `b` pop register to buffer
 - `B` push buffer to register
 - `c` clear stack
