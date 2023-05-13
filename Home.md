@@ -165,6 +165,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Macros can be executed in separate threads to offload or split intense brute-force computations. For every register in the main thread, one child thread can be spawned. Upon completion, the child's main stack can be saved to the reserved register, whcih releases it.
 - Child threads can spawn (grand-)*child threads of their own as long as system resources allow.
 - For technical reasons, child threads are incapable of IO. Printing commands and `?` have no effect.
+- Child threads cannot be forcibly terminated. Ensure that thread macros finish at some point.
 - `[A] mR` reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
   - main stack
   - all register contents, but with the aforementioned locks removed (allows recursive spawning)
