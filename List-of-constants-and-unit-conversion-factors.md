@@ -6,7 +6,7 @@
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 ### Unit conversion
 - Unit conversion doesn't happen automatically, the `"` command only creates a conversion factor in respect to the standard unit of the dimension (in **bold**).
-  - To convert from a different unit to the standard one, multiply with the factor.
+  - To convert from a different unit to the standard one, multiply by the factor.
   - To convert from the standard unit to a different one, divide by the factor.
 - Combined syntax for unit conversion: `[fromthis tothis]"*` (exactly one space).
 - Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
