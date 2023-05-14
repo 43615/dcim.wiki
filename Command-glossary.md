@@ -1,23 +1,23 @@
 - `a` char <-> code point
 - `A` string <-> integer from UTF-8 byte seq
-- `b` pop register to buffer
-- `B` push buffer to register
+- `b` pop reg to buffer
+- `B` push buffer to reg
 - `c` clear stack
 - `C` clear top A objects from stack
 - `d` duplicate top-of-stack
 - `D` duplicate top A objects of stack
 - `f` print stack
-- `F` print register
+- `F` print reg
 - `g` natural log / string length
 - `G` Bth log of A
 - `i` set input base
 - `I` get input base
 - `k` set output precision
 - `K` get output precision
-- `l` load register
-- `L` pop register
-- `m` spawn thread, lock reg
-- `M` wait for thread or timeout, save thread stack to reg
+- `l` load reg
+- `L` pop reg
+- `m` reserve reg, run A on child thread
+- `M` wait for thread or timeout A, save thread stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
@@ -28,8 +28,8 @@
 - `Q` break A macro layers
 - `r` swap top 2 objects
 - `R` rotate top |A| objects (+: up, -: down)
-- `s` overwrite register
-- `S` push register
+- `s` overwrite reg
+- `S` push reg
 - `t` tan
 - `T` atan
 - `u` sin
@@ -43,7 +43,7 @@
 - `y` cos
 - `Y` acos
 - `z` stack depth
-- `Z` register depth
+- `Z` reg depth
 
 Other chars, →↓ on QWERTY:
 - `~` mod and remainder / split string A at index B
@@ -58,20 +58,20 @@ Other chars, →↓ on QWERTY:
 - `()` any-base number input
 - `-` subtract / remove chars from string (from the front if neg)
 - `_` negative sign
-- `=` execute register if B=A
+- `=` execute reg if B=A
 - `+` add / concat
 - `[]` string input
 - `{}` create/destroy parameter context with defaults k,i,o = -1,10,10
-- `;` load from register array at [A]
-- `:` save to register array at [B]
+- `;` load from reg array at idx A
+- `:` save A to reg array at idx B
 - `'` force number input (for bases > 10)
 - `"` print number to string / get constant by name
 - `\` execute OS command
 - `|` A^B mod C / search A for B and replace with C
-- `,` set register pointer
-- `<` execute register if B<A
+- `,` set reg pointer
+- `<` execute reg if B<A
 - `.` fractional separator
-- `>` execute register if B>A
+- `>` execute reg if B>A
 - `/` divide / shorten to B chars (remove from front if neg)
 - `?` prompt for one line of input and execute
 - `°` deg → rad shorthand
