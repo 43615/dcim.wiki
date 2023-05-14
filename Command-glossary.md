@@ -17,7 +17,7 @@
 - `l` load reg
 - `L` pop reg
 - `m` reserve reg, run A on child thread
-- `M` wait for thread or timeout A, save thread stack to reg
+- `M` wait for thread or timeout A, save thread's stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
