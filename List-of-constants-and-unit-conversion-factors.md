@@ -9,9 +9,9 @@
   - To convert from a different unit to the standard one, multiply by the factor.
   - To convert from the standard unit to a different one, divide by the factor.
 - Combined syntax for unit conversion: `[fromthis tothis]"*` (exactly one space).
-- Signed integers at the beginning of unit names are removed and applied as scale prefixes (10ⁿ).
+- Signed integers at the beginning of unit names are interpreted as scale prefixes (10ⁿ).
   - *Using numbers instead of the standard SI prefixes avoids ambiguity and allows for arbitrary scaling.*
-- Unsigned integers at the end of unit names are removed and applied as powers (creating derived area and volume units).
+- Unsigned integers at the end of unit names are interpreted as powers (creating derived area and volume units).
 ### Usage examples:
 - `[phi]"` pushes the golden ratio.
 - `90[deg]"*` converts 90° to radians.
