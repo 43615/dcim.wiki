@@ -148,8 +148,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
 - `[A] 'B.0.. X` e***x***ecutes A B times.
   - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s). Both options are significantly cleaner than what GNU dc allows.*
-- `!` inverts the next comparison operator. Double negation is allowed.
-  - *Negation status only persists within the current line of input in `-i` and the current expression/script in `-e`/`-f`.*
+- `!` inverts the next comparison operator. Only applies to the immediately following command.
 - `'A 'B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - *Comparison of strings is possible with `a`/`A` (below).*
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
