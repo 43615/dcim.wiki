@@ -113,7 +113,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 ## Parameters
 These control how numbers are handled. The lowercase commands (`kiow`) alter them, the uppercase commands (`KIOW`) push them to the stack.
 - `'A.0.. k`: Output precision ("s***k***ale"), amount of significant digits. If set to 0, as many digits are printed as is necessary to reconstruct the number exactly. Default = 0.
-  - *Inconsistent with GNU dc, where K sets the amount of fractional digits in computations. Does not make much sense with binary floats.*
+  - *Inconsistent with GNU dc, where K sets the amount of fractional digits in computations. That wouldn't make much sense with binary floats.*
 - `'A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
 - `'A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 64.
 - `KIOW -> 'Z.` pushes the corresponding parameter to the stack.
