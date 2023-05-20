@@ -164,9 +164,11 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 
 ## Multithreading
 - Macros can be executed in separate threads to offload or split intense computations. For every register in the main thread, one child thread can be spawned. Upon completion, the child's main stack can be saved to the reserved register, which frees it up for a new thread.
-- Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread are not carried over.
+- Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread become irrelevant and aren't carried over.
 - Printing commands and `?` only work in the main thread. Child threads can still execute them, but with no effect.
+  - *IO could theoretically be made to work, but that would require further complexity/overhead to avoid data races. Threads are intended for offloading autonomous computations anyway.*
 - Child threads cannot be forcibly terminated. Ensure that thread macros don't run forever.
+  - *Again, this is to avoid overheads from inter-thread signalling.*
 - `[A] mR` reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
   - main stack
   - all register contents, but with thread reservations removed
