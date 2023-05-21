@@ -74,4 +74,3 @@ Other chars, →↓ on QWERTY:
 - `>` execute reg if B>A
 - `/` divide / shorten to B chars (remove from front if neg)
 - `?` prompt for one line of input and execute
-- `°` deg → rad shorthand
