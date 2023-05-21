@@ -80,9 +80,10 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Exactly equivalent to A^(1/B).
 - `'A g -> 'Z` computes the natural lo***g***arithm of A.
 - `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
-- `'A ° -> 'Z` converts a degree value to radians. Equivalent to `[°]"*`.
-- `'A uytUYT -> 'Z`: trigonometric functions: sine, cosine, tangent, arc-sine, arc-cosine, arc-tangent. Angles in radians.
-  - *Mnemonic/reason for placement: On QWERTY, this is one of two three-key runs not used by GNU dc. T matches "tangent", sin and cos are next to it to create the traditional three-key layout found on many calculators (albeit reversed).*
+- `'A 'B.-6..6 t -> 'Z`: trigonometric and hyperbolic functions, selected by B and numbered like in APL:
+  - 1 to 6: sin, cos, tan, sinh, cosh, tanh
+  - -1 to -6: asin, acos, atan, asinh, acosh, atanh
+  - 0: degree to radian conversion shorthand
 - `'A.1.. N -> 'Z.` generates a ra***n***dom integer 0≤Z<A. Mersenne twister with high-entropy seeds, can't vouch for cryptographic security.
 - `[A] " -> 'Z` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors).
 
