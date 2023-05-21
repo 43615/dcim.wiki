@@ -181,7 +181,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Performance impact: Checking a thread's status should take on the order of 10 ns on most systems. Polling every ms slows it down by ~e-5.*
 
 ## Special
-- 'A.0..2⁶⁴-1 T` waits A milliseconds (idle).
+- `'A.0..2⁶⁴-1 T` waits A milliseconds (idle).
 *The following 3 commands may be disabled using the `safe` option of `exec` (`-s`|`--safe` cli flag in this implementation).*
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
   - *Enables easy usage of scripts from within interactive mode.*
