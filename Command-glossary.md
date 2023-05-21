@@ -17,7 +17,7 @@
 - `l` load reg
 - `L` pop reg
 - `m` reserve reg, run A on child thread
-- `M` wait for thread or timeout A, save thread's stack to reg
+- `M` wait for thread or A ms, save thread's stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
@@ -30,8 +30,8 @@
 - `R` rotate top |A| objects (+: up, -: down)
 - `s` overwrite reg
 - `S` push reg
-- `t` tan
-- `T` atan
+- `t` trig functions, numbered like in APL
+- `T` wait A ms
 - `u` sin
 - `U` asin
 - `v` sqrt
