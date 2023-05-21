@@ -80,7 +80,7 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Exactly equivalent to A^(1/B).
 - `'A g -> 'Z` computes the natural lo***g***arithm of A.
 - `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
-- `'A 'B.-6..6 t -> 'Z`: trigonometric and hyperbolic functions, selected by B and numbered like in APL:
+- `'A 'B.-6..6 t -> 'Z`: Trigonometric and hyperbolic functions, selected by B and numbered like in APL:
   - 1 to 6: sin, cos, tan, sinh, cosh, tanh
   - -1 to -6: asin, acos, atan, asinh, acosh, atanh
   - 0: degree to radian conversion shorthand
@@ -181,6 +181,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Performance impact: Checking a thread's status should take on the order of 10 ns on most systems. Polling every ms slows it down by ~e-5.*
 
 ## Special
+- 'A.0..2⁶⁴-1 T` waits A milliseconds (idle).
 *The following 3 commands may be disabled using the `safe` option of `exec` (`-s`|`--safe` cli flag in this implementation).*
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
   - *Enables easy usage of scripts from within interactive mode.*
