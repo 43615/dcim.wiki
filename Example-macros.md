@@ -29,7 +29,7 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
 - `69 420 128|ax` - peak comedy numbers, found the magic value of 128 using dc:im itself!
-- `1.562tax` - x tan grows rapidly close to xπ2/=
+- `1.562 3tax` - x tan grows rapidly close to xπ2/=
 - `zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzax` - top-of-stack increment
 - `[6chrs ]19*1-gax` - 6 19*114=
 - `[qxd]1~1~@8Xx` - chain reaction using `[x]`, needs ~10G of memory (`@7` for lite version)
