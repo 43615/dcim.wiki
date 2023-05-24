@@ -151,12 +151,12 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes A B times.
   - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s). Both options are significantly cleaner than what GNU dc allows.*
-- `!` inverts the next comparison operator. Only applies to the immediately following command.
+- `!` inverts comparison operators and activates direct string prompting on `?`. Only applies to the immediately following command.
 - `'A 'B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - *Comparison of strings is possible with `a`/`A` (below).*
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
-- `?` prompts for one line of input and executes it. Enables scripts to request user input.
+- `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
   - *Only the lowest 32 bits of 'A are considered.*
 - `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
