@@ -187,7 +187,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
   - *Enables easy usage of scripts from within interactive mode.*
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
-- `[A] \` executes A as one or more OS commands (arguments separated by ` `, commands separated by `;`). The command(s) may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
+- `[A] \` executes A as an OS command (arguments separated by ` `). The command may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
   - *The syntax is very basic, this is not supposed to be a shell.*
   - *Keep in mind that in Windows, many commands are not binaries and must be called via cmd. For example, `[cmd /c cls]\` must be used to clear the screen.*
 - `#` marks the beginning of a comment. If a macro string contains it, everything after it is ignored. In file mode, all comments are removed (until the end of the line) before executing the script.
