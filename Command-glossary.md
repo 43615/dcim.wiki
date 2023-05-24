@@ -32,22 +32,18 @@
 - `S` push reg
 - `t` trig functions, numbered like in APL
 - `T` wait A ms
-- `u` sin
-- `U` asin
 - `v` sqrt
 - `V` Bth root of A
 - `w` set working precision
 - `W` get working precision
 - `x` execute string
 - `X` execute string A B times
-- `y` cos
-- `Y` acos
 - `z` stack depth
 - `Z` reg depth
 
 Other chars, →↓ on QWERTY:
 - `~` mod and remainder / split string A at index B
-- `!` invert next conditional (<=>)
+- `!` invert next conditional (<=>) or extra mode
 - `@` scientific notation input (like e/E)
 - `#` comment (until end of line in scripts)
 - `$` get environment variable A
@@ -74,3 +70,4 @@ Other chars, →↓ on QWERTY:
 - `>` execute reg if B>A
 - `/` divide / shorten to B chars (remove from front if neg)
 - `?` prompt for one line of input and execute
+  - `!?` push string instead
