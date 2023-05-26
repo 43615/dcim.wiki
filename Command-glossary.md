@@ -54,7 +54,7 @@ Other chars, →↓ on QWERTY:
 - `()` any-base number input
 - `-` subtract / remove chars from string (from the front if neg)
 - `_` negative sign
-- `=` execute reg if B=A
+- `=` execute reg if B==A
 - `+` add / concat
 - `[]` string input
 - `{}` create/destroy parameter context with defaults k,i,o = -1,10,10
