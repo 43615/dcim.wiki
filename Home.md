@@ -151,9 +151,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes A B times.
   - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s). Both options are significantly cleaner than what GNU dc allows.*
-- `!` inverts comparison operators and activates direct string prompting on `?`. Only applies to the immediately following command.
-- `'A 'B =<>R`: Comparison operators, compare two numbers and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-  - *Comparison of strings is possible with `a`/`A` (below).*
+- `!` inverts comparisons and activates direct string prompting on `?`. Only applies to the immediately following command (effectively a digraph).
+- `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
+  - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: If the lengths (in chars) aren't equal, the comparison is applied to the lengths. Otherwise, the individual chars are compared, starting at the left.
+  - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
@@ -162,6 +163,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
   - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored.*
+  - *This is the only command that deals with strings as raw bytes. Chars take up 32 bits internally, which would be unwieldy as numbers.*
 
 ## Multithreading
 - Macros can be executed in separate threads to offload or split intense computations. For every register in the main thread, one child thread can be spawned. Upon completion, the child's main stack can be saved to the reserved register, which frees it up for a new thread.
