@@ -32,6 +32,7 @@ A hashmap stores registers with arbitrary numbers. Each register is a stack of R
 - save(byte, reg, pos, idx, chr): `S4S3S2_1@9+dS1,Zl2[[[]l1,S]l2l1,Z-1+X]S0!<0[l1,b1@9 1+,B]l1,Zl2-1-Xl3l1,;gl4[l3l1,;dgl4-1-0ar*+l3l1,:]s0!<0l3l1,;l4~_1-_3Rar++l3l1,:[1@9 1+,bl1,B]1@9 1+,ZXL4L3L2L1L05C`
   - *No checks for input ranges, all indices start at 0, register #s used for storage start at -999'999'999.*
 - load(reg, pos, idx, chr) -> byte: `S4S3S2_1@9+dS1,Zl2[[[]l1,S]l2l1,Z-1+X]S0!<0[l1,b1@9 1+,B]l1,Zl2-1-Xl3l1,;gl4[l3l1,;dgl4-1-0ar*+l3l1,:]s0!<0l3l1,;l4%a[1@9 1+,bl1,B]1@9 1+,ZXL4L3L2L1L05C`
+  - *Uninitialized cells return 0.*
 
 ### Interesting ways of quitting (try to find your own!)
 - `113ax` - value of `q`
