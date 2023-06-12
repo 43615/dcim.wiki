@@ -158,6 +158,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested/repeated macro execution ("breaks" A levels). It will never exit dc:im prematurely.
 - `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
+  - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
   - *Only the lowest 32 bits of 'A are considered.*
 - `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
@@ -180,12 +181,12 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - safety flag (see [below](#special))
 - `'A. MR` waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread is found to have finished, the contents of its main stack are pushed onto R. All other thread state is discarded.
   - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
-  - *Performance impact: Checking a thread's status should take on the order of 10 ns on most systems. Polling every ms slows it down by ~e-5.*
+  - *Performance impact: Checking a thread's status should take on the order of 10 ns on most systems. Polling every ms is almost negligible.*
 
 ## Special
 - `'A.0..2⁶⁴-1 T` wai***t***s A milliseconds (idle).
 
-*The following 3 commands may be disabled using the `safe` option of `exec` (`-s`|`--safe` cli flag in this implementation).*
+*The following 3 commands may be disabled using the `safe` option of `exec()` (`-s`|`--safe` cli flag in this implementation). This safety flag cannot be altered by any in-language command and always carries over to child threads.*
 - `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
   - *Enables easy usage of scripts from within interactive mode.*
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
