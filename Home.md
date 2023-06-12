@@ -179,6 +179,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - the buffer used by `b` and `B`
   - parameter stack (K, I, O) and W
   - safety flag (see [below](#special))
+- This copying may be undesirable for performance reasons. If "negated" (`!m`), the thread receives a blank state instead.
 - `'A. MR` waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread is found to have finished, the contents of its main stack are pushed onto R. All other thread state is discarded.
   - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
   - *Performance impact: Checking a thread's status should take on the order of 10 ns on most systems. Polling every ms is almost negligible.*
