@@ -156,7 +156,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
-- `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
+- `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of requesting to exit like `q`, it discards the affected commands.
  - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
