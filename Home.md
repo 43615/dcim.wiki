@@ -131,6 +131,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
 - `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), not dependent on working precision).
+  - *Importantly for semantics, this command is infallible unless the stack is empty.*
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
