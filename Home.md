@@ -154,7 +154,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *`X` is almost equivalent to `*x`, but doesn't require memory proportional to B.*
 - `!` inverts comparisons and activates direct string prompting on `?`. Only applies to the immediately following command (effectively a digraph).
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-  - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like a number, but the digits are code points).
+  - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [DRS](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of requesting to exit like `q`, it discards the affected commands.
