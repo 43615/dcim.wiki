@@ -149,8 +149,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Macros and string conversion
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
   - *The no-op behavior is a holdover from GNU dc.*
-- `[A] 'B.0.. X` e***x***ecutes A B times.
-  - *`X` is almost equivalent to `*x`, but is affected by `Q` and ensures the strings are separated (`[5]3*x` creates 555, `[5]3X` creates three 5s). Both options are significantly cleaner than what GNU dc allows.*
+- `[A] 'B.0.. X` e***x***ecutes macro A B times.
+  - *`X` is almost equivalent to `*x`, but doesn't require memory proportional to B.*
 - `!` inverts comparisons and activates direct string prompting on `?`. Only applies to the immediately following command (effectively a digraph).
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: If the lengths (in chars) aren't equal, the comparison is applied to the lengths. Otherwise, the individual chars are compared, starting at the left.
