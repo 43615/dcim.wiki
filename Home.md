@@ -18,6 +18,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
   - (signed mantissa 0.5≤|m|<1 with length [W](#parameters)) * 2 ^ (exponent in range ±1'073'741'823)
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
+- Negative zero also exists for compliance with IEEE 754. It has no practical differences from positive zero.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
 - Strings are stored in the UTF-8 format internally; manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
@@ -44,17 +45,18 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Digits that are too high for the current input base, such as `'a` when I=10, are not allowed.
 
 ## String input
-Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. There is no escaping mechanism; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
+Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. Closing brackets may be omitted at the end of input/macros (discouraged due to potential confusion). There are no escape sequences; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
 - Numbers can¹ be input and output in [bases over 36](#parameters) using a special format.
-- Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with one optional negative sign anywhere and one optional fractional separator `.` between two digits, as well as an optional exponential part.
+- Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with an optional negative sign at the beginning and an optional fractional separator `.` between two digits, as well as an optional exponential part.
 - "Pangram" example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
 - Additionally, the exponential part may start with either `@`, `e` or `E`.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
-- Digits too high for the input base are not allowed and break the entire number.
+- Digits equal to or greater than the input base are not allowed.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
+- The closing parenthesis may be omitted at the end of input/macros.
 - *¹The math library I'm using does not provide functions for handling bases over 36 and my original ones don't have full access to the raw underlying data. Any-base output is therefore limited in the amount of digits that can be printed and may be inaccurate in the final digits of fractional values. Any-base input is almost certainly accurate.*
 
 ## Printing
