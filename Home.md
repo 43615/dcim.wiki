@@ -163,7 +163,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
-- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of requesting to exit like `q`, it discards the affected commands.
+- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of exiting completely like `q`, it only discards the affected commands.
  - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
   - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
