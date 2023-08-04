@@ -90,7 +90,7 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `[A] " -> 'Z` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors).
 
 ## String manipulation
-These are "overloaded" versions of arithmetic commands with the same adicity, but different types. The absolute value of all indices is limited to a pointer-sized integer (32 or 64 bits).
+These are "overloaded" versions of arithmetic commands with the same adicity, but different types. The absolute value of all indices is limited to a pointer-sized integer (32 or 64 bits depending on system architecture).
 - `[A] [B] + -> [Z]` concatenates two strings.
 - `[A] 'B. - -> [Z]` removes |B| characters from string A: from the back if B>0 or from the front if B<0.
 - `[A] 'B. * -> [Z]` repeats string A |B| times, reversing it if B<0.
