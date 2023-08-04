@@ -43,7 +43,7 @@
 - `Z` reg depth
 
 Other chars, →↓ on QWERTY:
-- `~` mod and remainder / split string A at index B
+- `~` division with remainder / split string A at index B
 - `!` invert next conditional (<=>) or extra mode
 - `@` scientific notation input (like e/E)
 - `#` comment (until end of line in scripts)
