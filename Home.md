@@ -30,7 +30,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are returned.
 - Similar commands with identical signatures are documented together for brevity.
 - Commands that expect integers always implicitly round numbers "towards zero" (discarding the fractional part).
-- `█R` means that command `█` takes a register name (next character) or uses the [direct register selector](#registers).
+- `█R` means that command `█` takes a register name (next character) or uses the [register pointer](#registers) if it's set.
 - The part after `->` is the output which is pushed to the stack.
 
 ## Number input (standard)
