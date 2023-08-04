@@ -90,7 +90,7 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `[A] " -> 'Z` gets the constant or conversion factor with name A if it exists [(list+explanation)](./List-of-constants-and-unit-conversion-factors).
 
 ## String manipulation
-These are "overloaded" versions of arithmetic commands with the same adicity, but different types.
+These are "overloaded" versions of arithmetic commands with the same adicity, but different types. The absolute value of all indices is limited to a pointer-sized integer (32 or 64 bits).
 - `[A] [B] + -> [Z]` concatenates two strings.
 - `[A] 'B. - -> [Z]` removes |B| characters from string A: from the back if B>0 or from the front if B<0.
 - `[A] 'B. * -> [Z]` repeats string A |B| times, reversing it if B<0.
@@ -105,6 +105,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `'A " -> [Z]` converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
+These commands have the same restriction on indices as [strings](#string-manipulation).
 - `c` ***c***lears the entire stack.
 - `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
@@ -139,7 +140,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `lR -> Z` ***l***oads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
 - `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
+  - *Same index restriction as [strings](#string-manipulation).*
 - `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
+  - *Likewise.*
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
   - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
