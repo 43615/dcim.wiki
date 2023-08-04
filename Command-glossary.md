@@ -17,6 +17,7 @@
 - `l` load reg
 - `L` pop reg
 - `m` reserve reg, run A on child thread
+  - `!m` don't copy parent state
 - `M` wait for thread or A ms, save thread's stack to reg
 - `n` pop and print
 - `N` random natural number below A
