@@ -6,15 +6,16 @@ Look [here](wiki/Example-macros) for advanced examples.
 
 ## Introduction, core ideas and working principles
 - dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program for the PDP-11 from around 1970-72 *(predating C!)*.
-- It implements a stack-based math environment using simple atomic commands. Applications range from a powerful interactive calculator to a compact algorithm sketchbook.
-- Most commands are single characters, which results in compact but possibly hard-to-understand scripts.
-- The main working area is a (theoretically unlimited) ***stack/LIFO queue*** of "objects". New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
+  - *This project was born out of amazement by the elegance of dc (and RPN in general), frustration about dc's very apparent limitations and a desire to learn Rust organically.*
+- It's an interpreter implementing a relatively simple math-focused VM using minimalistic commands. Applications range from a powerful interactive RPN calculator to a compact algorithm sketchbook.
+- Most commands are single ASCII characters, which results in highly terse scripts.
+  - *I have noticed that it's become somewhat of a polar opposite to APL, being purely procedural and using a normal character set yet feeling surprisingly similar in several ways.*
+- The main working area is a (theoretically unlimited) ***stack*** of ***objects***. New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***.
 - Objects may also be stored in ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which code *is* data.
 
 ## Technical details
-- All "state" (stack/register contents and parameters) is permanent across one instance of dc:im.
 - Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
   - (signed mantissa 0.5≤|m|<1 with length [W](#parameters)) * 2 ^ (exponent in range ±1'073'741'823)
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
