@@ -2,6 +2,10 @@
 
 This page details the behavior of all available language features. For command line options, run `dcim -h`.
 
+This was written in occasional bursts over more than a year and may appear disjointed and/or rambly. It gets quite technical, don't be afraid to try things out to see how they work.
+
+*Optional notes and musings are in italic.*
+
 Look [here](wiki/Example-macros) for advanced examples.
 
 ## Introduction, core ideas and working principles
