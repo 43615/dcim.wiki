@@ -134,7 +134,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Registers
 - An unlimited amount of numbered registers is available.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
-- Register manipulation commands need a register number. They either take the next character of the input and convert it to its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
+- Register manipulation commands need a register number. They either take the next command character and use its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
 - The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
