@@ -25,7 +25,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
 
 ## Notation conventions for command signatures
-- Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'Es`: pointer-sized integer (32 or 64 bits), `'F.1..10`: integer in range 1-10 (inclusive).
+- Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
 - Commands always try to pop exactly as many objects of correct types as specified. If not enough objects are available, nothing is popped; if the types don't match or a semantic error occurs, the popped objects are returned.
 - Similar commands with identical signatures are documented together for brevity.
 - Commands that expect integers always implicitly round numbers "towards zero" (discarding the fractional part).
