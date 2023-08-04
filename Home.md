@@ -105,7 +105,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `'A " -> [Z]` converts number A to its string representation as if it was printed.
 
 ## Stack manipulation
-These commands have the same restriction on indices as [strings](#string-manipulation).
+These commands have the same restriction on indices as [string commands](#string-manipulation).
 - `c` ***c***lears the entire stack.
 - `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
@@ -140,7 +140,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `lR -> Z` ***l***oads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
 - `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
-  - *Same index restriction as [strings](#string-manipulation).*
+  - *Same index restriction as [string commands](#string-manipulation).*
 - `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
   - *Likewise.*
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
