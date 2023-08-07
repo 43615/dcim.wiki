@@ -19,7 +19,7 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Factorial (assuming positive integer): `d1-dSa[d1-]rX[*]LaX`
 - Recreate number (to apply W change): `{"x}`
 - Crude "benchmark" of CPU speed (lower=better): `[[timens]"]2Xr-P`
-- Custom prompt: `[[prompt]n?lax]salax` (replace `a` with a register you're not going to use)
+- "Advanced" prompt (shows current params and prints stack on enter): `[KIOW{["[ ]+4R]4X}+++n[> ]n?fl?x]S?l?x`
 - leftpad(str, len, ch) without registers: `3Rrdg_3R-_3Rr*r+`
 - Random character in the ASCII printable range: `95N32+a`
   - 20-char password: `[][95N32+a+]20X`
