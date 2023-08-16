@@ -20,6 +20,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which code *is* data.
 
 ## Technical details
+- Despite being an interpreted language, this implementation is quite fast due to being completely linear (not requiring lookahead), essentially bytecode for a goofy bespoke architecture.
 - Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
   - (signed mantissa 0.5≤|m|<1 with length [W](#parameters)) * 2 ^ (exponent in range ±1'073'741'823)
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
