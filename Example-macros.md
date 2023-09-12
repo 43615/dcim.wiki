@@ -35,6 +35,7 @@ A hashmap stores registers with arbitrary numbers. Each register is a stack of R
   - *Uninitialized cells return 0.*
 
 ### Interesting ways of quitting (try to find your own!)
+*To demonstrate the potential for obfuscation.*
 - `113ax` - value of `q`
 - `69 420 128|ax` - peak comedy numbers, found the magic value of 128 using dc:im itself!
 - `1.562 3tax` - x tan grows rapidly close to xπ2/=
