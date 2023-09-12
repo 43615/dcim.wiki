@@ -88,7 +88,7 @@ Printing of numbers is always controlled by the [parameters K and O](#parameters
 - `'A 'B V -> 'Z` computes the principal Bth root (***√***) of A. Exactly equivalent to A^(1/B).
 - `'A g -> 'Z` computes the natural lo***g***arithm of A.
 - `'A 'B G -> 'Z` computes the Bth lo***g***arithm of A. Exactly equivalent to ln(A)/ln(B).
-- `'A 'B.-6..6 t -> 'Z`: ***T***rigonometric and hyperbolic functions, selected by B and numbered like in APL's `○`:
+- `'A 'B.-6..6 t -> 'Z`: ***T***rigonometric and hyperbolic functions, angles in radians. The desired function is selected by B, numbered similarly to APL's `○`:
   - 1 to 6: sin, cos, tan, sinh, cosh, tanh
   - -1 to -6: asin, acos, atan, asinh, acosh, atanh
   - 0: degree to radian conversion shorthand
