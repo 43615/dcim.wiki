@@ -5,7 +5,7 @@ For a more general introduction, especially for use as a calculator: [Wikipedia 
 I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced programs.
 
 - Clear screen: `[clear]\` on Linux &c, `[cmd /c cls]\` on Windows
-- Leave only the top objects on the stack: `zRz1-C` or `SacLa`
+- Leave only the top object on the stack: `zRz1-C` or `SacLa`
 - Reverse the entire stack: `[]z[1-d"[R]+rS0+L0]z5-X1Cxr`
   - "Three-point turn" version, assuming regs a and b are empty: `zdSz[Sa]rX[LaSb]lzX[Lb]LzX`
   - *I know these are ridiculously long, there is no simple command for this since it's rarely useful.*
