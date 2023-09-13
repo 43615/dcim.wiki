@@ -63,7 +63,7 @@ Strings are sequences of Unicode characters. They can be input `[within square b
 - Digits equal to or greater than the input base are not allowed.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
 - The closing parenthesis may be omitted at the end of input/macros.
-- *¹The math library I'm using does not provide functions for handling bases over 36 and my original ones don't have full access to the raw underlying data. Any-base output is therefore limited in the amount of digits that can be printed and may be inaccurate in the final digits of fractional values. Any-base input is almost certainly accurate.*
+- *¹The math library I'm using does not provide functions for handling bases over 36 and the ones I wrote don't have full access to the raw underlying data. Any-base output is therefore limited in the amount of digits that can be printed and may be inaccurate in the final digits of fractional values. Any-base input is almost certainly accurate.*
 
 ## Printing
 For disambiguation, all niladic printing commands (intended for interactive/diagnostic use) print brackets around strings. As `n` and `P` are intended for script output, they print strings "raw".
