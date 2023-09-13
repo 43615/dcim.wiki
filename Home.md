@@ -113,6 +113,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 ## Stack manipulation
 These commands have the same restriction on indices as [string commands](#string-manipulation).
 - `c` ***c***lears the entire stack.
+  - `!c` optimizes memory usage by reallocating growable memory areas to fit their actual contents (except register arrays, see the [memory model diagram](#memory-model-diagram)). Never deletes any actual data. Quite large performance impact; use sparingly after completing memory-hungry processes, never call in a busy loop.
 - `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
 - `'A.0.. D` ***d***uplicates the top A objects of the stack.
@@ -147,12 +148,15 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `LR -> Z` pops an object from register R.
 - `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
   - *Same index restriction as [string commands](#string-manipulation).*
+  - `A 'B.0.. !:R` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
 - `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
   - *Likewise.*
+  - `A 'B.0.. !;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
   - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
 - `ZR -> 'Z.0..` pushes the depth of register R.
+  - `!ZR -> 'Z.0..` pushes the length of the top-of-register's array.
 - Suggested register usage conventions, for script readability:
   - `0`-`9`: Temporary data/macros within functions
   - `a`-`z`, `A`-`Z`: Functions within scripts
@@ -163,7 +167,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes macro A B times.
   - *`X` is almost equivalent to `*x`, but doesn't require memory proportional to B.*
-- `!` inverts comparisons and activates special modes of `?` and `m`. Only applies to the immediately following command (effectively a digraph).
+- `!` inverts comparisons and activates alternative modes of some commands. Only applies to the immediately following command (effectively a digraph).
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
@@ -211,7 +215,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Any other characters except for whitespace and NUL cause an "invalid command" message when being interpreted as commands.
 
 ## Memory model diagram
-"..." means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS.
+`...` means that no limit is hard-coded by me. The ultimate limit is your available system memory, but you may encounter smaller ones depending on your system architecture and OS. Everything marked as such - except register arrays - can be shrunk to fit using `!c`.
 ```
 Basic object "Obj":
 ┌────────┐
@@ -231,10 +235,9 @@ Register object "RegObj":
 ├─────┴─┬───────┬───────┬────
 │ Obj 0 │ Obj 1 │ Obj 2 │ ... array of objects (accessed by :/;)
 └───────┴───────┴───────┴────
-Each RegObj contains one principal Obj and an optional indexed array of Objs.
-Arrays are continuous (all indices in the initialized range are always valid to read from).
-Writing to or reading from an uninitialized array element initializes all previously nonexistent Objs as empty strings.
-Manual freeing isn't possible, arrays can only grow.
+Each RegObj contains one principal Obj and a dynamically-sized array of Objs.
+Arrays are contiguous; interacting with an uninitialized array element initializes all previously nonexistent Objs as empty strings.
+!: automatically extends the array up to a specified length, !; shrinks and reallocates it. Forced global reallocation (!c) does not affect arrays.
 
 Register:
 ┌────────┬────────┬────────┬────
