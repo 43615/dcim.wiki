@@ -3,6 +3,7 @@
 - `b` pop reg to buffer
 - `B` push buffer to reg
 - `c` clear stack
+  - `!c` reallocate memory (shrink to fit)
 - `C` clear top A objects from stack
 - `d` duplicate top-of-stack
 - `D` duplicate top A objects of stack
@@ -41,6 +42,7 @@
 - `X` execute string A B times
 - `z` stack depth
 - `Z` reg depth
+  - `!Z` reg array length
 
 Other chars, →↓ on QWERTY:
 - `~` divide with remainder / split string A at index B
@@ -60,7 +62,9 @@ Other chars, →↓ on QWERTY:
 - `[]` string input
 - `{}` create/destroy parameter context with defaults k,i,o = -1,10,10
 - `;` load from reg array at idx A
+  - `!;` truncate to len A and reallocate
 - `:` save A to reg array at idx B
+  - `!:` extend to len B using A
 - `'` force number input (for bases > 10)
 - `"` print number to string / get constant by name
 - `\` execute OS command
