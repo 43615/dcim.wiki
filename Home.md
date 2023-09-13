@@ -104,7 +104,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `[A] 'B.0.. % -> [Z]` isolates the Bth character of A (starting at 0).
 - `[A] 'B.0.. ~ -> [Y] [Z]` splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
 - `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
-  - `!^` searches A for the firt match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). 
+  - `!^` searches A for the first match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). 
   - *Empty B always returns 0.*
 - `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C.
   - `!|` searches for matches of regex pattern B and replaces them with pattern C.
