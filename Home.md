@@ -104,8 +104,10 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `[A] 'B.0.. % -> [Z]` isolates the Bth character of A (starting at 0).
 - `[A] 'B.0.. ~ -> [Y] [Z]` splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
 - `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
+  - `!^` searches A for the firt match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). 
   - *Empty B always returns 0.*
 - `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C.
+  - `!|` searches for matches of regex pattern B and replaces them with pattern C.
   - *Empty B results in C being inserted between all characters (`[abc][][-]|` -> `[-a-b-c-]`).*
 - `[A] g -> 'Z.0..` pushes the length of string A.
 - `'A " -> [Z]` converts number A to its string representation as if it was printed.
@@ -148,15 +150,15 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `LR -> Z` pops an object from register R.
 - `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
   - *Same index restriction as [string commands](#string-manipulation).*
-  - `A 'B.0.. !:R` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
+  - `!:` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
 - `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
   - *Likewise.*
-  - `A 'B.0.. !;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
+  - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
   - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
 - `ZR -> 'Z.0..` pushes the depth of register R.
-  - `!ZR -> 'Z.0..` pushes the length of the top-of-register's array.
+  - `!Z` pushes the length of the top-of-register's array.
 - Suggested register usage conventions, for script readability:
   - `0`-`9`: Temporary data/macros within functions
   - `a`-`z`, `A`-`Z`: Functions within scripts
@@ -174,7 +176,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of exiting completely like `q`, it only discards the affected commands.
   - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
-- `?` prompts for one line of input and executes it as a macro. If "negated" (`!?`), it will prompt for a string (without requiring `[brackets]`) and push it to the stack.
+- `?` prompts for one line of input and executes it as a macro.
+  - `!?` pushes the input to the stack instead of executing it.
   - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
   - *Only the lowest 32 bits of 'A are considered.*
