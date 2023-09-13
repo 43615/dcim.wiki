@@ -1,3 +1,5 @@
+Slashes separate _number / string_ variants of overloaded commands.
+
 - `a` char <-> code point
 - `A` string <-> integer from UTF-8 byte seq
 - `b` pop reg to buffer
@@ -52,6 +54,7 @@ Other chars, →↓ on QWERTY:
 - `$` get environment variable A
 - `%` mod / isolate Bth char
 - `^` exponent / find B in A
+  - `!^` (str only) find by regex
 - `&` execute script with filename A
 - `*` multiply / repeat string (invert if neg)
 - `()` any-base number input
@@ -68,7 +71,8 @@ Other chars, →↓ on QWERTY:
 - `'` force number input (for bases > 10)
 - `"` print number to string / get constant by name
 - `\` execute OS command
-- `|` A^B mod C / search A for B and replace with C
+- `|` A^B mod C / search A for B, replace with C
+  - `!|` (str only) replace by regex
 - `,` set reg pointer
 - `<` execute reg if B<A
 - `.` fractional separator
