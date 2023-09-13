@@ -106,7 +106,7 @@
 - `nan`: NaN
 - `time`: current system time in seconds since the Unix epoch
 - `timens`: current system time in nanoseconds since the Unix epoch
-  - *Might have less precision on some platforms.*
+  - *Neither precise nor accurate. Depends on system architecture and OS.*
 - `pid`: OS-assigned process ID of this dc:im instance
 - `author`: 43615
 ### Terminating functions
