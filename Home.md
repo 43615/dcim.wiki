@@ -134,7 +134,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- An unlimited amount of numbered registers is available.
+- An unlimited amount of integer-numbered registers is available. They are created automatically when first accessed.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next command character and use its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
