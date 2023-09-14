@@ -241,7 +241,8 @@ Register object "RegObj":
 └───────┴───────┴───────┴────
 Each RegObj contains one principal Obj and a dynamically-sized array of Objs.
 Arrays are contiguous; interacting with an uninitialized array element initializes all previously nonexistent Objs as empty strings.
-!: automatically extends the array up to a specified length, !; shrinks and reallocates it. Forced global reallocation (!c) does not affect arrays.
+!: automatically extends the array up to a specified length, !; truncates and reallocates it.
+Forced global reallocation (!c) does not process arrays because they can only lose elements by manual truncation, which reallocates anyway.
 
 Register:
 ┌────────┬────────┬────────┬────
