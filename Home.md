@@ -121,6 +121,7 @@ These commands have the same restriction on indices as [string commands](#string
 - `'A.0.. D` ***d***uplicates the top A objects of the stack.
 - `r` swaps (***r***everses) the top 2 objects of the stack.
 - `'A. R` ***r***otates the top |A| objects of the stack: upwards if A>0, downwards if A<0.
+  - *`1 2 3 4 3R` -> `1 4 2 3`*
 - `z -> 'Z.0..` pushes the depth of the main stack (amount of objects).
 
 ## Parameters
