@@ -115,7 +115,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 ## Stack manipulation
 These commands have the same restriction on indices as [string commands](#string-manipulation).
 - `c` ***c***lears the entire stack.
-  - `!c` optimizes memory usage by reallocating growable memory areas to fit their current contents (except register arrays, see the [memory model diagram](#memory-model-diagram)). Never deletes any actual data. Significant performance impact, use sparingly after completing memory-hungry processes (never in a loop).
+  - `!c` optimizes memory usage by reallocating growable memory areas to fit their current contents (except register arrays, see the [memory model diagram](#memory-model-diagram)). Never deletes any actual data. Complexity is O(# allocated registers), use sparingly.
 - `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
 - `'A.0.. D` ***d***uplicates the top A objects of the stack.
