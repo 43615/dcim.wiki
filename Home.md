@@ -106,7 +106,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
   - `!^` searches A for the first match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). 
   - *Empty B always returns 0.*
-- `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C([replacement syntax](https://docs.rs/regex/latest/regex/struct.Regex.html#replacement-string-syntax)).
+- `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C ([replacement syntax](https://docs.rs/regex/latest/regex/struct.Regex.html#replacement-string-syntax)).
   - `!|` searches for matches of regex pattern B and replaces them with pattern C.
   - *Empty B results in C being inserted between all characters (`[abc][][-]|` -> `[-a-b-c-]`).*
 - `[A] g -> 'Z.0..` pushes the length of string A.
