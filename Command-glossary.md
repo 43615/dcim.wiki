@@ -21,7 +21,7 @@ Slashes separate _number / string_ variants of overloaded commands.
 - `L` pop reg
 - `m` reserve reg, run A on child thread
   - `!m` don't copy parent state
-- `M` wait for thread or A ms, save thread's stack to reg
+- `M` join thread (timeout A ms), save thread's stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
