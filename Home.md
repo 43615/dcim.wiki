@@ -265,6 +265,7 @@ Hashmap of registers, arbitrary indices:
 ┌────────────┬────────────┬────────────┬────
 │ Register X │ Register Y │ Register Z │ ...
 └────────────┴────────────┴────────────┴────
+Forced global reallocation (!c) removes all unused registers (no RegObjs, no thread lock).
 
 Parameter stack:
 ┌────┬────┬────┬────
