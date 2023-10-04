@@ -188,7 +188,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *This is the only command that deals with strings as raw bytes. Chars take up 32 bits internally, which would be unwieldy as numbers.*
 
 ## Multithreading
-- Macros can be executed in separate threads to offload or split intense computations. For every register in the main thread, one child thread can be spawned. Upon completion, the child's main stack can be saved to the reserved register, which frees it up for a new thread.
+- Macros can be executed in child threads to offload or split intense computations. Every child thread can be . Upon completion, the child's main stack can be saved to the reserved register, which frees it up for a new thread.
 - Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread become irrelevant and aren't carried over.
 - Printing commands and `?` only work in the main thread. Child threads can still execute them, but with no effect.
   - *IO could theoretically be made to work, but that would require further complexity/overhead to avoid data races. Threads are intended for offloading autonomous computations anyway.*
