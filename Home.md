@@ -176,7 +176,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
 - `q` signals to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one exits the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
   - Does not terminate the main process if used in a [child thread](#multithreading).
-- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the pending commands.
+- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the affected pending commands.
   - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro.
   - `!?` pushes the input to the stack instead of executing it.
