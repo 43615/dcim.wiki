@@ -174,8 +174,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
-- `q` requests to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one terminates the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
-- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of exiting completely like `q`, it only discards the affected commands.
+- `q` signals to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one exits the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
+  - Does not terminate the main process if used in a [child thread](#multithreading).
+- `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the pending commands.
   - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro.
   - `!?` pushes the input to the stack instead of executing it.
@@ -191,8 +192,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Macros can be executed in child threads to offload or split intense computations. Every child is linked to (and identified by) a [register](#registers) in the main thread. The child can be "joined" when its macro is completed, which saves its main stack to its corresponding register.
 - Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread become irrelevant and aren't carried over.
 - Printing commands and `?` only work in the main thread. Child threads can still execute them, but with no effect.
-  - *IO could theoretically be made to work, but that would require further complexity/overhead to avoid data races. Threads are intended for offloading autonomous computations anyway.*
+  - *Working IO would require further complexity/overhead. Threads are intended for offloading autonomous computations anyway.*
 - Child threads cannot be forcibly terminated. Ensure that thread macros don't run forever.
+  - `q` can be used safely since it doesn't affect the parent thread.
   - *Again, this is to avoid overhead from inter-thread signalling.*
 - `[A] mR` reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
   - main stack
