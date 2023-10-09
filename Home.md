@@ -2,7 +2,7 @@
 
 This page details the behavior of all available language features. For command line options, run `dcim -h`.
 
-This was written in occasional bursts over more than a year and may appear disjointed and/or rambly. It gets quite technical, don't be afraid to try things out to see how they work.
+This is not a formal binding language specification. Other implementations of dc:im may have different technical restrictions and quirks but should maintain the original intent if reasonably possible.
 
 *Optional notes and musings are in italic.*
 
