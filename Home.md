@@ -137,7 +137,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Thus, numbers in curly brackets are always interpreted as base-10.
 
 ## Registers
-- An unlimited amount of integer-numbered registers is available. They are created automatically when first accessed.
+- An unlimited amount of integer-numbered registers is available for storing data.
 - Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
 - Register manipulation commands need a register number. They either take the next command character and use its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
   - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
@@ -172,7 +172,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *`X` is almost equivalent to `*x`, but only requires O(1) memory.*
 - `!` inverts comparisons and switches some other commands to alternative modes. Only applies to the immediately following command (effectively a digraph), no effect on commands that don't use it.
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
-  - Strings can also be compared. Equality is obvious, but `<` and `>` are more nuanced: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but the digits are code points).
+  - Strings can also be compared. Equality is obvious; `<` and `>` work by lexicographic order: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but each digit is a code point).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
 - `q` signals to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one exits the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
   - Does not terminate the main process if used in a [child thread](#multithreading).
