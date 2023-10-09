@@ -1,27 +1,27 @@
-Slashes separate _number / string_ variants of overloaded commands.
+Slashes separate _number / string_ variants of overloaded commands. Register usage is annotated like `FR` (important for syntax). "Inverted" special modes are indented.
 
 - `a` char <-> code point
 - `A` string <-> integer from UTF-8 byte seq
-- `b` pop reg to buffer
-- `B` push buffer to reg
+- `bR` pop reg to buffer
+- `BR` push buffer to reg
 - `c` clear stack
   - `!c` reallocate memory (shrink to fit)
 - `C` clear top A objects from stack
 - `d` duplicate top-of-stack
 - `D` duplicate top A objects of stack
 - `f` print stack
-- `F` print reg
+- `FR` print reg
 - `g` natural log / string length
 - `G` Bth log of A
 - `i` set input base
 - `I` get input base
 - `k` set output precision
 - `K` get output precision
-- `l` load reg
-- `L` pop reg
-- `m` reserve reg, run A on child thread
-  - `!m` don't copy parent state
-- `M` join thread (timeout A ms), save thread's stack to reg
+- `lR` load reg
+- `LR` pop reg
+- `mR` reserve reg, run A on child thread
+  - `!mR` don't copy parent state
+- `MR` join thread (timeout A ms), save thread's stack to reg
 - `n` pop and print
 - `N` random natural number below A
 - `o` set output base
@@ -32,8 +32,8 @@ Slashes separate _number / string_ variants of overloaded commands.
 - `Q` break A macro layers
 - `r` swap top 2 objects
 - `R` rotate top |A| objects (+: up, -: down)
-- `s` overwrite reg
-- `S` push reg
+- `sR` overwrite reg
+- `SR` push reg
 - `t` trig functions, numbered like in APL
 - `T` wait A ms
 - `v` sqrt
@@ -43,12 +43,12 @@ Slashes separate _number / string_ variants of overloaded commands.
 - `x` execute string
 - `X` execute string A B times
 - `z` stack depth
-- `Z` reg depth
-  - `!Z` reg array length
+- `ZR` reg depth
+  - `!ZR` reg array length
 
 Other chars, →↓ on QWERTY:
 - `~` divide with remainder / split string A at index B
-- `!` invert next conditional (<=>) or extra mode
+- `!` invert next conditional (<=>) or special mode
 - `@` scientific notation input (like e/E)
 - `#` comment (until end of line in scripts)
 - `$` get environment variable A
@@ -60,23 +60,23 @@ Other chars, →↓ on QWERTY:
 - `()` any-base number input
 - `-` subtract / remove chars from string (from the front if neg)
 - `_` negative sign
-- `=` execute reg if B==A
+- `=R` execute reg if B==A
 - `+` add / concat
 - `[]` string input
 - `{}` create/destroy parameter context with defaults k,i,o = -1,10,10
-- `;` load from reg array at idx A
-  - `!;` truncate to len A and reallocate
-- `:` save A to reg array at idx B
-  - `!:` extend to len B using A
+- `;R` load from reg array at idx A
+  - `!;R` truncate to len A and reallocate
+- `:R` save A to reg array at idx B
+  - `!:R` extend to len B using A
 - `'` force number input (for bases > 10)
 - `"` print number to string / get constant by name
 - `\` execute OS command
 - `|` A^B mod C / search A for B, replace with C
   - `!|` (str only) replace by regex
 - `,` set reg pointer
-- `<` execute reg if B<A
+- `<R` execute reg if B<A
 - `.` fractional separator
-- `>` execute reg if B>A
+- `>R` execute reg if B>A
 - `/` divide / shorten to B chars (remove from front if neg)
 - `?` prompt for one line of input and execute
   - `!?` push string instead
