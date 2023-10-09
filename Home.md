@@ -131,10 +131,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.2.. io`: ***I***nput and ***o***utput bases. Default = 10. Values over 36 force a special ["any-base" format](#any-base-input-and-output).
 - `'A.1..4294967295 w`: ***W***orking precision, mantissa size in bits of all newly created numbers. Default = 64.
 - `KIOW -> 'Z.` pushes the corresponding parameter to the stack.
-- There is also a "parameter stack" which allows to temporarily use a default parameter context and then return to the previous one. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
+- There is a "parameter stack" which permits temporary usage of a different parameter context while preserving the original. All relevant operations always use the last/top entry of the stack. To avoid accidentally changing the precision of existing numbers, working precision is not stored on this stack and can only be altered with `w`.
 - `{` creates a new parameter context with defaults `0k 10i 10o`.
 - `}` returns to the previous context or resets the parameters if no previous context exists.
-- Thus, numbers in curly brackets are always interpreted as base-10.
+- *Curly braces serve as a visual metaphor for a "block of normality".*
 
 ## Registers
 - An unlimited amount of integer-numbered registers is available for storing data.
@@ -270,12 +270,12 @@ Hashmap of registers, arbitrary indices:
 └────────────┴────────────┴────────────┴────
 Forced global reallocation (!c) removes all unused registers (no RegObjs, no thread lock).
 
-Parameter stack:
+Parameter context stack:
 ┌────┬────┬────┬────
 │ K0 │ K1 │ K2 │
 │ I0 │ I1 │ I2 │ ...
 │ O0 │ O1 │ O2 │
 └────┴────┴────┴────
-All relevant commands (kioKIOpfnPF" and number input) always use the last/top entry. New entries are created by { with the values (0,10,10).
-} destroys the top entry, creating a new one if the stack becomes empty.
+All relevant commands (kioKIOpfnPF" and number input) always use the last/top context. New contexts are created by { with the values (0,10,10).
+} destroys the top context, creating a default one if the stack becomes empty.
 ```
