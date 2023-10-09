@@ -182,10 +182,11 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `!?` pushes the input to the stack instead of executing it.
   - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
-  - *Only the lowest 32 bits of 'A are considered.*
-- `[A] A -> 'Z.0..` or `'A. A -> [Z]` takes the byte sequence of string A in UTF-8 and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid byte sequences are forbidden.
+  - *Only the lowest 32 bits of 'A are considered (implicit wrapping conversion).*
+- `[A] A -> 'Z.0..` or `'A. A -> [Z]` reads string A as the underlying UTF-8 byte sequence and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid UTF-8 sequences cause an error.
+  - Mind the [working precision](#parameters)!
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
-  - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored. Otherwise bijective, assuming valid UTF-8.*
+  - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored. Otherwise bijective assuming valid UTF-8.*
   - *This is the only command that deals with strings as raw bytes. Chars take up 32 bits internally, which would be unwieldy as numbers.*
 
 ## Multithreading
