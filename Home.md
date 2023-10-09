@@ -9,7 +9,8 @@ This is not a formal binding language specification. Other implementations of dc
 Look [here](wiki/Example-macros) for advanced examples.
 
 ## Introduction, core ideas and working principles
-- dc:im (or dcim for compatibility) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program for the PDP-11 from around 1970-72 *(predating C!)*.
+- dc:im (or just dcim) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program for the PDP-11 from around 1970-72 *(predating C!)*.
+- English pronunciations: dee-see-im, dee-sim, de-sim *(like "decimal", purely coincidental)*
   - *This project was born out of amazement by the elegance of dc (and RPN in general) and frustration about dc's very apparent limitations.*
 - It's an interpreter implementing a somewhat esoteric, math-focused stack machine using minimalistic commands. Applications range from a powerful interactive RPN calculator to a compact algorithm sketchbook.
 - Most commands are single ASCII characters, which results in highly terse scripts.
@@ -17,7 +18,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - The main working area is a (theoretically unlimited) ***stack*** of ***objects***. New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***. Some commands can work with both.
 - Objects may also be stored in ***registers*** in several different ways.
-- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which code *is* data.
+- Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which all code is just data.
 
 ## Technical details
 - Despite being an interpreted language, this implementation is quite fast due to being completely linear (no lookahead). Macros are effectively bytecode for an esoteric VM.
