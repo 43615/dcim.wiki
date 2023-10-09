@@ -11,7 +11,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 ## Introduction, core ideas and working principles
 - dc:im (or just dcim) is an improved rewrite/successor of GNU dc, itself based on a "***d***esk ***c***alculator" program for the PDP-11 from around 1970-72 *(predating C!)*.
   - *This project was born out of amazement by the elegance of dc (and RPN in general) and frustration about dc's very apparent limitations.*
-- English pronunciations: dee-see-im, dee-sim, de-sim *(like "decimal", purely coincidental)*
+- English pronunciations: dee-see-im, dee-sim, de-sim *(like "decimal", pure coincidence)*
 - It's an interpreter implementing a somewhat esoteric, math-focused stack machine using minimalistic commands. Applications range from a powerful interactive RPN calculator to a compact algorithm sketchbook.
 - Most commands are single ASCII characters, which results in highly terse scripts.
   - *I have noticed that it's become somewhat of a polar opposite to APL, being purely procedural and using a normal character set yet feeling surprisingly similar in several ways.*
