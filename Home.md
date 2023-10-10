@@ -13,7 +13,7 @@ Look [here](wiki/Example-macros) for advanced examples.
   - *This project was born out of amazement by the elegance of dc (and RPN in general) and frustration about dc's very apparent limitations.*
 - English pronunciations: dee-see-im, dee-sim, de-sim *(like "decimal", pure coincidence)*
 - It's an interpreter implementing a somewhat esoteric, math-focused stack machine using minimalistic commands. Applications range from a powerful interactive RPN calculator to a compact algorithm sketchbook.
-- Most commands are single ASCII characters, which results in highly terse scripts.
+- Most *(technically all)* commands are single ASCII characters, which results in highly terse scripts.
   - *I have noticed that it's become somewhat of a polar opposite to APL, being purely procedural and using a normal character set yet feeling surprisingly similar in several ways.*
 - The main working area is a (theoretically unlimited) ***stack*** of ***objects***. New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***. Some commands can work with both.
@@ -21,7 +21,8 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which all code is just data.
 
 ## Technical details
-- Despite being an interpreted language, this implementation is quite fast due to being completely linear (no lookahead). Macros are effectively bytecode for an esoteric VM.
+- Despite being an interpreted language, this implementation is quite fast due to being completely linear (no lookaround). Macros are effectively bytecode for an esoteric VM.
+  - The main parsing loop processes all commands as individual chars. The object input features enter command-consuming loops of their own, `!` sets a flag that is reset after the next command.
 - Numbers are stored in a binary floating-point format with variable precision, based on IEEE 754:
   - (signed mantissa 0.5≤|m|<1 with length [W](#parameters)) * 2 ^ (exponent in range ±1'073'741'823)
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
@@ -170,7 +171,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes macro A B times.
-  - *`X` is almost equivalent to `*x`, but only requires O(1) memory.*
+  - *`X` is almost equivalent to `*x`, but only requires O(1) memory. The repeat count can be arbitrarily large, which honestly isn't all that useful.*
 - `!` inverts comparisons and switches some other commands to alternative modes. Only applies to the immediately following command (effectively a digraph), no effect on commands that don't use it.
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious; `<` and `>` work by lexicographic order: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but each digit is a code point).
