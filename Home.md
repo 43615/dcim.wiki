@@ -171,7 +171,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes macro A B times.
-  - *`X` is almost equivalent to `*x`, but only requires O(1) memory. The repeat count can be arbitrarily large, which honestly isn't all that useful.*
+  - *`X` is almost equivalent to `*x`, but only requires O(log B) memory (repeat count is a bigint).*
 - `!` inverts comparisons and switches some other commands to alternative modes. Only applies to the immediately following command (effectively a digraph), no effect on commands that don't use it.
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious; `<` and `>` work by lexicographic order: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but each digit is a code point).
