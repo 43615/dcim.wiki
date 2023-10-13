@@ -68,7 +68,7 @@ Other chars, →↓ on QWERTY:
   - `!;R` truncate to len A and reallocate
 - `:R` save A to reg array at idx B
   - `!:R` extend to len B using A
-- `'` force number input (for bases > 10)
+- `'` force number input (use letters)
 - `"` print number to string / get constant by name
 - `\` execute OS command
 - `|` A^B mod C / search A for B, replace with C
