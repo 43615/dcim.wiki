@@ -14,7 +14,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - English pronunciations: dee-see-im, dee-sim, de-sim *(like "decimal", pure coincidence)*
 - It's an interpreter implementing a somewhat esoteric, math-focused stack machine using minimalistic commands. Applications range from a powerful interactive RPN calculator to a compact algorithm sketchbook.
 - Most *(technically all)* commands are single ASCII characters, which results in highly terse scripts.
-  - *I have noticed that it's become somewhat of a polar opposite to APL, being purely procedural and using a normal character set yet feeling surprisingly similar in several ways.*
+  - *I have noticed that it's become somewhat of a polar opposite to APL, being purely procedural, left-to-right and using a normal character set yet feeling surprisingly similar in several ways.*
 - The main working area is a (theoretically unlimited) ***stack*** of ***objects***. New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***. Some commands can work with both.
 - Objects may also be stored in ***registers*** in several different ways.
