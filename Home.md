@@ -28,7 +28,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Negative zero also exists for compliance with IEEE 754. It has no practical differences from positive zero.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
-- Strings are stored in the UTF-8 format internally, but manipulation commands index them by characters. This means that indexing the nth char needs O(n) time.
+- Strings are stored in the UTF-8 format internally, but manipulation commands index them by characters. This means that accessing the nth char needs O(n) time.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
 
