@@ -38,10 +38,10 @@ Look [here](wiki/Example-macros) for advanced examples.
 - I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP/MPFR. As they are quite mature libraries, most operations should be optimal.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
 - Strings are stored as bytes, but indexed by chars. Indexing the nth char takes O(n) time.
-- Repeating macros with `X` need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
+- Repeated macros (`X`) need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
 - Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap.
 - Indexing into register arrays may implicitly extend them, O(index).
-- The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs O(A*B). Compiled regexes are cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
+- The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs (O(A*B)). Regexes are compiled and cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
 - `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
 
 ## Notation conventions for command signatures
