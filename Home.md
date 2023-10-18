@@ -31,9 +31,10 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Strings are stored in the UTF-8 format internally, but manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
-### Complexity analysis
+
+### Performance/complexity analysis
 - The baseline command parsing loop is perfectly linear.
-- Generally, anything that processes numbers or strings should be proportional to the input.
+- Generally, anything that processes numbers or strings is proportional to the input length.
 - Anything involving extending or reshaping arrays (`D`, `R`, `!:`...) is O(n), no shallow copies. Truncations (`C`, `!;`, `Q`...) are O(1).
 - I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP/MPFR. As they are quite mature libraries, most operations should be optimal.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
