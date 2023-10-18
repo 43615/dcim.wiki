@@ -28,9 +28,19 @@ Look [here](wiki/Example-macros) for advanced examples.
 - This corresponds to an allowed OoM range of ≈10^±323'228'496. Numbers that fall outside this range become 0 or ±∞ respectively. There is also a special "Not a number" value, generated when performing computations on ±∞. NaN and ±∞ may cause unhandled issues, commands that need integers implicitly convert them to 0.
 - Negative zero also exists for compliance with IEEE 754. It has no practical differences from positive zero.
 - For accurate storage of integers, W can be considered the maximum length in binary. W=16 is `unsigned short`, W=32 is `unsigned int` and so on.
-- Strings are stored in the UTF-8 format internally, but manipulation commands index them by characters. This means that accessing the nth char needs O(n) time.
+- Strings are stored in the UTF-8 format internally, but manipulation commands index them by characters.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
+### Complexity analysis
+- Command parsing is perfectly linear. Commands not listed here are O(1).
+- I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP/MPFR. As they are quite mature libraries, most operations should be optimal.
+- Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
+- Strings are stored as bytes, but indexed by chars. Indexing the nth char takes O(n) time.
+- Repeating macros with `X` need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
+- Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap.
+- Indexing into register arrays may implicitly extend them, O(index).
+- `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
+- `D`, `R`, `A` and the string variants of `<=>` are obviously O(n).
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
@@ -117,7 +127,7 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 ## Stack manipulation
 These commands have the same restriction on indices as [string commands](#string-manipulation).
 - `c` ***c***lears the entire stack.
-  - `!c` optimizes memory usage by reallocating growable memory areas to fit their current contents (except register arrays, see the [memory model diagram](#memory-model-diagram)). Never deletes any actual data. Complexity is O(# allocated registers), use sparingly.
+  - `!c` optimizes memory usage by reallocating growable memory areas to fit their current contents (except register arrays, see the [memory model diagram](#memory-model-diagram)). Use sparingly after completing memory-hungry operations.
 - `'A.0.. C` ***c***lears the top A objects from the stack.
 - `d` ***d***uplicates the top-of-stack.
 - `'A.0.. D` ***d***uplicates the top A objects of the stack.
@@ -171,7 +181,6 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
   - *The no-op behavior is a holdover from GNU dc.*
 - `[A] 'B.0.. X` e***x***ecutes macro A B times.
-  - *`X` is almost equivalent to `*x`, but only requires O(log B) memory (repeat count is a bigint, basically O(1) for all practical purposes).*
 - `!` inverts comparisons and switches some other commands to alternative modes. Only applies to the immediately following command (effectively a digraph), no effect on commands that don't use it.
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious; `<` and `>` work by lexicographic order: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but each digit is a code point).
