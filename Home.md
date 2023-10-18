@@ -39,6 +39,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Repeating macros with `X` need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
 - Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap.
 - Indexing into register arrays may implicitly extend them, O(index).
+- The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs O(A*B). Compiled regexes are cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
 - `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
 - `D`, `R`, `A` and the string variants of `<=>` are obviously O(n).
 
@@ -273,7 +274,7 @@ RegObj buffer:
 With just the usual dc commands, easy handling of entire arrays is impossible since l ignores arrays and L wastes them.
 To solve this, a buffer for one RegObj is available. It can be written to with b and read from with B.
 
-Hashmap of registers, arbitrary indices:
+Hashmap of registers, arbitrary bigint keys:
 ┌────────────┬────────────┬────────────┬────
 │ Register X │ Register Y │ Register Z │ ...
 └────────────┴────────────┴────────────┴────
