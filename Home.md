@@ -32,7 +32,9 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Nested macro execution is accomplished without "real" recursion and is only limited by how many macro strings can be stored in (heap) memory. Tail calls of macros (`...x]`/`...=a]`) are optimized, looping macros have constant memory usage.
 - Registers are stored in a hashmap with bigint indices, and are allocated when first accessed.
 ### Complexity analysis
-- Command parsing is perfectly linear. Commands not listed here are O(1).
+- Command parsing is perfectly linear.
+- Generally, anything that processes numbers or strings should be proportional to the input.
+- Anything involving extending or reshaping arrays (`D`, `R`, `!:`...) is O(n), no shallow copies. Truncations (`C`, `!;`, `Q`...) are O(1).
 - I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP/MPFR. As they are quite mature libraries, most operations should be optimal.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
 - Strings are stored as bytes, but indexed by chars. Indexing the nth char takes O(n) time.
@@ -41,7 +43,6 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Indexing into register arrays may implicitly extend them, O(index).
 - The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs O(A*B). Compiled regexes are cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
 - `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
-- `D`, `R`, `A` and the string variants of `<=>` are obviously O(n).
 
 ## Notation conventions for command signatures
 - Argument type abbreviations: `A`: any type, `[B]`: string, `'C`: number, `'D.`: integer, `'E.1..10`: integer in range 1-10 (inclusive).
