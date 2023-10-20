@@ -72,7 +72,7 @@ Other chars, →↓ on QWERTY:
 - `'` force number input (use letters)
 - `"` print number to string / get constant by name
 - `\` execute OS command
-- `|` A^B mod C / search A for B, replace with C
+- `|` A^B mod C / search A for B, replace all with C
   - `!|` (str only) replace by regex
 - `,` set reg pointer
 - `<R` execute reg if B<A
