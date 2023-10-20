@@ -56,6 +56,7 @@ Other chars, →↓ on QWERTY:
 - `^` exponent / find B in A
   - `!^` (str only) find by regex
 - `&` execute script with filename A
+  - `!&` push file contents
 - `*` multiply / repeat string (invert if neg)
 - `()` any-base number input
 - `-` subtract / remove chars from string (from the front if neg)
