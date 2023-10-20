@@ -193,7 +193,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the affected pending commands.
   - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro.
-  - `!?` pushes the input to the stack instead of executing it.
+  - `!? -> [Z]` pushes the input to the stack instead of executing it.
   - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
   - *Only the lowest 32 bits of 'A are considered (implicit wrapping conversion).*
@@ -224,8 +224,9 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.0..2⁶⁴-1 T` wai***t***s A milliseconds (idle).
 
 *The following 3 commands may be disabled using the `safe` option of `exec()` (`-s`|`--safe` cli flag in this implementation). This safety flag cannot be altered by any in-language command; [child threads](#multithreading) always have it set.*
-- `[A] &` executes the file with name A as a macro script if it's accessible (like file mode).
-  - *Enables easy usage of scripts from within interactive mode.*
+- `[A] &` executes the file with name A as a macro script if it's accessible.
+  - Removes comments like --file mode.
+  - `[A] !& -> [Z]` pushes the contents to the stack instead.
 - `[A] $ -> [Z]` pushes the environment variable with name A if it exists.
 - `[A] \` executes A as an OS command (arguments separated by ` `). The command may also be of the form `var=val`, which sets an environment variable (scope: this dc:im instance and child processes created via `\`).
   - *The syntax is very basic, this is not supposed to be a shell.*
