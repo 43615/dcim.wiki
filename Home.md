@@ -201,7 +201,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `[A] A -> 'Z.0..` or `'A. A -> [Z]` reads string A as the underlying UTF-8 byte sequence and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid UTF-8 sequences cause an error.
   - Mind the [working precision](#parameters)!
   - *`[example]A` -> 65 78 61 6d 70 6c 65 = 28561332491021413, `43615A` -> aa 5f = invalid UTF-8*
-  - *Special/inconsistent values: 0 converts to an empty string, negativity is ignored. Otherwise bijective assuming valid UTF-8.*
+  - *Negativity is ignored, otherwise bijective assuming valid UTF-8.*
   - *This is the only command that deals with strings as raw bytes. Chars take up 32 bits internally, which would be unwieldy as numbers.*
 
 ## Multithreading
