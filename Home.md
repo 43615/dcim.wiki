@@ -196,6 +196,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `!? -> [Z]` pushes the input to the stack instead of executing it.
   - *For every call of the command, input is read until a line feed character (0x0A/`\n`) is encountered or input ends (if piping is used). All line feeds and carriage returns (0x0D/`\r`) at the end are removed.*
 - `[A] a -> 'Z.0..1114111` or `'A.0..1114111 a -> [Z]` converts the first character of string A to its numerical value or reverses the conversion.
+  - UTF-16 surrogates (0xD800-0xDFFF/55296-57343) are not permitted. Noncharacters are fine.
   - *Only the lowest 32 bits of 'A are considered (implicit wrapping conversion).*
 - `[A] A -> 'Z.0..` or `'A. A -> [Z]` reads string A as the underlying UTF-8 byte sequence and converts it to an integer (first char -> most significant byte) or reverses the conversion. Invalid UTF-8 sequences cause an error.
   - Mind the [working precision](#parameters)!
