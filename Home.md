@@ -38,7 +38,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Anything involving extending or reshaping arrays (`D`, `R`, `!:`...) is O(n), no shallow copies. Truncations (`C`, `!;`, `Q`...) are O(1).
 - I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP (integers, `mpz`) and GNU MPFR (floats). As they are quite mature libraries, most operations should be optimal.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
-- Strings are stored as UTF-8 bytes, but indexed by chars. Indexing the nth char takes O(n) time (most manipulation commands).
+- Strings are stored as UTF-8 bytes, but indexed by chars. Unfortunately, indexing the nth char therefore takes O(n) time (most manipulation commands).
 - Repeated macros (`X`) need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
 - Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap.
 - Indexing into register arrays may implicitly extend them, O(index).
