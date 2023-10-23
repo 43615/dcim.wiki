@@ -36,7 +36,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - The baseline command parsing loop is perfectly linear.
 - Generally, anything that processes numbers or strings is proportional to the input length.
 - Anything involving extending or reshaping arrays (`D`, `R`, `!:`...) is O(n), no shallow copies. Truncations (`C`, `!;`, `Q`...) are O(1).
-- I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP/MPFR. As they are quite mature libraries, most operations should be optimal.
+- I can't tell you a lot about the performance of the mathematical operations, check the documentation of GNU GMP (integers, `mpz`) and GNU MPFR (floats). As they are quite mature libraries, most operations should be optimal.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
 - Strings are stored as UTF-8 bytes, but indexed by chars. Indexing the nth char takes O(n) time (most manipulation commands).
 - Repeated macros (`X`) need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
