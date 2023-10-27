@@ -25,7 +25,7 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
   - 20-char password: `[][95N32+a+]20X`
 - Random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
   - *2 chars shorter than a UUID!*
-- Allocate ~30G of memory with the shortest macro possible: `@9d:a`
+- Allocate ~30G of memory with the shortest macro possible: `@9;a`
 
 ### Four-dimensional byte storage
 A hashmap stores registers with arbitrary numbers. Each register is a stack of RegObjs. Each RegObj has an associated array. Each array cell can store a string, which can be manipulated char-wise.
