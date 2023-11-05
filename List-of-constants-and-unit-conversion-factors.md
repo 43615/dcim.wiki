@@ -92,6 +92,10 @@
 - `a`: common year (365 d)
 - `aj`: Julian year (365.25 d)
 - `ag`: Gregorian year (365.2425 d)
+## Information units
+*Remember, decimal prefixes are expressed with numbers.*
+- `b`..`Qib`: bit..quebibit
+- `B`..`QiB`: byte..quebibyte
 ## Other units
 - **`J`: joule**
 - `cal`: calorie (thermochemical)
