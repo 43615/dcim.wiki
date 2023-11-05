@@ -207,8 +207,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 ## Multithreading
 - Macros can be executed in child threads to offload or split intense computations. Every child is linked to (and identified by) a [register](#registers) in the main thread. The child can be "joined" when its macro is completed, which saves its main stack to its corresponding register.
 - Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread become irrelevant and aren't carried over.
-- Printing commands and `?` only work in the main thread. Child threads can still execute them, but with no effect.
-  - *Working IO would require further complexity/overhead. Threads are intended for offloading autonomous computations anyway.*
+- Printing commands and `?` do nothing in child threads. The intended purpose is to run autonomous computations.
 - Child threads cannot be forcibly terminated. Ensure that thread macros don't run forever.
   - `q` can be used safely since it doesn't affect the parent thread.
   - *Again, this is to avoid overhead from inter-thread signalling.*
