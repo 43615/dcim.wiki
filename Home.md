@@ -210,7 +210,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - Printing commands and `?` do nothing in child threads. The intended purpose is to run autonomous computations.
 - Child threads cannot be forcibly terminated. Ensure that thread macros don't run forever.
   - `q` can be used safely since it doesn't affect the parent thread.
-  - *Again, this is to avoid overhead from inter-thread signalling.*
+  - *This is to avoid overhead from inter-thread signalling.*
 - `[A] mR` reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
   - main stack
   - all register contents, but with thread reservations removed
