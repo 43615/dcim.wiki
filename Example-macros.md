@@ -1,6 +1,6 @@
 Many of these are not optimal in terms of length, but serve as understandable explanations of different features. Try to read them in detail and understand what's happening!
 
-For a more general introduction, especially for use as a calculator: [Wikipedia article about dc](https://en.wikipedia.org/wiki/dc_(computer_program))
+For a more general introduction, especially for use as a calculator: [Wikipedia article about dc](https://en.wikipedia.org/wiki/dc_(computer_program)). Many GNU dc scripts will still work, but most algorithms have significantly easier possible implementations.
 
 I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced programs.
 
