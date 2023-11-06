@@ -94,7 +94,7 @@
 - `ag`: Gregorian year (365.2425 d)
 ## Information units
 *Remember, decimal prefixes are expressed with numbers.*
-- `b`..`Qib`: bit..quebibit
+- **`b`**..`Qib`: **bit**..quebibit
 - `B`..`QiB`: byte..quebibyte
 ## Other units
 - **`J`: joule**
