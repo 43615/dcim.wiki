@@ -205,20 +205,21 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *This is the only command that deals with strings as raw bytes. Chars take up 32 bits internally, which would be unwieldy as numbers.*
 
 ## Multithreading
-- Macros can be executed in child threads to offload or split intense computations. Every child is linked to (and identified by) a [register](#registers) in the main thread. The child can be "joined" when its macro is completed, which saves its main stack to its corresponding register.
+- Macros can be executed in child threads to offload or split intense computations. Every child is linked to (and identified by) a [register](#registers) in the main thread. The child can be *joined* when its macro is completed, which saves its main stack to its corresponding register.
 - Child threads can spawn (grand-)*child threads of their own as long as system resources allow. Thread reservations in the parent thread become irrelevant and aren't carried over.
-- Printing commands and `?` do nothing in child threads. The intended purpose is to run autonomous computations.
+- Printing commands and `?` do nothing in child threads to avoid confusion. The intended purpose is to run autonomous computations.
 - Child threads cannot be forcibly terminated. Ensure that thread macros don't run forever.
   - `q` can be used safely since it doesn't affect the parent thread.
-  - *This is to avoid overhead from inter-thread signalling.*
-- `[A] mR` reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
+  - *This is to avoid overhead from inter-thread signalling and synchronization problems.*
+- `[A] mR` (spawn): Reserves register R and spawns a child thread that executes macro A. The thread is given a copy of the whole current state:
   - main stack
   - all register contents, but with thread reservations removed
   - the buffer used by `b` and `B`
   - parameter stack (K, I, O) and W
 - This copying may be undesirable for performance reasons. If "negated" (`!m`), the thread receives a blank state instead.
-- `'A. MR` waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread is found to have finished, the contents of its main stack are pushed onto R. All other thread state is discarded.
+- `'A. MR` (join): Waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread is found to have finished, the contents of its main stack are pushed onto R. All other thread state is discarded.
   - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
+  - *If given 0, performs the check once and without wasting a millisecond (unless the system clock is wonky).*
 
 ## Special
 - `'A.0..2⁶⁴-1 T` wai***t***s A milliseconds (idle).
