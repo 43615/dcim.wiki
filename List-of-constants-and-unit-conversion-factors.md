@@ -1,7 +1,7 @@
 ## Explanation
 ### Technical
 - This list only applies to this implementation and is not a hard specification.
-- All constants are calculated on-demand according to the current [working precision](./#parameters). All hard-coded "raw" values are exact.
+- Number objects aren't stored in the library directly, but are instead created on demand using the current [working precision](./#parameters). The hard-coded values are rationals, which allows for creating floats with arbitrary precision.
 - Where applicable, constants are stored in amounts of their respective international standard units.
 - Physical constants for which the exact value isn't determined are provided with the currently accepted precision (2022).
 ### Unit conversion
@@ -10,7 +10,7 @@
   - To convert from the standard unit to a different one, divide by the factor.
 - Combined syntax for unit conversion: `[from to]"*` (exactly one space).
 - Signed integers at the beginning of unit names are interpreted as scale prefixes (10ⁿ).
-  - *Using numbers instead of the standard SI prefixes avoids ambiguity and allows for arbitrary scaling.*
+  - *Using numbers instead of the standard SI prefixes avoids ambiguity about the beginning/end of the prefix and allows arbitrary scaling.*
 - Unsigned integers at the end of unit names are interpreted as powers (creating derived area and volume units).
 ### Usage examples:
 - `[phi]"` pushes the golden ratio.
