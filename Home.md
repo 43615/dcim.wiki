@@ -119,11 +119,11 @@ These are "overloaded" versions of arithmetic commands with the same adicity, bu
 - `[A] 'B.0.. % -> [Z]` isolates the Bth character of A (starting at 0).
 - `[A] 'B.0.. ~ -> [Y] [Z]` splits string A at the Bth character, pushing the left side Y (B characters long) and the right side Z.
 - `[A] [B] ^ -> 'Z.-1..` searches A for the first occurence of B, pushing the index of the first character (-1 if not found).
-  - `!^` searches A for the first match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). Unlike string input, the regex engine *does* recognize familiar escape sequences.
-  - *Empty B always returns 0.*
+  - `!^` searches A for the first match of regex pattern B ([syntax reference](https://docs.rs/regex/latest/regex/index.html#syntax)). Unlike string input, the regex engine *does* recognize some familiar character escapes.
+  - *Empty B matches anything and always returns 0.*
 - `[A] [B] [C] | -> [Z]` searches A for occurences of B, replacing them with C.
-  - `!|` searches for matches of regex pattern B and replaces them with pattern C ([replacement syntax](https://docs.rs/regex/latest/regex/struct.Regex.html#replacement-string-syntax)).
-  - *Empty B results in C being inserted between all characters (`[abc][][-]|` -> `[-a-b-c-]`).*
+  - `!|` searches for matches of regex pattern B and replaces them with string C ([replacement syntax](https://docs.rs/regex/latest/regex/struct.Regex.html#replacement-string-syntax)).
+  - *Empty B matches everywhere and results in C being inserted between all characters (`[abc][][-]|` -> `[-a-b-c-]`).*
 - `[A] g -> 'Z.0..` pushes the length of string A.
 - `'A " -> [Z]` converts number A to its string representation as if it was printed.
 
