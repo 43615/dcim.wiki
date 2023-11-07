@@ -40,7 +40,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Custom additions/modifications of number I/O use the minimum possible amount of O(n) operations unless I missed something. Looks and runs like a cat on fire.
 - Strings are stored as UTF-8 bytes, but indexed by chars. Unfortunately, indexing the nth char therefore takes O(n) time (most manipulation commands).
 - Repeated macros (`X`) need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
-- Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap.
+- Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap (possibly quadratic?).
 - Indexing into register arrays may implicitly extend them, O(index).
 - The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs (O(A*B)). Regexes are compiled and cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
 - `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
