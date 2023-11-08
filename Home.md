@@ -66,7 +66,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Digits that are too high for the current input base, such as `'a` when I=10, are not allowed.
 
 ## String input
-Strings are sequences of Unicode characters. They can be input `[within square brackets]`. Nesting is possible, the string only ends at the matching `]`. Closing brackets may be omitted at the end of input/macros (discouraged due to potential confusion). There are no escape sequences; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
+Strings are sequences of Unicode characters. They are input `[between square brackets]`. Nesting is possible (*and in fact required for serious programming!*), the string only ends at the matching `]`. Closing brackets may be omitted at the end of input/macros (discouraged due to potential confusion). There are no escape sequences; unmatched literal brackets and other problematic characters like line feeds can be generated with `a` (see [below](#macros-and-string-conversion)).
 
 ## Any-base input and output
 - Numbers can¹ be input and output in [bases over 36](#parameters) using a special format.
