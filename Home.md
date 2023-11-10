@@ -153,32 +153,42 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 
 ## Registers
 - An unlimited amount of integer-numbered registers is available for storing data.
-- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram).
-- Register manipulation commands need a register number. They either take the next command character and use its numerical Unicode value or read from the "register pointer" (rptr) if it's enabled.
-  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
-- The rptr becomes disabled after one use by any register manipulation command (even on semantic errors).
-  - *This single-use behavior was chosen to introduce only one new command.*
-- `'A. ,` or `[A] ,` writes to the rptr and enables it. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but not dependent on working precision).
-  - *Importantly for syntax, this command is infallible unless the stack is empty.*
+- Registers are themselves stacks, but the objects stored on them are more complex: Each "register object" also contains an unlimited array of normal objects. See the [memory model diagram](#memory-model-diagram) and the [next section](#advanced-register-features).
+- Commands that access registers need a register number. They usually "steal" the next command character and use its Unicode codepoint, but will instead use the [register pointer](#advanced-register-features) if it's set.
 - `A sR` ***s***aves an object to register R, overwriting the top object if one already exists.
 - `A SR` pushes an object to register R.
 - `lR -> Z` ***l***oads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
-- `A 'B.0.. :R` saves an object to the top-of-register's array at index B.
-  - *Same index restriction as [string commands](#string-manipulation).*
-  - `!:` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
-- `'A.0.. ;R -> Z` loads an object from the top-of-register's array at index A.
-  - *Likewise.*
-  - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
-- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
-  - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
-  - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
 - `ZR -> 'Z.0..` pushes the depth of register R.
   - `!Z` pushes the length of the top-of-register's array.
 - Suggested register usage conventions, for script readability:
   - `0`-`9`: Temporary data/macros within functions
   - `a`-`z`, `A`-`Z`: Functions within scripts
   - Multi-character (`[example],`): User-facing functions
+
+## Advanced register features
+- The register pointer (rptr) is set by `,` and becomes disabled after one use by any register manipulation command (even on semantic errors).
+  - *This single-use behavior was chosen to introduce only one new command.*
+- `'A. ,` or `[A] ,` writes to the rptr. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but not dependent on working precision).
+  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
+  - *Importantly for syntax, this command is infallible unless the stack is empty.*
+- `A 'B.0.. :R` saves an object to the top-of-R array at index B.
+  - *Same index restriction as [string commands](#string-manipulation).*
+  - `!:` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
+- `'A.0.. ;R -> Z` loads an object from the top-of-R array at index A.
+  - *Likewise.*
+  - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
+- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
+  - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
+  - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
+### Bulk movement
+- `!sR` overwrites R with the main stack.
+- `!SR` appends the main stack to R.
+- `!lR` copies R to the main stack.
+- `!LR` appends R to the main stack.
+- `!bR` pops the top-of-R array and appends it to the main stack (discarding the principal object).
+  - *index 0 -> bottom of stack*
+- `!BR` appends the main stack to the top-of-R array (pushing a default RegObj if needed).
 
 ## Macros and string conversion
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
@@ -188,6 +198,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `A B =<>R`: Comparison operators, compare two objects of the same type and execute the top-of-register (like `lRx`) if the comparison is true. Including `!`, the valid operators are `= < > != !< !>`. A and B are swapped relative to the traditional direction of the operators (B is on the "left side", `1 2>R` would execute R).
   - Strings can also be compared. Equality is obvious; `<` and `>` work by lexicographic order: First, the comparison is applied to the lengths. If the lengths are equal, the numerical values of the characters are compared from left to right (like numbers, but each digit is a code point).
   - *Examples: `[foo][bar]=`: false, `[a][bc]>`: true, `[ab][ac]<`: false*
+- `A yR` executes the top-of-reg (like `lRx`) if A is a string. Negated with `!`.
 - `q` signals to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one exits the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
   - Does not terminate the main process if used in a [child thread](#multithreading).
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the affected pending commands.
