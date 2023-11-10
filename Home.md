@@ -160,7 +160,6 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `lR -> Z` ***l***oads the top object of register R without removing it.
 - `LR -> Z` pops an object from register R.
 - `ZR -> 'Z.0..` pushes the depth of register R.
-  - `!Z` pushes the length of the top-of-register's array.
 - Suggested register usage conventions, for script readability:
   - `0`-`9`: Temporary data/macros within functions
   - `a`-`z`, `A`-`Z`: Functions within scripts
@@ -178,6 +177,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.0.. ;R -> Z` loads an object from the top-of-R array at index A.
   - *Likewise.*
   - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
+- `!ZR` pushes the length of the top-of-register's array.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
   - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
