@@ -179,8 +179,8 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - `!ZR` pushes the length of the top-of-register's array.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
-  - `bR` is like `LR`, but saves the RegObj to the buffer (overwriting it).
-  - `BR` is like `SR`, but loads the RegObj from the buffer (preserving it).
+  - `bR` is like `LR`, but puts the RegObj into the buffer (overwriting it).
+  - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
 ### Bulk movement
 - `!sR` overwrites R with the main stack.
 - `!SR` appends the main stack to R.
