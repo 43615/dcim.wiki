@@ -3,7 +3,9 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 - `a` char <-> code point
 - `A` string <-> integer from UTF-8 byte seq
 - `bR` pop reg to buffer
+  - `!bR` pop top array to stack
 - `BR` push buffer to reg
+  - `!BR` append stack to top array
 - `c` clear stack
   - `!c` reallocate memory (shrink to fit)
 - `C` clear top A objects from stack
@@ -17,8 +19,10 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 - `I` get input base
 - `k` set output precision
 - `K` get output precision
-- `lR` load reg
-- `LR` pop reg
+- `lR` load top-of-reg
+  - `!lR` copy reg to stack
+- `LR` pop from reg
+  - `!LR` append reg to stack
 - `mR` reserve reg, run A on child thread
   - `!mR` don't copy parent state
 - `MR` join thread (timeout A ms), save thread's stack to reg
@@ -32,8 +36,10 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 - `Q` break A macro layers
 - `r` swap top 2 objects
 - `R` rotate top |A| objects (+: up, -: down)
-- `sR` overwrite reg
-- `SR` push reg
+- `sR` overwrite top-of-reg
+  - `!sR` overwrite reg with stack
+- `SR` push to reg
+  - `!SR` append stack to reg
 - `t` trig functions, numbered like in APL
 - `T` wait A ms
 - `v` sqrt
