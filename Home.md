@@ -169,7 +169,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - The register pointer (rptr) is set by `,` and becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
 - `'A. ,` or `[A] ,` writes to the rptr. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but not dependent on working precision).
-  - *For example, `sa` and `97,s` are equivalent assuming [I=10](#parameters).*
+  - *For example, `sa`, `[a],s` and `97,s` are equivalent assuming [I=10](#parameters).*
   - *Importantly for syntax, this command is infallible unless the stack is empty.*
 - `A 'B.0.. :R` saves an object to the top-of-R array at index B.
   - *Same index restriction as [string commands](#string-manipulation).*
