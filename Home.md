@@ -183,12 +183,17 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
 ### Bulk movement
 - `!sR` overwrites R with the main stack.
+  - *Creates empty arrays.*
 - `!SR` appends the main stack to R.
+  - *Likewise.*
 - `!lR` copies R to the main stack.
+  - *Discards arrays.*
 - `!LR` appends R to the main stack.
+  - *Likewise.*
 - `!bR` pops the top-of-R array and appends it to the main stack (discarding the principal object).
-  - *index 0 -> bottom of stack*
+  - *Index 0 = Bottom of stack.*
 - `!BR` appends the main stack to the top-of-R array (pushing a default RegObj if needed).
+  - *Likewise.*
 
 ## Macros and string conversion
 - `A x` assumes A is a string and e***x***ecutes it as a series of dc:im commands. If A is a number, it's pushed back to the stack (no-op).
