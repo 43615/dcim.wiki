@@ -173,10 +173,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Importantly for syntax, this command is infallible unless the stack is empty.*
 - `A 'B.0.. :R` saves an object to the top-of-R array at index B.
   - *Same index restriction as [string commands](#string-manipulation).*
-  - `!:` extends the array to length B using copies of A. Truncates like `!;` if the given length is smaller than the current one.
+  - `!:R` extends the array to length B using copies of A. Truncates like `!;R` if the given length is smaller than the current one.
 - `'A.0.. ;R -> Z` loads an object from the top-of-R array at index A.
   - *Likewise.*
-  - `!;` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
+  - `!;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - `!ZR` pushes the length of the top-of-register's array.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but puts the RegObj into the buffer (overwriting it).
