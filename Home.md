@@ -178,7 +178,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Likewise.*
   - `!;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - `!ZR` pushes the length of the top-of-register's array.
-- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable moving and copying of arrays, a buffer for one register object is available.
+- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable easy moving of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but puts the RegObj into the buffer (overwriting it).
   - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
 ### Bulk movement
@@ -277,6 +277,7 @@ Each RegObj contains one principal Obj and a dynamically-sized array of Objs.
 Arrays are contiguous; interacting with an uninitialized array element initializes all previously nonexistent Objs as empty strings.
 !: automatically extends the array up to a specified length, !; truncates and reallocates it.
 Forced global reallocation (!c) does not process arrays because they can only lose elements by manual truncation, which reallocates anyway.
+!b and !B move arrays to and from the main stack.
 
 Register:
 ┌────────┬────────┬────────┬────
@@ -285,6 +286,8 @@ Register:
 │ Thread lock │
 └─────────────┘
 S and L create and destroy entire RegObjs.
+b and B move entire RegObjs.
+!s, !S, !l, and !L also operate at this level and don't care about arrays.
 The thread lock optionally contains a handle to a thread spawned by m. If present, no further threads referencing this register can be spawned.
 M extracts the thread's results when it's finished, removing the lock.
 
