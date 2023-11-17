@@ -178,22 +178,22 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `'A.0.. ;R -> Z` loads an object from the top-of-R array at index A.
   - *Likewise.*
   - `!;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
-- `!ZR` pushes the length of the top-of-register's array.
+- `!ZR -> 'Z.0..` pushes the length of the top-of-register's array.
 - Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable easy moving of arrays, a buffer for one register object is available.
   - `bR` is like `LR`, but puts the RegObj into the buffer (overwriting it).
   - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
 ### Bulk movement
-- `!sR` overwrites R with the main stack.
+- `* !sR` overwrites R with the main stack.
   - *Creates empty arrays.*
-- `!SR` appends the main stack to R.
+- `* !SR` appends the main stack to R.
   - *Likewise.*
-- `!lR` copies R to the main stack.
+- `!lR -> *` copies R to the main stack.
   - *Discards arrays.*
-- `!LR` appends R to the main stack.
+- `!LR -> *` appends R to the main stack.
   - *Likewise.*
-- `!bR` pops the top-of-R array and appends it to the main stack (discarding the principal object).
+- `!bR -> *` pops the top-of-R array and appends it to the main stack (discarding the principal object).
   - *Index 0 = Bottom of stack.*
-- `!BR` appends the main stack to the top-of-R array (pushing a default RegObj if needed).
+- `* !BR` appends the main stack to the top-of-R array (pushing a default RegObj if needed).
   - *Likewise.*
 
 ## Macros and string conversion
