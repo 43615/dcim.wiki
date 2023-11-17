@@ -36,6 +36,7 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 - `Q` break A macro layers
 - `r` swap top 2 objects
 - `R` rotate top |A| objects (+: up, -: down)
+  - `!R` flip top |A| objects
 - `sR` overwrite top-of-reg
   - `!sR` overwrite reg with stack
 - `SR` push to reg
