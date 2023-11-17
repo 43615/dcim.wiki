@@ -48,6 +48,7 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 - `W` get working precision
 - `x` execute string
 - `X` execute string A B times
+- `yR` execute reg if A is a string
 - `z` stack depth
 - `ZR` reg depth
   - `!ZR` reg array length
