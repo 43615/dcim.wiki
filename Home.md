@@ -314,7 +314,7 @@ Parameter context stack:
 All relevant commands (kioKIOpfnPF" and number input) always use the last/top context. New contexts are created by { with the values (0,10,10).
 } destroys the top context, creating a default one if the stack becomes empty.
 
-Executing macro:
+Executed macro:
 ┌────────┬────────┬────────┬────
 │ char 0 │ char 1 │ char 2 │ ...
 ├───────┬┴────────┴────────┴────
