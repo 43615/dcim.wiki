@@ -313,4 +313,20 @@ Parameter context stack:
 └────┴────┴────┴────
 All relevant commands (kioKIOpfnPF" and number input) always use the last/top context. New contexts are created by { with the values (0,10,10).
 } destroys the top context, creating a default one if the stack becomes empty.
+
+Executing macro:
+┌────────┬────────┬────────┬────
+│ char 0 │ char 1 │ char 2 │ ...
+├───────┬┴────────┴────────┴────
+│ index │
+├───────┴──────┐
+│ repeat count │
+└──────────────┘
+If the repeat count isn't 0 when the end is reached, it's decremented and the index is reset. Otherwise, the macro is discarded.
+
+Macro stack:
+┌───────┬───────┬───────┬────
+│ Macro │ Macro │ Macro │ ...
+└───────┴───────┴───────┴────
+Q removes A entries from the end.
 ```
