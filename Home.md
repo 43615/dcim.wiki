@@ -166,7 +166,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `a`-`z`, `A`-`Z`: Functions within scripts
   - Multi-character (`[example],`): User-facing functions
 
-## Advanced register features
+### Advanced register features
 - The register pointer (rptr) is set by `,` and becomes disabled after one use by any register manipulation command (even on semantic errors).
   - *This single-use behavior was chosen to introduce only one new command.*
 - `'A. ,` or `[A] ,` writes to the rptr. If the argument is a string, it is first converted to a numerical representation (like [A](#macros-and-string-conversion), but not dependent on working precision).
@@ -179,9 +179,10 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - *Likewise.*
   - `!;R` truncates the array to length A, removing extraneous objects. No effect if the given length is greater than the current one. Automatically reallocates the array to fit (like `!c`).
 - `!ZR -> 'Z.0..` pushes the length of the top-of-register's array.
-- Because entire arrays can't be loaded onto the main stack, they are normally ignored (`l`) or wasted (`L`). To enable easy moving of arrays, a buffer for one register object is available.
+- A buffer for one register object is available to allow easy moving between registers.
   - `bR` is like `LR`, but puts the RegObj into the buffer (overwriting it).
   - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
+
 ### Bulk movement
 - `* !sR` overwrites R with the main stack.
   - *Creates empty arrays.*
