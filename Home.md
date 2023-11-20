@@ -329,5 +329,5 @@ Macro stack:
 ┌───────┬───────┬───────┬────
 │ Macro │ Macro │ Macro │ ...
 └───────┴───────┴───────┴────
-Newly executed macros are pushed to this stack, the top one is processed by the parsing loop. Q removes A entries from the top.
+Newly executed macros are pushed to this stack, the parsing loop always processes the top one. Q removes A entries from the top.
 ```
