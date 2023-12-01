@@ -184,7 +184,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
   - `BR` is like `SR`, but gets the RegObj from the buffer (preserving it).
 
 ### Bulk movement
-`*` means "pop/push all".
+`*` means "all".
 - `* !sR` overwrites R with the main stack.
   - *Creates empty arrays.*
 - `* !SR` appends the main stack to R.
