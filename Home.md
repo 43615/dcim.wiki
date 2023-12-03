@@ -41,7 +41,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Repeated macros (`X`) need O(B) time (duh) and O(log B) memory (repetition counter is a bigint, basically O(1) for all practical purposes).
 - Forced global reallocation (`!c`) is proportional to the amount of allocated registers, plus some unpredictable overhead from the hashmap (possibly quadratic?).
 - Indexing into register arrays may implicitly extend them, O(index).
-- The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs (O(A*B)). Regexes are compiled and cached in a hashmap with string keys (scope: one instance of `exec()`, not in state storage).
+- The regex engine used by `!^` and `!|` is, at worst, proportional to the lengths of both inputs (O(A*B)). Regexes are compiled and cached in a hashmap (scope: one instance of `exec()`, not in state storage).
 - `m` is expensive since it copies most of the parent's state. Use `!m` when possible.
 
 ## Notation conventions for command signatures
