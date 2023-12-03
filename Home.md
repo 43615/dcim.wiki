@@ -16,7 +16,7 @@ Look [here](wiki/Example-macros) for advanced examples.
 - Most *(technically all)* commands are single ASCII characters, which results in highly terse scripts.
 - The main working area is a (theoretically unlimited) ***stack*** of ***objects***. New objects are ***pushed*** to the top/end of the stack, commands ***pop*** as many as they need and push their results.
 - All objects are either ***numbers*** or ***strings***. Some commands can work with both.
-- Objects may also be stored in ***registers*** in several different ways.
+- Objects may also be stored in numbered ***registers*** in several different ways.
 - Strings consisting of dc:im commands may be executed as ***macros***. Together with the conditional execution commands, this makes dc:im a Turing-complete language in which all code is just data.
 
 ## Technical details
