@@ -323,6 +323,7 @@ Executed macro:
 ├───────┴──────┐
 │ repeat count │
 └──────────────┘
+The upfront cost of splitting the UTF-8 stream into immediate chars is compensated by O(1) seeking during execution.
 If the repeat count isn't 0 when the end is reached, it's decremented and the index is reset. Otherwise, the macro is discarded.
 
 Macro stack:
