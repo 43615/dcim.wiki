@@ -209,7 +209,7 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - `q` signals to ***q***uit dc:im. The way this is handled depends on the wrapper implementation (this one exits the process). If the [register pointer](#registers) is set, its value is returned as the exit code.
   - Does not terminate the main process if used in a [child thread](#multithreading).
 - `'A.0.. Q` ***q***uits A levels of nested macro execution ("breaks" A levels). Instead of signalling to exit completely like `q`, it simply discards the affected pending commands.
-  - Breaks repeated macros (`X`) correctly (all remaining repetitions are discarded).
+  - Breaks repeated macros (`X`) correctly (all remaining repetitions are discarded at once). Keep in mind that tail calls are optimized (the calling macro is discarded if it's exhausted).
   - *`1Q` cancels the rest of the macro it's in, `2Q` breaks the macro that called it, `3Q` breaks the macro that called the macro that called it, and so on.*
 - `?` prompts for one line of input and executes it as a macro.
   - `!? -> [Z]` pushes the input to the stack instead of executing it.
@@ -329,5 +329,7 @@ Macro stack:
 ┌───────┬───────┬───────┬────
 │ Macro │ Macro │ Macro │ ...
 └───────┴───────┴───────┴────
-Newly executed macros are pushed to this stack, the parsing loop always processes the top one. Q removes A entries from the top.
+Newly executed macros are pushed to this stack, the parsing loop always processes the top one.
+If the calling macro is fully exhausted, it's removed before the new one is added (tail call optimization).
+Q removes A entries from the top.
 ```
