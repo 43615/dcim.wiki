@@ -72,7 +72,7 @@ Strings are sequences of Unicode characters. They are input `[between square bra
 - Any-base numbers consist of parentheses containing individual digit values (decimal integers) separated by spaces, with an optional negative sign at the beginning and an optional fractional separator `.` between two digits, as well as an optional exponential part.
 - "Pangram" example: `(-123 456.789@-4321)` (valid in base 790 and higher)
 - As this format doesn't interfere with command processing, both `-` and `_` may be used as negative signs. Output uses `-`.
-- Additionally, the exponential part may start with either `@`, `e` or `E`.
+- The exponential part may start with either `@`, `e` or `E`. `@` is recommended for visual clarity and consistency.
 - Like with normal number input, the exponent must be a decimal integer and is always applied to the current input base.
 - Digits equal to or greater than the input base are not allowed.
 - "Empty" digits (like two spaces in a row) are implicitly converted to 0.
