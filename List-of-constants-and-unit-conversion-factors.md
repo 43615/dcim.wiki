@@ -10,7 +10,7 @@
   - To convert from the standard unit to a different one, divide by the factor.
 - Combined syntax for unit conversion: `[from to]"*` (exactly one space).
 - Signed integers at the beginning of unit names are interpreted as scale prefixes (10ⁿ).
-  - *Using numbers instead of the standard SI prefixes avoids ambiguity about the beginning/end of the prefix and allows arbitrary scaling.*
+  - *Using numbers instead of the standard SI prefixes avoids ambiguity about the presence and extent of prefixes (for instance, `min` could be minutes or milli-inches) and allows arbitrary scaling where no official prefixes are specified.*
 - Unsigned integers at the end of unit names are interpreted as powers (creating derived area and volume units).
 ### Usage examples:
 - `[phi]"` pushes the golden ratio.
