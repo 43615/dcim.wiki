@@ -25,6 +25,8 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Allocate ~30G of memory with the shortest macro possible: `@9;a`
 
 ### Four-dimensional byte storage
+These can probably be optimized a lot.
+
 A hashmap stores registers with arbitrary numbers. Each register is a stack of RegObjs. Each RegObj has an associated array. Each array cell can store a string, which can be manipulated char-wise.
 - save(byte, reg, pos, idx, chr): `S4S3S2_1@9+dS1,Zl2[[[]l1,S]l2l1,Z-1+X]S0!<0[l1,b1@9 1+,B]l1,Zl2-1-Xl3l1,;gl4[l3l1,;dgl4-1-0ar*+l3l1,:]s0!<0l3l1,;l4~_1-_3Rar++l3l1,:[1@9 1+,bl1,B]1@9 1+,ZXL4L3L2L1L05C`
   - *No checks for input ranges, all indices start at 0, register #s used for storage start at -999'999'999.*
