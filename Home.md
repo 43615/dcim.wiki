@@ -238,10 +238,11 @@ These control how numbers are handled. The lowercase commands (`kiow`) alter the
 - This copying may be undesirable for performance reasons. If "negated" (`!m`), the thread receives a blank state instead.
 - `'A. MR` (join): Waits until the thread on R finishes or A milliseconds elapse (checking the thread's status every millisecond). If the thread is found to have finished, the contents of its main stack are pushed onto R. All other thread state is discarded.
   - The technically possible range for A is 0 to 2⁶⁴-1. Values outside this range, such as -1, are accepted and default to the maximum. 2⁶⁴-1 milliseconds is over half a billion years.
-  - *If given 0, performs the check once and without wasting a millisecond (unless the system clock is wonky).*
+  - *If given 0, performs the check once and without wasting a millisecond.*
 
 ## Special
 - `'A.0..2⁶⁴-1 T` wai***t***s A milliseconds (idle).
+  - *May wait slightly longer. Accuracy depends on system architecture and OS.*
 
 *The following 3 commands may be disabled using the `safe` option of `exec()` (`-s`|`--safe` cli flag in this implementation). This safety flag cannot be altered by any in-language command; [child threads](#multithreading) always have it set.*
 - `[A] &` executes the file with name A as a macro script if it's accessible.
