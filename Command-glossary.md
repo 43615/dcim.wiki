@@ -56,7 +56,7 @@ Slashes separate _number / string_ variants of overloaded commands. Register usa
 
 Other chars, →↓ on QWERTY:
 - `~` divide with remainder / split string A at index B
-- `!` invert next conditional (<=>) or special mode
+- `!` invert conditional (<=>) or special mode
 - `@` scientific notation input (instead of e/E)
 - `#` comment (until end of line in scripts)
 - `$` get environment variable A
