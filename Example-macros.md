@@ -23,6 +23,8 @@ I also have a [repo](https://github.com/43615/dcim-scripts) of more advanced pro
 - Random UUID: `{16o[][ON"+]32X}8~[4~]3X[[-]r++]4X`
   - *2 chars shorter than a UUID!*
 - Allocate ~30G of memory with the shortest macro possible: `@9;a`
+- Check whether the thread on reg `a` has finished, run `b` if yes: `Za0MaZa!=b`
+  - *Assuming it should yield a result on its stack.*
 
 ### Four-dimensional byte storage
 These can probably be optimized a lot.
